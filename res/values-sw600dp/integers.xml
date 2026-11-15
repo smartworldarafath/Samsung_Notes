@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="isPopOverSupportLayout">1</integer>
+    <integer name="isTablet">1</integer>
+    <integer name="noteslist_simple_thumbnail_scale_size">4</integer>
+    <integer name="screen_size_type">1</integer>
+</resources>

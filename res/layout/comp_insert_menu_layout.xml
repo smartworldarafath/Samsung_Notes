@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.samsung.android.support.senl.nt.base.winset.view.RoundedFrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:corner="all" app:radius="@dimen/sesl_menu_popup_corner_radius"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <HorizontalScrollView android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:fillViewport="true">
+        <com.samsung.android.support.senl.nt.base.winset.view.BaseNestedScrollView android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="@dimen/more_menu_list_vertical_padding">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <androidx.recyclerview.widget.RecyclerView android:id="@id/menu_top_recycler_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never" android:nestedScrollingEnabled="false" />
+                <include layout="@layout/comp_menu_divider" />
+                <androidx.recyclerview.widget.RecyclerView android:id="@id/menu_bottom_recycler_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never" android:nestedScrollingEnabled="false" />
+            </LinearLayout>
+        </com.samsung.android.support.senl.nt.base.winset.view.BaseNestedScrollView>
+    </HorizontalScrollView>
+</com.samsung.android.support.senl.nt.base.winset.view.RoundedFrameLayout>

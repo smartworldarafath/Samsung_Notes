@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ViewStub android:id="@id/composer_base_stub" android:layout="@layout/composer_screen_layout" android:inflatedId="@id/inflate_composer_base_stub" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <ViewStub android:id="@id/lock_screen_stub" android:layout="@layout/lock_screen_layout" android:inflatedId="@id/lock_screen_container" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ViewStub android:id="@id/three_pane_panel_screen_block_view_stub" android:layout="@layout/three_pane_panel_screen_block_view_layout" android:inflatedId="@id/inflate_three_pane_panel_screen_block_view_stub" android:layout_width="match_parent" android:layout_height="match_parent" />
+</merge>

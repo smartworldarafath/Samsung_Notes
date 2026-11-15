@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ai_context_layout" android:background="@drawable/ai_menu_toolbar_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="163.0dp" android:elevation="8.0dp" android:outlineSpotShadowColor="@color/ai_menu_bg_shadow_color" android:clipToOutline="true"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ScrollView android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <LinearLayout android:orientation="vertical" android:id="@id/ai_context_inner_container" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="163.0dp">
+            <LinearLayout android:id="@id/ai_menu_btn_search" android:background="@drawable/comp_ripple_effect" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/origin_context_side_padding_start_size" android:paddingEnd="@dimen/origin_context_side_padding_end_size">
+                <RelativeLayout android:layout_marginEnd="4.0dp" style="@style/OriginMenuContextTextIconView">
+                    <ImageView android:src="@drawable/ic_search_find_magnifyingglass" style="@style/OriginMenuContextTextButtonIconLeft" />
+                </RelativeLayout>
+                <TextView android:text="@string/action_search" style="@style/OriginMenuContextTextButton" />
+                <RelativeLayout android:visibility="gone" android:layout_marginStart="8.0dp" style="@style/OriginMenuContextTextIconView">
+                    <ImageView android:background="@drawable/ic_next_forward_chevron_right" style="@style/OriginMenuContextTextButtonIconRight" />
+                </RelativeLayout>
+            </LinearLayout>
+            <LinearLayout android:id="@id/ai_menu_btn_copy" android:background="@drawable/comp_ripple_effect" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/origin_context_side_padding_start_size" android:paddingEnd="@dimen/origin_context_side_padding_end_size">
+                <RelativeLayout android:layout_marginEnd="4.0dp" style="@style/OriginMenuContextTextIconView">
+                    <ImageView android:src="@drawable/ic_copy_rectangle_portrait_on_rectangle_portrait" style="@style/OriginMenuContextTextButtonIconLeft" />
+                </RelativeLayout>
+                <TextView android:text="@string/composer_ctx_menu_copy" style="@style/OriginMenuContextTextButton" />
+                <RelativeLayout android:visibility="gone" android:layout_marginStart="8.0dp" style="@style/OriginMenuContextTextIconView">
+                    <ImageView android:background="@drawable/ic_next_forward_chevron_right" style="@style/OriginMenuContextTextButtonIconRight" />
+                </RelativeLayout>
+            </LinearLayout>
+            <LinearLayout android:id="@id/ai_menu_btn_add_to" android:background="@drawable/comp_ripple_effect" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/origin_context_side_padding_start_size" android:paddingEnd="@dimen/origin_context_side_padding_end_size">
+                <RelativeLayout android:layout_marginEnd="4.0dp" style="@style/OriginMenuContextTextIconView">
+                    <ImageView android:src="@drawable/ic_add_create_new_plus" style="@style/OriginMenuContextTextButtonIconLeft" />
+                </RelativeLayout>
+                <TextView android:text="@string/ai_action_add_to" style="@style/OriginMenuContextTextButton" />
+                <RelativeLayout android:layout_marginStart="8.0dp" style="@style/OriginMenuContextTextIconView">
+                    <ImageView android:background="@drawable/ic_next_forward_chevron_right" style="@style/OriginMenuContextTextButtonIconRight" />
+                </RelativeLayout>
+            </LinearLayout>
+            <LinearLayout android:id="@id/ai_menu_btn_sumary_style" android:background="@drawable/comp_ripple_effect" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/origin_context_side_padding_start_size" android:paddingEnd="@dimen/origin_context_side_padding_end_size">
+                <RelativeLayout android:layout_marginEnd="4.0dp" style="@style/OriginMenuContextTextIconView">
+                    <ImageView android:src="@drawable/ic_ai_menu_summary_style" style="@style/OriginMenuContextTextButtonIconLeft" />
+                </RelativeLayout>
+                <TextView android:text="@string/ai_summarize_option_dialog_title" style="@style/OriginMenuContextTextButton" />
+                <RelativeLayout android:visibility="gone" android:layout_marginStart="8.0dp" style="@style/OriginMenuContextTextIconView">
+                    <ImageView android:background="@drawable/ic_next_forward_chevron_right" style="@style/OriginMenuContextTextButtonIconRight" />
+                </RelativeLayout>
+            </LinearLayout>
+            <LinearLayout android:id="@id/ai_menu_btn_transcribe_again" android:background="@drawable/comp_ripple_effect" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/origin_context_side_padding_start_size" android:paddingEnd="@dimen/origin_context_side_padding_end_size">
+                <RelativeLayout android:layout_marginEnd="4.0dp" style="@style/OriginMenuContextTextIconView">
+                    <ImageView android:src="@drawable/ic_voice_file_to_text_character_waveform_arrow_counterclockwise" style="@style/OriginMenuContextTextButtonIconLeft" />
+                </RelativeLayout>
+                <TextView android:text="@string/ai_transcribe_again" style="@style/OriginMenuContextTextButton" />
+                <RelativeLayout android:visibility="gone" android:layout_marginStart="8.0dp" style="@style/OriginMenuContextTextIconView">
+                    <ImageView android:background="@drawable/ic_next_forward_chevron_right" style="@style/OriginMenuContextTextButtonIconRight" />
+                </RelativeLayout>
+            </LinearLayout>
+            <LinearLayout android:id="@id/ai_menu_btn_summarize_again" android:background="@drawable/comp_ripple_effect" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/origin_context_side_padding_start_size" android:paddingEnd="@dimen/origin_context_side_padding_end_size">
+                <RelativeLayout android:layout_marginEnd="4.0dp" style="@style/OriginMenuContextTextIconView">
+                    <ImageView android:src="@drawable/ic_ai_menu_result_stt_title" style="@style/OriginMenuContextTextButtonIconLeft" />
+                </RelativeLayout>
+                <TextView android:text="@string/ai_summarize_again" style="@style/OriginMenuContextTextButton" />
+                <RelativeLayout android:visibility="gone" android:layout_marginStart="8.0dp" style="@style/OriginMenuContextTextIconView">
+                    <ImageView android:background="@drawable/ic_next_forward_chevron_right" style="@style/OriginMenuContextTextButtonIconRight" />
+                </RelativeLayout>
+            </LinearLayout>
+            <LinearLayout android:id="@id/ai_menu_btn_edit" android:background="@drawable/comp_ripple_effect" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/origin_context_side_padding_start_size" android:paddingEnd="@dimen/origin_context_side_padding_end_size">
+                <RelativeLayout android:layout_marginEnd="4.0dp" style="@style/OriginMenuContextTextIconView">
+                    <ImageView android:src="@drawable/ic_title_edit_text_character_pencil" style="@style/OriginMenuContextTextButtonIconLeft" />
+                </RelativeLayout>
+                <TextView android:text="@string/ai_result_context_menu_action_edit" style="@style/OriginMenuContextTextButton" />
+                <RelativeLayout android:visibility="gone" android:layout_marginStart="8.0dp" style="@style/OriginMenuContextTextIconView">
+                    <ImageView android:background="@drawable/ic_next_forward_chevron_right" style="@style/OriginMenuContextTextButtonIconRight" />
+                </RelativeLayout>
+            </LinearLayout>
+            <LinearLayout android:id="@id/ai_menu_btn_remove_transcribe" android:background="@drawable/comp_ripple_effect" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/origin_context_side_padding_start_size" android:paddingEnd="@dimen/origin_context_side_padding_end_size">
+                <RelativeLayout android:layout_marginEnd="4.0dp" style="@style/OriginMenuContextTextIconView">
+                    <ImageView android:src="@drawable/ic_delete_uninstall_remove_trash" style="@style/OriginMenuContextTextButtonIconLeft" />
+                </RelativeLayout>
+                <TextView android:text="@string/remove_transcribe" style="@style/OriginMenuContextTextButton" />
+                <RelativeLayout android:visibility="gone" android:layout_marginStart="8.0dp" style="@style/OriginMenuContextTextIconView">
+                    <ImageView android:background="@drawable/ic_next_forward_chevron_right" style="@style/OriginMenuContextTextButtonIconRight" />
+                </RelativeLayout>
+            </LinearLayout>
+            <LinearLayout android:id="@id/ai_menu_btn_hide_speaker_label" android:background="@drawable/comp_ripple_effect" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/origin_context_side_padding_start_size" android:paddingEnd="@dimen/origin_context_side_padding_end_size">
+                <RelativeLayout android:layout_marginEnd="4.0dp" style="@style/OriginMenuContextTextIconView">
+                    <ImageView android:src="@drawable/ic_hide_eye_slash" style="@style/OriginMenuContextTextButtonIconLeft" />
+                </RelativeLayout>
+                <TextView android:id="@id/ai_menu_speaker_label_text" android:text="@string/hide_speaker_labels" style="@style/OriginMenuContextTextButton" />
+                <RelativeLayout android:visibility="gone" android:layout_marginStart="8.0dp" style="@style/OriginMenuContextTextIconView">
+                    <ImageView android:background="@drawable/ic_next_forward_chevron_right" style="@style/OriginMenuContextTextButtonIconRight" />
+                </RelativeLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

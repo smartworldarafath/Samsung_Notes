@@ -1,0 +1,719 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actions>
+    <action
+        tag="samsungNotes.perform.createNote"
+        category="samsung_notes"
+        label="@string/routine_action_create_note_label"
+        labelFormatArgs="@string/routine_noun_note_lc"
+        defaultLabel="Create note"
+        icon="@drawable/ic_routine_create_note"
+        description="@string/routine_action_create_note_description"
+        reversible="false"
+        extraFlags="representation_supported"
+        supportStatusCheckPolicy="always_supported"
+        version="1"
+        handlerFactory="com.samsung.android.support.senl.nt.app.main.routine.routines.generated.NoteRoutineActionHandlerActionFactory">
+        <configuration targetUi="@template/DYNAMIC_V2">
+            <input_parameters>
+                <parameter
+                    key="title"
+                    description="Title of the new note. Optional."
+                    type="STRING" />
+                <parameter
+                    key="content"
+                    description="Text content of the new note. Optional."
+                    type="STRING">
+                    <domain>
+                        <string
+                            max_length="100000"
+                            classification="PLAIN_TEXT" />
+                    </domain>
+                </parameter>
+                <parameter
+                    key="folder_id"
+                    defaultName="folder id"
+                    description="Uuid of the folder to create the note in. Optional; obtain it from a previous findFolders or createFolder result."
+                    type="STRING" />
+            </input_parameters>
+            <output_parameters>
+                <parameter
+                    key="note"
+                    defaultName="created note"
+                    type="NOTE">
+                    <domain>
+                        <object additionalProperties="false">
+                            <property
+                                key="id"
+                                type="STRING"
+                                description="Note id."
+                                required="true" />
+                            <property
+                                key="title"
+                                type="STRING"
+                                description="Title text." />
+                            <property
+                                key="content"
+                                type="STRING"
+                                description="Body/content text." />
+                            <property
+                                key="folderId"
+                                type="STRING"
+                                description="Folder id." />
+                        </object>
+                    </domain>
+                </parameter>
+            </output_parameters>
+        </configuration>
+        <tool_descriptions
+            not_for="Requests to modify an existing note, search notes, open a note, or create a reminder or calendar event."
+            selection_boundary="Choose this only for creating a brand new note, not for editing, searching, opening or deleting an existing note."
+            what_it_controls="Creation of a new note document stored in Samsung Notes."
+            when_to_use="Use this when the user wants to create a new note in Samsung Notes with the given title or content." />
+    </action>
+
+    <action
+        tag="samsungNotes.perform.findNotes"
+        category="samsung_notes"
+        label="@string/routine_action_find_notes_label"
+        labelFormatArgs="@string/routine_noun_notes_lc"
+        defaultLabel="Find notes"
+        icon="@drawable/ic_routine_find_notes"
+        description="@string/routine_action_find_notes_description"
+        reversible="false"
+        extraFlags="representation_supported|getter"
+        supportStatusCheckPolicy="always_supported"
+        version="1"
+        handlerFactory="com.samsung.android.support.senl.nt.app.main.routine.routines.generated.NoteRoutineActionHandlerActionFactory">
+        <configuration targetUi="@template/DYNAMIC_V2">
+            <input_parameters>
+                <parameter
+                    key="query_filter_enabled"
+                    defaultName="contains a keyword"
+                    description="Whether the keyword filter is enabled."
+                    type="LIST_ENUM">
+                    <domain>
+                        <size>
+                            <enum_entries>
+                                <enum_entry value="keyword" />
+                            </enum_entries>
+                        </size>
+                    </domain>
+                </parameter>
+                <parameter
+                    key="query"
+                    description="Keyword or phrase to search notes with. Extract the core keyword from the user request."
+                    type="STRING" />
+                <parameter
+                    key="max_count"
+                    defaultName="max count"
+                    description="Maximum number of notes to return. Optional; if unspecified up to 30 notes are returned."
+                    type="NUMBER"
+                    isRequired="true">
+                    <domain>
+                        <range
+                            min="1"
+                            max="30" />
+                    </domain>
+                </parameter>
+                <parameter
+                    key="start_date"
+                    defaultName="start date"
+                    description="Only find notes modified after this date and time. Optional."
+                    type="DATE_TIME" />
+                <parameter
+                    key="end_date"
+                    defaultName="end date"
+                    description="Only find notes modified before this date and time. Optional."
+                    type="DATE_TIME" />
+            </input_parameters>
+            <output_parameters>
+                <parameter
+                    key="notes"
+                    defaultName="found notes"
+                    description="List of found notes. Each note has id, title, content and folderId."
+                    type="LIST_NOTE" />
+            </output_parameters>
+        </configuration>
+        <tool_descriptions
+            not_for="Requests to create, edit, open or delete a note, or to search files, messages or web content."
+            selection_boundary="Choose this when the note ids are not already known and notes must be found by keyword or recency."
+            what_it_controls="Search over the notes stored in Samsung Notes."
+            when_to_use="Use this when the user wants to search or look up notes in Samsung Notes by keyword or date range." />
+    </action>
+
+    <action
+        tag="samsungNotes.perform.showNote"
+        category="samsung_notes"
+        label="@string/routine_action_show_note_label"
+        labelFormatArgs="@string/routine_noun_note_lc"
+        defaultLabel="Show note"
+        icon="@drawable/ic_routine_show_note"
+        description="@string/routine_action_show_note_description"
+        reversible="false"
+        extraFlags="representation_supported"
+        supportStatusCheckPolicy="always_supported"
+        version="1"
+        handlerFactory="com.samsung.android.support.senl.nt.app.main.routine.routines.generated.NoteRoutineActionHandlerActionFactory">
+        <configuration targetUi="@template/VARIABLE">
+            <input_parameters>
+                <parameter
+                    key="note"
+                    defaultName="note"
+                    description="The note to open on screen. Obtain it from a previous findNotes or createNote result."
+                    type="NOTE"
+                    isPrimary="true"
+                    isConnectionRequired="true"
+                    isRequired="true">
+                    <domain>
+                        <object additionalProperties="false">
+                            <property
+                                key="id"
+                                type="STRING"
+                                description="Note id."
+                                required="true" />
+                            <property
+                                key="title"
+                                type="STRING"
+                                description="Title text." />
+                            <property
+                                key="content"
+                                type="STRING"
+                                description="Body/content text." />
+                            <property
+                                key="folderId"
+                                type="STRING"
+                                description="Folder id." />
+                        </object>
+                    </domain>
+                </parameter>
+            </input_parameters>
+        </configuration>
+        <tool_descriptions
+            not_for="Requests to read note content without opening the app."
+            selection_boundary="Choose this only for displaying an existing note on screen, not for reading note content into the conversation."
+            what_it_controls="Opening the note editor screen of Samsung Notes for the given note id."
+            when_to_use="Use this when the user wants to open and see a specific note on the screen in Samsung Notes." />
+    </action>
+
+    <action
+        tag="samsungNotes.perform.updateNote"
+        category="samsung_notes"
+        label="@string/routine_action_update_note_label"
+        defaultLabel="Add text to a note"
+        icon="@drawable/ic_routine_add_text_to_note"
+        description="@string/routine_action_update_note_description"
+        reversible="false"
+        extraFlags="representation_supported"
+        supportStatusCheckPolicy="always_supported"
+        version="1"
+        handlerFactory="com.samsung.android.support.senl.nt.app.main.routine.routines.generated.NoteRoutineActionHandlerActionFactory"
+        needsApproval="ASK_EVERY_TIME">
+        <configuration targetUi="@template/DYNAMIC_V2">
+            <input_parameters>
+                <parameter
+                    key="note"
+                    defaultName="note"
+                    description="The note to update. Obtain it from a previous findNotes or createNote result."
+                    type="NOTE"
+                    isPrimary="true"
+                    isConnectionRequired="true"
+                    isRequired="true">
+                    <domain>
+                        <object additionalProperties="false">
+                            <property
+                                key="id"
+                                type="STRING"
+                                description="Note id."
+                                required="true" />
+                            <property
+                                key="title"
+                                type="STRING"
+                                description="Title text." />
+                            <property
+                                key="content"
+                                type="STRING"
+                                description="Body/content text." />
+                            <property
+                                key="folderId"
+                                type="STRING"
+                                description="Folder id." />
+                        </object>
+                    </domain>
+                </parameter>
+                <parameter
+                    key="title"
+                    defaultName="title"
+                    description="New title of the note. Optional; set only when the user wants to change the title."
+                    type="STRING" />
+                <parameter
+                    key="content"
+                    description="Text to add to the note body."
+                    type="STRING"
+                    isRequired="true">
+                    <domain>
+                        <string
+                            max_length="100000"
+                            classification="PLAIN_TEXT" />
+                    </domain>
+                </parameter>
+            </input_parameters>
+            <output_parameters>
+                <parameter
+                    key="note"
+                    defaultName="updated note"
+                    type="NOTE">
+                    <domain>
+                        <object additionalProperties="false">
+                            <property
+                                key="id"
+                                type="STRING"
+                                description="Note id."
+                                required="true" />
+                            <property
+                                key="title"
+                                type="STRING"
+                                description="Title text." />
+                            <property
+                                key="content"
+                                type="STRING"
+                                description="Body/content text." />
+                            <property
+                                key="folderId"
+                                type="STRING"
+                                description="Folder id." />
+                        </object>
+                    </domain>
+                </parameter>
+            </output_parameters>
+        </configuration>
+        <tool_descriptions
+            not_for="Requests to create a new note, search notes, open a note, or delete a note."
+            selection_boundary="Choose this only for changing an existing note identified by note id, not for creating a new note."
+            what_it_controls="The title, content and folder of an existing note stored in Samsung Notes."
+            when_to_use="Use this when the user wants to modify the title, content or folder of an existing note in Samsung Notes." />
+    </action>
+
+    <action
+        tag="samsungNotes.perform.createFolder"
+        defaultLabel="Create folder"
+        reversible="false"
+        extraFlags="tool"
+        supportStatusCheckPolicy="always_supported"
+        version="1"
+        handlerFactory="com.samsung.android.support.senl.nt.app.main.routine.routines.generated.FolderRoutineActionHandlerActionFactory">
+        <configuration>
+            <input_parameters>
+                <parameter
+                    key="name"
+                    defaultName="folder name"
+                    description="Name of the new folder."
+                    type="STRING"
+                    isRequired="true" />
+            </input_parameters>
+            <output_parameters>
+                <parameter
+                    key="folder"
+                    defaultName="created folder"
+                    description="The created folder as an object with id and name."
+                    type="OBJECT"
+                    domainRef="samsungNotes.folder" />
+            </output_parameters>
+        </configuration>
+        <tool_descriptions
+            not_for="Requests to create a note, rename or delete a folder, or search folders."
+            selection_boundary="Choose this only for creating a brand new folder, not for renaming, searching or deleting a folder, and not for creating a note."
+            what_it_controls="Creation of a new folder in Samsung Notes."
+            when_to_use="Use this when the user wants to create a new folder in Samsung Notes with the given name." />
+    </action>
+
+    <action
+        tag="samsungNotes.perform.deleteFolders"
+        defaultLabel="Delete folders"
+        reversible="false"
+        extraFlags="tool"
+        supportStatusCheckPolicy="always_supported"
+        version="1"
+        handlerFactory="com.samsung.android.support.senl.nt.app.main.routine.routines.generated.FolderRoutineActionHandlerActionFactory"
+        needsApproval="ASK_EVERY_TIME">
+        <configuration>
+            <input_parameters>
+                <parameter
+                    key="folder_ids"
+                    defaultName="folder ids"
+                    description="Uuids of the folders to delete. Obtain them from a previous findFolders result."
+                    type="LIST_STRING"
+                    isRequired="true" />
+            </input_parameters>
+            <output_parameters>
+                <parameter
+                    key="deleted_folder_ids"
+                    defaultName="deleted folder ids"
+                    description="Uuids of the folders that were actually moved to trash."
+                    type="LIST_STRING" />
+            </output_parameters>
+        </configuration>
+        <tool_descriptions
+            not_for="Requests to delete individual notes, create or rename a folder, or empty the trash permanently."
+            selection_boundary="Choose this for deleting folders identified by folder ids, not for deleting individual notes."
+            what_it_controls="Moving the selected folders and their contents to the Samsung Notes trash."
+            when_to_use="Use this when the user wants to delete folders in Samsung Notes. The folders, their subfolders and the notes inside them are moved to the trash." />
+    </action>
+
+    <action
+        tag="samsungNotes.perform.deleteNotes"
+        defaultLabel="Delete notes"
+        reversible="false"
+        extraFlags="tool"
+        supportStatusCheckPolicy="always_supported"
+        version="1"
+        handlerFactory="com.samsung.android.support.senl.nt.app.main.routine.routines.generated.NoteRoutineToolActionHandlerActionFactory"
+        needsApproval="ASK_EVERY_TIME">
+        <configuration>
+            <input_parameters>
+                <parameter
+                    key="note_ids"
+                    defaultName="note ids"
+                    description="Uuids of the notes to delete. Obtain them from a previous findNotes or getNotes result."
+                    type="LIST_STRING"
+                    isRequired="true" />
+            </input_parameters>
+            <output_parameters>
+                <parameter
+                    key="deleted_note_ids"
+                    defaultName="deleted note ids"
+                    description="Uuids of the notes that were actually moved to trash."
+                    type="LIST_STRING" />
+            </output_parameters>
+        </configuration>
+        <tool_descriptions
+            not_for="Requests to create, edit, search or open a note, or to empty the trash permanently."
+            selection_boundary="Choose this only for deleting notes identified by note ids, not for deleting folders, files or other app data."
+            what_it_controls="Moving the notes with the given note ids to the Samsung Notes trash."
+            when_to_use="Use this when the user wants to delete notes in Samsung Notes. Deleted notes are moved to the trash." />
+    </action>
+
+    <action
+        tag="samsungNotes.perform.findFolders"
+        defaultLabel="Find folders"
+        reversible="false"
+        extraFlags="tool"
+        supportStatusCheckPolicy="always_supported"
+        version="1"
+        handlerFactory="com.samsung.android.support.senl.nt.app.main.routine.routines.generated.FolderRoutineActionHandlerActionFactory">
+        <configuration>
+            <input_parameters>
+                <parameter
+                    key="query"
+                    defaultName="search query"
+                    description="Keyword to search folders with. Extract the core keyword from the user request."
+                    type="STRING"
+                    isRequired="true" />
+                <parameter
+                    key="max_count"
+                    defaultName="max count"
+                    description="Maximum number of folders to return. Optional; if unspecified up to 30 folders are returned."
+                    type="NUMBER">
+                    <domain>
+                        <range
+                            min="1"
+                            max="30" />
+                    </domain>
+                </parameter>
+            </input_parameters>
+            <output_parameters>
+                <parameter
+                    key="folders"
+                    defaultName="found folders"
+                    description="The found folders, each an object with id and name. The ids can be passed to updateFolder or deleteFolders."
+                    type="LIST_OBJECT">
+                    <domain>
+                        <size>
+                            <object
+                                additionalProperties="false"
+                                domainId="samsungNotes.folder"
+                                description="A Samsung Notes folder.">
+                                <property
+                                    key="id"
+                                    type="STRING"
+                                    required="true" />
+                                <property
+                                    key="name"
+                                    type="STRING"
+                                    required="true" />
+                            </object>
+                        </size>
+                    </domain>
+                </parameter>
+                <parameter
+                    key="count"
+                    defaultName="found folder count"
+                    description="Number of found folders."
+                    type="NUMBER" />
+            </output_parameters>
+        </configuration>
+        <tool_descriptions
+            not_for="Requests to search notes, or to create, rename or delete a folder."
+            selection_boundary="Choose this for finding folders by a search keyword, not for finding notes."
+            what_it_controls="Search over the folders stored in Samsung Notes."
+            when_to_use="Use this when the user wants to search or look up folders in Samsung Notes by keyword." />
+    </action>
+
+    <action
+        tag="samsungNotes.perform.getNotes"
+        defaultLabel="Get notes"
+        reversible="false"
+        extraFlags="tool"
+        supportStatusCheckPolicy="always_supported"
+        version="1"
+        handlerFactory="com.samsung.android.support.senl.nt.app.main.routine.routines.generated.NoteRoutineToolActionHandlerActionFactory">
+        <configuration>
+            <input_parameters>
+                <parameter
+                    key="note_ids"
+                    defaultName="note ids"
+                    description="Uuids of the notes to read. Obtain them from a previous findNotes or createNote result."
+                    type="LIST_STRING"
+                    isRequired="true" />
+            </input_parameters>
+            <output_parameters>
+                <parameter
+                    key="notes"
+                    defaultName="notes"
+                    description="List of the requested notes. Each note has id, title, content and folderId."
+                    type="LIST_NOTE" />
+            </output_parameters>
+        </configuration>
+        <tool_descriptions
+            not_for="Requests to search notes by keyword, or to create, edit, open or delete a note."
+            selection_boundary="Choose this for reading notes whose ids are known; use samsungNotes.perform.tool.findNotes to find them when they are not."
+            what_it_controls="Reading the title and text content of the notes with the given note ids from Samsung Notes."
+            when_to_use="Use this when the note ids are already known and the user needs the title and text content of those notes." />
+    </action>
+
+    <action
+        tag="samsungNotes.perform.tool.createNote"
+        defaultLabel="Create note"
+        reversible="false"
+        extraFlags="tool"
+        supportStatusCheckPolicy="always_supported"
+        version="1"
+        handlerFactory="com.samsung.android.support.senl.nt.app.main.routine.routines.generated.NoteRoutineToolActionHandlerActionFactory">
+        <configuration>
+            <input_parameters>
+                <parameter
+                    key="title"
+                    defaultName="title"
+                    description="Title of the new note."
+                    type="STRING" />
+                <parameter
+                    key="content"
+                    defaultName="content"
+                    description="Text content of the new note."
+                    type="STRING">
+                    <domain>
+                        <string
+                            max_length="100000"
+                            classification="PLAIN_TEXT" />
+                    </domain>
+                </parameter>
+                <parameter
+                    key="folder_id"
+                    defaultName="folder id"
+                    description="Uuid of the folder for the new note."
+                    type="STRING" />
+            </input_parameters>
+            <output_parameters>
+                <parameter
+                    key="out_note_id"
+                    defaultName="note id"
+                    description="Uuid of the created note. Pass it to samsungNotes.perform.getNotes to read the note's details."
+                    type="STRING"
+                    isRequired="true" />
+            </output_parameters>
+        </configuration>
+        <tool_descriptions
+            not_for="Searching, editing, showing or deleting a note."
+            selection_boundary="Choose this for a new note, not an existing note."
+            what_it_controls="Creation of a note in Samsung Notes."
+            when_to_use="Use this to create a new Samsung note and return its id. Use samsungNotes.perform.getNotes to read the note's details when needed." />
+    </action>
+
+    <action
+        tag="samsungNotes.perform.tool.findNotes"
+        defaultLabel="Find note ids"
+        reversible="false"
+        extraFlags="tool"
+        supportStatusCheckPolicy="always_supported"
+        version="1"
+        handlerFactory="com.samsung.android.support.senl.nt.app.main.routine.routines.generated.NoteRoutineToolActionHandlerActionFactory">
+        <configuration>
+            <input_parameters>
+                <parameter
+                    key="query"
+                    defaultName="query"
+                    description="Keyword or phrase to search notes with."
+                    type="STRING" />
+                <parameter
+                    key="folder_id"
+                    defaultName="folder id"
+                    description="Optional folder UUID. Return only notes directly in this folder; omit to search all folders."
+                    type="STRING" />
+                <parameter
+                    key="max_count"
+                    defaultName="max count"
+                    description="Maximum number of notes to return, from 1 to 30."
+                    type="NUMBER"
+                    isRequired="true">
+                    <domain>
+                        <range
+                            min="1"
+                            max="30" />
+                    </domain>
+                </parameter>
+                <parameter
+                    key="start_date"
+                    defaultName="start date"
+                    description="Only find notes modified after this date and time."
+                    type="DATE_TIME" />
+                <parameter
+                    key="end_date"
+                    defaultName="end date"
+                    description="Only find notes modified before this date and time."
+                    type="DATE_TIME" />
+            </input_parameters>
+            <output_parameters>
+                <parameter
+                    key="out_note_ids"
+                    defaultName="note ids"
+                    description="Uuids of the matching notes. Pass them to samsungNotes.perform.getNotes when note details are needed."
+                    type="LIST_STRING"
+                    isRequired="true" />
+            </output_parameters>
+        </configuration>
+        <tool_descriptions
+            not_for="Creating, editing, opening or deleting notes."
+            selection_boundary="Choose this when note ids are not known; use samsungNotes.perform.getNotes to read their details."
+            what_it_controls="Search over the notes stored in Samsung Notes."
+            when_to_use="Use this to search Samsung notes by keyword, folder or modification date and return their ids. Use samsungNotes.perform.getNotes to read the notes' details when needed." />
+    </action>
+
+    <action
+        tag="samsungNotes.perform.tool.showNote"
+        defaultLabel="Show note"
+        reversible="false"
+        extraFlags="tool"
+        supportStatusCheckPolicy="always_supported"
+        version="1"
+        handlerFactory="com.samsung.android.support.senl.nt.app.main.routine.routines.generated.NoteRoutineToolActionHandlerActionFactory">
+        <configuration>
+            <input_parameters>
+                <parameter
+                    key="note_id"
+                    defaultName="note id"
+                    description="Uuid of the note to open."
+                    type="STRING"
+                    isRequired="true" />
+            </input_parameters>
+        </configuration>
+        <tool_descriptions
+            not_for="Reading note contents without opening the app."
+            selection_boundary="Choose this to display a note, not read its contents into the conversation."
+            what_it_controls="Opening a note in Samsung Notes."
+            when_to_use="Use this to open a specific Samsung note on screen by id." />
+    </action>
+
+    <action
+        tag="samsungNotes.perform.tool.updateNote"
+        defaultLabel="Add text to a note"
+        reversible="false"
+        extraFlags="tool"
+        supportStatusCheckPolicy="always_supported"
+        version="1"
+        handlerFactory="com.samsung.android.support.senl.nt.app.main.routine.routines.generated.NoteRoutineToolActionHandlerActionFactory"
+        needsApproval="ASK_EVERY_TIME">
+        <configuration>
+            <input_parameters>
+                <parameter
+                    key="note_id"
+                    defaultName="note id"
+                    description="Uuid of the note to update."
+                    type="STRING"
+                    isRequired="true" />
+                <parameter
+                    key="title"
+                    defaultName="title"
+                    description="New title of the note, only when changing its title."
+                    type="STRING" />
+                <parameter
+                    key="content"
+                    defaultName="content"
+                    description="Text to insert into the note body. Omit to leave the body unchanged."
+                    type="STRING">
+                    <domain>
+                        <string
+                            max_length="100000"
+                            classification="PLAIN_TEXT" />
+                    </domain>
+                </parameter>
+                <parameter
+                    key="folder_id"
+                    defaultName="folder id"
+                    description="UUID of the destination folder. Omit to leave the folder unchanged."
+                    type="STRING" />
+            </input_parameters>
+            <output_parameters>
+                <parameter
+                    key="out_note_id"
+                    defaultName="note id"
+                    description="Uuid of the updated note. Pass it to samsungNotes.perform.getNotes to read the note's details."
+                    type="STRING"
+                    isRequired="true" />
+            </output_parameters>
+        </configuration>
+        <tool_descriptions
+            not_for="Creating, searching, opening or deleting notes."
+            selection_boundary="Choose this to update an existing note, not create a new note."
+            what_it_controls="The title, body text or folder of an existing note."
+            when_to_use="Use this to update the title, add body text, or move an existing Samsung note by id. Provide at least one of title, content or folder_id. Use samsungNotes.perform.getNotes to read the updated note's details when needed." />
+    </action>
+
+    <action
+        tag="samsungNotes.perform.updateFolder"
+        defaultLabel="Rename folder"
+        reversible="false"
+        extraFlags="tool"
+        supportStatusCheckPolicy="always_supported"
+        version="1"
+        handlerFactory="com.samsung.android.support.senl.nt.app.main.routine.routines.generated.FolderRoutineActionHandlerActionFactory"
+        needsApproval="ASK_EVERY_TIME">
+        <configuration>
+            <input_parameters>
+                <parameter
+                    key="folder_id"
+                    defaultName="folder id"
+                    description="Uuid of the folder to rename. Obtain it from a previous findFolders or createFolder result."
+                    type="STRING"
+                    isRequired="true" />
+                <parameter
+                    key="name"
+                    defaultName="folder name"
+                    description="New name of the folder."
+                    type="STRING"
+                    isRequired="true" />
+            </input_parameters>
+            <output_parameters>
+                <parameter
+                    key="folder"
+                    defaultName="updated folder"
+                    description="The renamed folder as an object with id and name."
+                    type="OBJECT"
+                    domainRef="samsungNotes.folder" />
+            </output_parameters>
+        </configuration>
+        <tool_descriptions
+            not_for="Requests to create or delete a folder, search folders, or modify a note."
+            selection_boundary="Choose this only for renaming a folder identified by folder id, not for moving notes or renaming a note."
+            what_it_controls="The display name of an existing folder in Samsung Notes."
+            when_to_use="Use this when the user wants to rename an existing folder in Samsung Notes." />
+    </action>
+</actions>

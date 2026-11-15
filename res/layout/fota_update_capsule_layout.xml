@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/capsule_layout" android:background="@drawable/fota_update_capsule_container_bg" android:layout_width="wrap_content" android:layout_height="30.0dp" android:layout_marginTop="2.0dp" android:layout_marginBottom="16.0dp" android:foreground="@drawable/comp_ripple_effect" android:minWidth="181.0dp" android:elevation="6.0dp" android:layout_marginHorizontal="16.0dp" android:clipToOutline="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textAppearance="@style/RobotoMediumStyle" android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/notes_action_menu_text_color" android:ellipsize="end" android:id="@id/capsule_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/composer_software_update_is_available" android:maxLines="1" android:paddingHorizontal="12.0dp" />
+</LinearLayout>

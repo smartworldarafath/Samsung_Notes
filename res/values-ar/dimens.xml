@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="widget_list_glance_preview_divider_margin_top">5.0dp</dimen>
+    <dimen name="widget_list_glance_preview_item_margin_top">7.0dp</dimen>
+    <dimen name="widget_preview_single_note_item_padding_bottom">3.0dp</dimen>
+    <dimen name="widget_preview_single_note_sub_padding_title">46.0dp</dimen>
+    <dimen name="widget_preview_single_note_title_padding_top">8.0dp</dimen>
+</resources>

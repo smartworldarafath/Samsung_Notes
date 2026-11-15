@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:visibility="gone" android:layout_width="match_parent" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/comp_page_list_top_toolbar_container"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/comp_page_list_outline_container" android:background="@drawable/comp_page_recent_search_background" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginStart="@dimen/comp_page_list_outline_side_margin" android:layout_marginEnd="@dimen/comp_page_list_outline_side_margin" android:clipToOutline="true">
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/comp_page_list_outline_list" android:paddingBottom="@dimen/comp_page_list_outline_list_padding_bottom" android:scrollbars="none" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@dimen/comp_page_list_outline_list_padding_horizontal" android:paddingEnd="@dimen/comp_page_list_outline_list_padding_horizontal" />
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

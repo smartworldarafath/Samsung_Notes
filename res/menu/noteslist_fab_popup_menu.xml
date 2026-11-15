@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:icon="@drawable/fab_pdf" android:id="@id/action_fab_import_pdf" android:title="@string/import_pdf" />
+    <item android:icon="@drawable/fab_notestyle" android:id="@id/action_fab_note_style" android:title="@string/composer_note_style" />
+</menu>

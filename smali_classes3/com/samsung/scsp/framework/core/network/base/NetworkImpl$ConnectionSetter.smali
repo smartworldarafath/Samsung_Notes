@@ -1,0 +1,19 @@
+.class interface abstract Lcom/samsung/scsp/framework/core/network/base/NetworkImpl$ConnectionSetter;
+.super Ljava/lang/Object;
+.source "r8-map-id-9f87da9e7608372616d58c6c762a522dba22c90d56d24a8ee165917e8cdfe541"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/samsung/scsp/framework/core/network/base/NetworkImpl;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "ConnectionSetter"
+.end annotation
+
+
+# virtual methods
+.method public abstract setup(Ljava/net/HttpURLConnection;)V
+.end method

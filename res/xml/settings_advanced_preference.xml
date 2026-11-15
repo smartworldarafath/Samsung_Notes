@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen android:icon="@drawable/ic_notes_with_bg" android:key="top_level_settings_advanced_screen"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.preference.PreferenceCategory android:title="@string/settings_tools_category">
+        <androidx.preference.SwitchPreferenceCompat android:title="@string/settings_quick_tools" android:key="settings_quick_tools" android:defaultValue="true" />
+        <androidx.preference.SeslPreferenceCaption android:title="@string/settings_quick_tools_summary" android:key="settings_quick_tools_summary" />
+        <androidx.preference.Preference android:title="@string/settings_customize_toolbar" android:key="settings_customize_toolbar" />
+        <androidx.preference.PreferenceCategory>
+            <androidx.preference.SwitchPreferenceCompat android:title="@string/settings_use_phone_as_toolbar" android:key="settings_show_option_to_move_pen_tools" android:defaultValue="true" />
+            <androidx.preference.SeslPreferenceCaption android:title="@string/settings_use_phone_as_toolbar_global_setting_on_summary" android:key="settings_use_phone_as_toolbar_global_setting_on_summary" />
+        </androidx.preference.PreferenceCategory>
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="@string/settings_interface_category">
+        <androidx.preference.SwitchPreferenceCompat android:title="@string/settings_hide_scroll_bar_while_editing" android:key="settings_hide_scroll_bar_when_editing" android:defaultValue="false" />
+        <androidx.preference.SwitchPreferenceCompat android:title="@string/settings_block_back_key_while_editing" android:key="settings_block_back_key_while_editing" android:defaultValue="false" />
+        <androidx.preference.PreferenceCategory>
+            <androidx.preference.SwitchPreferenceCompat android:title="@string/settings_hide_navigation_bar_while_writing" android:key="settings_hide_navigation_bar_when_writing" android:defaultValue="false" />
+            <androidx.preference.SeslPreferenceCaption android:title="@string/settings_hide_navigation_bar_while_writing_summary" android:key="settings_hide_navigation_bar_while_writing_summary" />
+        </androidx.preference.PreferenceCategory>
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="@string/settings_objects_category">
+        <androidx.preference.SwitchPreferenceCompat android:title="@string/settings_show_links_in_notes" android:key="settings_show_links_in_notes" android:defaultValue="true" />
+        <androidx.preference.SeslPreferenceCaption android:title="@string/settings_show_links_in_notes_summary" />
+        <androidx.preference.SwitchPreferenceCompat android:title="@string/settings_clipping_options" android:key="settings_clipping_options" android:defaultValue="true" />
+        <androidx.preference.SeslPreferenceCaption android:title="@string/settings_clipping_options_simple_summary" android:key="settings_clipping_options_summary" />
+        <androidx.preference.SwitchPreferenceCompat android:title="@string/settings_show_web_previews" android:key="settings_show_web_previews" android:defaultValue="false" />
+        <androidx.preference.SwitchPreferenceCompat android:title="@string/settings_action_icons" android:key="settings_action_icons" android:defaultValue="true" />
+        <com.samsung.android.support.senl.nt.app.settings.common.component.SettingsSwitchPreferenceScreen android:title="@string/settings_handwriting_recognition" android:key="settings_handwriting_recognition" />
+        <androidx.preference.SwitchPreferenceCompat android:title="@string/settings_match_pasted_text_to_note_formatting" android:key="settings_match_pasted_text_to_note_formatting" android:defaultValue="false" />
+        <androidx.preference.SeslPreferenceCaption android:title="@string/settings_match_pasted_text_to_note_formatting_summary" android:key="settings_match_pasted_text_to_note_formatting_summary" />
+        <androidx.preference.SwitchPreferenceCompat android:title="@string/setting_use_bluetooth" android:key="settings_recording_via_bluetooth" android:defaultValue="false" />
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="@string/settings_old_notes_category" android:key="settings_old_notes_category">
+        <androidx.preference.Preference android:title="@string/settings_convert_your_notes" android:key="settings_convert_your_notes" />
+        <androidx.preference.Preference android:title="@string/settings_import_notes" android:key="settings_import_notes" />
+        <androidx.preference.SeslPreferenceCaption android:title="@string/settings_import_description" />
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory />
+    <com.samsung.android.support.senl.nt.app.settings.common.component.BottomDummyPreferenceCategory android:key="settings_bottom_dummy_preference_category" />
+</androidx.preference.PreferenceScreen>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/search_tag_container" android:background="@drawable/search_filter_background" android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textAppearance="@style/SearchHeader" android:id="@id/tag_header" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/search_recent_header_margin_top" android:layout_marginBottom="@dimen/search_recent_header_margin_bottom" android:text="@string/tags_recent" android:textAlignment="viewStart" android:layout_marginStart="@dimen/search_filters_header_margin_start_end" android:paddingVertical="@dimen/search_recent_header_padding_top_bottom" />
+    <com.samsung.android.support.senl.nt.app.main.noteslist.search.view.FlexboxHashTagView android:orientation="horizontal" android:id="@id/flexbox_tag_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:importantForAccessibility="no" android:paddingStart="10.0dp" android:paddingEnd="@dimen/search_recent_padding_end" app:flexWrap="wrap" />
+</LinearLayout>

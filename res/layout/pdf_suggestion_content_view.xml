@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="horizontal" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingHorizontal="12.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/pdf_suggestion_icon" android:background="@drawable/pdf_suggestion_thumbnail_background" android:layout_width="@dimen/pdf_suggestion_thumbnail_size" android:layout_height="@dimen/pdf_suggestion_thumbnail_size" android:foreground="@drawable/pdf_suggestion_thumbnail_stroke" android:scaleType="centerCrop" android:importantForAccessibility="no" />
+    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10.0dp">
+        <TextView android:textAppearance="@style/RobotoMediumStyle" android:textSize="12.0sp" android:textColor="@color/pdf_suggestion_text_primary" android:ellipsize="end" android:id="@id/pdf_suggestion_file_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="@dimen/pdf_suggestion_file_name_max_width" android:maxLines="1" />
+        <TextView android:textSize="10.0sp" android:textColor="@color/pdf_suggestion_text_secondary" android:ellipsize="end" android:id="@id/pdf_suggestion_file_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="@dimen/pdf_suggestion_file_name_max_width" android:maxLines="1" />
+    </LinearLayout>
+</LinearLayout>

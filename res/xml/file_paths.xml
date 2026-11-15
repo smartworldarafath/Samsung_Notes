@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path name="notes_share_files" path="share/" />
+    <cache-path name="notes_share" path="share" />
+    <external-path name="external_files" path="." />
+</paths>

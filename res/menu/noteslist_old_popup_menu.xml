@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:icon="@drawable/ic_move" android:id="@id/move" android:title="@string/action_move" />
+    <item android:icon="@drawable/ic_switch" android:id="@id/convert" android:title="@string/convert" />
+    <item android:icon="@drawable/ic_share_point_3_connected_dotted" android:id="@id/share" android:title="@string/action_share" />
+    <item android:icon="@drawable/ic_delete_uninstall_remove_trash" android:id="@id/delete" android:title="@string/action_delete" />
+    <item android:icon="@drawable/ic_favorite" android:id="@id/action_remove_from_favorites" android:title="@string/composer_remove_from_favorite" />
+    <item android:icon="@drawable/ic_add_to_favorite_star_plus" android:id="@id/action_add_to_favorites" android:title="@string/composer_add_to_favorite" />
+</menu>

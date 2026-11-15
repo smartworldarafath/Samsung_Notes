@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="80.0dp" android:width="64.0dp" android:autoMirrored="true" android:viewportWidth="64.0" android:viewportHeight="80.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <group android:translateX="8.25" android:translateY="1.0">
+        <group android:translateY="32.0">
+            <clip-path android:pathData="M12.675,0H14.817C20.993,0 26,5.214 26,11.646V18.051L12.675,18.051V0ZM26,18.051V32.462C26,39.939 20.18,46 13,46C5.82,46 0,39.939 0,32.462V18.051L12.675,18L26,18.051ZM0,18.051V11.646C0,5.214 5.007,0 11.183,0H12.675V18.051H0Z" />
+            <path android:fillColor="@drawable/$comp_decor_zoom_ic_help_canvas_lock_laptop__0" android:pathData="M25.157,-1.879L1.057,-2.039C-0.697,-2.05 -2.128,-0.621 -2.139,1.155L-2.496,57.591C-2.507,59.366 -1.094,60.815 0.661,60.826L24.76,60.985C26.515,60.997 27.946,59.567 27.957,57.792L28.313,1.356C28.325,-0.419 26.912,-1.868 25.157,-1.879Z" />
+            <path android:fillColor="#b9c1cd" android:pathData="M0,18.022V11.627C0,5.206 5.135,0 11.469,0H13V18.022H0Z" />
+            <path android:fillColor="@drawable/$comp_decor_zoom_ic_help_canvas_lock_laptop__1" android:pathData="M0,18.022V11.627C0,5.206 5.135,0 11.469,0H13V18.022H0Z" />
+            <path android:fillColor="#b9c1cd" android:pathData="M26,18.022V11.627C26,5.206 20.865,0 14.531,0H13V18.022H26Z" />
+            <path android:fillColor="@drawable/$comp_decor_zoom_ic_help_canvas_lock_laptop__2" android:pathData="M26,18.022V11.627C26,5.206 20.865,0 14.531,0H13V18.022H26Z" />
+        </group>
+        <group android:translateX="33.5" android:translateY="0.0">
+            <path android:fillColor="@drawable/$comp_decor_zoom_ic_help_canvas_lock_laptop__3" android:pathData="M14,7V18C14,21.866 10.866,25 7,25C3.134,25 0,21.866 0,18V7C0,3.134 3.134,0 7,0C10.866,0 14,3.134 14,7Z" android:strokeAlpha="0.8" android:fillAlpha="0.8" />
+        </group>
+        <group android:translateX="33.5" android:translateY="28.0">
+            <path android:fillColor="@drawable/$comp_decor_zoom_ic_help_canvas_lock_laptop__4" android:pathData="M14,18V7C14,3.134 10.866,0 7,0C3.134,0 0,3.134 0,7V18C0,21.866 3.134,25 7,25C10.866,25 14,21.866 14,18Z" android:strokeAlpha="0.8" android:fillAlpha="0.8" />
+        </group>
+        <path android:fillColor="#ffd0d0d0" android:pathData="M40.5,43.5 L41,43.5 L41,10.5 L40.5,10.5 L40,10.5 L40,43.5 L40.5,43.5 Z M40.5,48 L43.3868,43 L37.6132,43 L40.5,48 Z M40.5,6 L37.6133,11 L43.3868,11 L40.5,6 Z" />
+    </group>
+</vector>

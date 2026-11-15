@@ -1,0 +1,67 @@
+.class public final Landroidx/fragment/app/r;
+.super Ljava/lang/Object;
+.source "r8-map-id-9f87da9e7608372616d58c6c762a522dba22c90d56d24a8ee165917e8cdfe541"
+
+# interfaces
+.implements Landroid/content/DialogInterface$OnCancelListener;
+
+
+# instance fields
+.field public final synthetic a:Landroidx/fragment/app/v;
+
+
+# direct methods
+.method public constructor <init>(Landroidx/fragment/app/v;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput-object p1, p0, Landroidx/fragment/app/r;->a:Landroidx/fragment/app/v;
+
+    .line 5
+    .line 6
+    return-void
+.end method
+
+
+# virtual methods
+.method public final onCancel(Landroid/content/DialogInterface;)V
+    .locals 0
+
+    .line 1
+    iget-object p0, p0, Landroidx/fragment/app/r;->a:Landroidx/fragment/app/v;
+
+    .line 2
+    .line 3
+    invoke-static {p0}, Landroidx/fragment/app/v;->access$000(Landroidx/fragment/app/v;)Landroid/app/Dialog;
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-object p1
+
+    .line 7
+    if-eqz p1, :cond_0
+
+    .line 8
+    .line 9
+    invoke-static {p0}, Landroidx/fragment/app/v;->access$000(Landroidx/fragment/app/v;)Landroid/app/Dialog;
+
+    .line 10
+    .line 11
+    .line 12
+    move-result-object p1
+
+    .line 13
+    invoke-virtual {p0, p1}, Landroidx/fragment/app/v;->onCancel(Landroid/content/DialogInterface;)V
+
+    .line 14
+    .line 15
+    .line 16
+    :cond_0
+    return-void
+.end method

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout style="@style/OriginItemMenuContainer"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/ai_menu_auto_format_type_item_icon" android:src="@drawable/origin_ic_summary_style_standard" style="@style/OriginItemMenuIcon" />
+    <LinearLayout android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="174.0dp">
+        <TextView android:id="@id/ai_menu_auto_format_type_item_text" android:text="Default" style="@style/OriginItemMenuName" />
+    </LinearLayout>
+    <ImageView android:layout_gravity="end|center" android:id="@id/ai_menu_auto_format_type_item_check" android:visibility="gone" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_done_selected_checkmark" android:layout_marginStart="16.0dp" app:tint="@color/ai_ai_summary_style_text_item_selected" />
+</LinearLayout>

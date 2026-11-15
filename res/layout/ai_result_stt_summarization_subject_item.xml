@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/subject_view" android:paddingTop="@dimen/ai_result_stt_side_margin_size" android:clickable="true" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/ai_result_stt_side_margin_size"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:id="@id/subject_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textDirection="anyRtl" style="@style/SummarySubjectTextStyle" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/subject_time" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/stt_summarization_subject_spacing">
+        <TextView android:id="@id/time_title" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/SummaryBoldTextStyle" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="|" android:layout_marginStart="4.0dp" android:layout_marginEnd="4.0dp" style="@style/SummaryBoldTextStyle" />
+        <TextView android:id="@id/time" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/SummaryBodyTextStyle" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@id/subject_participants" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/stt_summarization_subsection_spacing">
+        <TextView android:id="@id/participants_title" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/SummaryBoldTextStyle" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="|" android:layout_marginStart="4.0dp" android:layout_marginEnd="4.0dp" style="@style/SummaryBoldTextStyle" />
+        <TextView android:id="@id/participants" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/SummaryBodyTextStyle" />
+    </LinearLayout>
+</LinearLayout>

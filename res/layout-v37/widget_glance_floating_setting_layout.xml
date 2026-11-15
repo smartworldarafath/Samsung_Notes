@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@id/widget_setting_layout_root" android:background="@color/widget_setting_background" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.appbar.AppBarLayout android:id="@id/appbar" android:layout_width="match_parent" android:layout_height="?actionBarSize">
+        <View android:layout_gravity="bottom" android:background="@android:color/transparent" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="?actionBarSize" app:background="@android:color/transparent" />
+    </com.google.android.material.appbar.AppBarLayout>
+    <com.samsung.android.support.senl.nt.platform.framework.sem.widget.NestedScrollViewCustom android:scrollbarStyle="outsideOverlay" android:id="@id/widget_setting_scroll_view" android:background="@color/widget_setting_background" android:scrollbars="none" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@dimen/widget_setting_control_nested_scroll_padding_start" android:paddingEnd="@dimen/widget_setting_control_nested_scroll_padding_end" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <LinearLayout android:orientation="vertical" android:id="@id/widget_setting_control_menu_container" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <View android:id="@id/widget_setting_scroll_bottom_space" android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="136.0dp" />
+        </LinearLayout>
+    </com.samsung.android.support.senl.nt.platform.framework.sem.widget.NestedScrollViewCustom>
+    <com.google.android.material.oneui.floatingactioncontainer.FloatingToolbarLayout android:id="@id/sesl_floating_toolbar_layout" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:clipToOutline="false" app:layout_anchor="@id/appbar">
+        <androidx.appcompat.widget.Toolbar android:id="@id/toolbar" android:background="@android:color/transparent" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="?actionBarSize" android:clipToOutline="false" app:background="@color/widget_setting_background" app:layout_scrollFlags="scroll|enterAlways" />
+    </com.google.android.material.oneui.floatingactioncontainer.FloatingToolbarLayout>
+    <com.google.android.material.oneui.floatingactioncontainer.FloatingBottomLayout android:layout_gravity="bottom" android:id="@id/widget_setting_floating_bottom_layout" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:paddingVertical="14.0dp">
+        <com.google.android.material.oneui.dividerbuttonlayout.DividerButtonLayout android:layout_gravity="center" android:id="@id/divider_button_layout" android:layout_width="wrap_content" android:layout_height="52.0dp" />
+    </com.google.android.material.oneui.floatingactioncontainer.FloatingBottomLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

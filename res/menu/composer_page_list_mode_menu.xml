@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/comp_ic_page_sorter_selector" android:id="@id/page_sorter" android:title="@string/composer_sort_pages" app:contentDescription="@string/composer_sort_pages" app:showAsAction="always" />
+    <item android:icon="@drawable/comp_ic_page_link_selector" android:id="@id/page_link" android:title="@string/composer_page_contents" app:contentDescription="@string/composer_page_contents" app:showAsAction="always" />
+</menu>

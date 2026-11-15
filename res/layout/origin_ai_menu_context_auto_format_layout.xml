@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/ai_menu_context_auto_format" style="@style/OriginPopupMenuView"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:id="@id/ai_menu_context_auto_format_normal" style="@style/OriginItemMenuContainer">
+        <ImageView android:src="@drawable/ic_list_bullet" style="@style/OriginItemMenuIcon" />
+        <TextView android:text="@string/ai_auto_format_type_headers_and_bullets" style="@style/OriginItemMenuName" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@id/ai_menu_context_auto_format_meeting" style="@style/OriginItemMenuContainer">
+        <ImageView android:src="@drawable/ic_meeting_notes_text_clipboard" style="@style/OriginItemMenuIcon" />
+        <TextView android:text="@string/ai_auto_format_type_meeting" style="@style/OriginItemMenuName" />
+    </LinearLayout>
+</LinearLayout>

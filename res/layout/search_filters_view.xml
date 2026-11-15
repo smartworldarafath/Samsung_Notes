@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/search_filters_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="20.0dp" android:layout_alignParentTop="true"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="18.0dp">
+        <TextView android:textAppearance="@style/SearchHeader" android:gravity="start|center" android:id="@id/category_header" android:paddingTop="@dimen/search_filters_header_padding_top_bottom" android:paddingBottom="@dimen/search_filters_header_padding_top_bottom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:layout_marginBottom="6.0dp" android:minHeight="@dimen/search_filters_header_min_height" android:text="@string/audio_picker_search_filter" android:textAlignment="viewStart" android:layout_alignParentStart="true" />
+        <ImageView android:id="@id/collapse_expand_btn" android:background="@drawable/change_template_menu_ripple" android:padding="6.0dp" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@drawable/comp_template_item_menu_ic_expand" android:layout_centerVertical="true" android:rotation="180.0" android:layout_marginEnd="10.0dp" android:layout_alignParentEnd="true" app:tint="@color/search_filter_arrow_color" />
+    </RelativeLayout>
+    <LinearLayout android:orientation="vertical" android:background="@drawable/search_filter_background" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:id="@id/collapse_container" android:paddingBottom="18.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.samsung.android.support.senl.nt.app.main.noteslist.search.view.SearchFilterFolderView android:id="@id/filter_folder_view" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <com.samsung.android.support.senl.nt.app.main.noteslist.search.view.SearchFilterTimeView android:id="@id/filter_time_view" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <com.samsung.android.support.senl.nt.app.main.noteslist.search.view.SearchFilterTypeView android:id="@id/filter_type_view" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <com.samsung.android.support.senl.nt.app.main.noteslist.search.view.SearchFilterStickerView android:id="@id/filter_sticker_view" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <com.samsung.android.support.senl.nt.app.main.noteslist.search.view.SearchFilterSelectedView android:orientation="horizontal" android:id="@id/filter_selected_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/search_flexbox_filter_item_margin_start_end" app:flexWrap="wrap" />
+    </LinearLayout>
+</LinearLayout>

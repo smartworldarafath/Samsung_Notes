@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:padding="24.0dp" android:layout_width="340.0dp" android:layout_height="164.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="@dimen/progress_dialog_text_size" android:textColor="@color/progress_dialog_text_color" android:gravity="start" android:id="@id/progress_dialog_file_name" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <include android:id="@id/progress_bar" android:layout_width="match_parent" android:layout_height="5.0dp" android:layout_marginVertical="@dimen/progress_dialog_progressbar_margin_vertical" layout="@layout/notes_progress_horizontal" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="@dimen/progress_dialog_text_size" android:textColor="@color/progress_dialog_text_color" android:gravity="start" android:id="@id/progress_status" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" />
+        <TextView android:textSize="@dimen/progress_dialog_text_size" android:textColor="@color/progress_dialog_text_color" android:gravity="end" android:id="@id/progress_percent" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" />
+    </LinearLayout>
+</LinearLayout>

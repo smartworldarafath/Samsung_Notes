@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="20.0dp" android:width="20.0dp" android:viewportWidth="24.0" android:viewportHeight="24.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="@color/origin_menu_icon_color" android:pathData="M9.675,4.309H19.175C19.589,4.309 19.925,4.645 19.925,5.059C19.925,5.473 19.589,5.809 19.175,5.809H9.675C9.26,5.809 8.925,5.473 8.925,5.059C8.925,4.645 9.26,4.309 9.675,4.309Z" />
+    <path android:fillColor="@color/origin_menu_icon_color" android:pathData="M4.078,5.252C4.078,4.562 4.639,4 5.328,4C6.017,4 6.578,4.562 6.578,5.252C6.578,5.943 6.017,6.506 5.328,6.506C4.639,6.506 4.078,5.943 4.078,5.252Z" />
+    <path android:fillColor="@color/origin_menu_icon_color" android:pathData="M13,10.409V8.91H9.675C9.26,8.91 8.925,9.246 8.925,9.659C8.925,10.073 9.26,10.409 9.675,10.409H13Z" />
+    <path android:fillColor="@color/origin_menu_icon_color" android:pathData="M17.175,10.409C17.589,10.409 17.925,10.073 17.925,9.659C17.925,9.246 17.589,8.91 17.175,8.91H13V10.409H17.175Z" />
+    <path android:fillColor="@color/origin_menu_icon_color" android:pathData="M9.675,13.609H19.175C19.589,13.609 19.925,13.945 19.925,14.359C19.925,14.773 19.589,15.109 19.175,15.109H9.675C9.26,15.109 8.925,14.773 8.925,14.359C8.925,13.945 9.26,13.609 9.675,13.609Z" />
+    <path android:fillColor="@color/origin_menu_icon_color" android:pathData="M4.078,14.552C4.078,13.861 4.639,13.3 5.328,13.3C6.017,13.3 6.578,13.861 6.578,14.552C6.578,15.243 6.017,15.806 5.328,15.806C4.639,15.806 4.078,15.243 4.078,14.552Z" />
+    <path android:fillColor="@color/origin_menu_icon_color" android:pathData="M9.675,18.209H19.175C19.589,18.209 19.925,18.545 19.925,18.959C19.925,19.373 19.589,19.709 19.175,19.709H9.675C9.26,19.709 8.925,19.373 8.925,18.959C8.925,18.545 9.26,18.209 9.675,18.209Z" />
+</vector>

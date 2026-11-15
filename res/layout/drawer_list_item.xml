@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:gravity="center" android:id="@id/drawer_item_container" android:focusable="false" android:clickable="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:importantForAccessibility="yes" android:layout_marginHorizontal="@dimen/drawer_list_selected_item_layout_margin_start_end" android:layout_marginVertical="@dimen/basic_list_body_text_top_bottom_margin" android:defaultFocusHighlightEnabled="false"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/drawer_list_item_folder" />
+    <include android:visibility="gone" android:layout_marginHorizontal="4.0dp" layout="@layout/drawer_list_item_divider" />
+    <include layout="@layout/drawer_list_item_manage_folder" />
+</FrameLayout>

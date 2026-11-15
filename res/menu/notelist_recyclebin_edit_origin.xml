@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/fab_close" android:id="@id/action_done" android:title="@string/cancel_btn" app:contentDescription="@string/cancel_btn" app:showAsAction="always" />
+    <item android:icon="@drawable/ic_restore_origin" android:id="@id/action_restore" android:title="@string/action_restore" app:contentDescription="@string/action_restore" app:showAsAction="always" />
+    <item android:icon="@drawable/ic_delete_uninstall_remove_trash" android:id="@id/action_delete" android:title="@string/action_delete" app:contentDescription="@string/action_delete" app:showAsAction="always" />
+</menu>

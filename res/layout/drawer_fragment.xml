@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.samsung.android.support.senl.nt.app.main.common.view.FolderPenRecyclerView android:scrollbarStyle="insideOverlay" android:id="@id/drawer_recyclerview" android:background="@drawable/drawer_fragment_bg" android:paddingTop="@dimen/drawer_recyclerview_padding_top" android:paddingBottom="@dimen/drawer_recyclerview_padding_bottom" android:scrollbars="vertical" android:clipToPadding="true" android:layout_width="match_parent" android:layout_height="match_parent" android:elevation="@dimen/drawer_elevation_opened" />
+    <ImageView android:layout_gravity="start|top" android:id="@id/drawer_button" android:background="@drawable/default_ripple_outside_view" android:padding="@dimen/drawer_button_icon_padding" android:focusable="true" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/drawer_button_margin_top" android:src="@drawable/ic_drawer" android:contentDescription="@string/collapse_navigation_drawer_description" android:layout_marginStart="@dimen/drawer_button_margin_start" android:elevation="@dimen/drawer_button_elevation" />
+</FrameLayout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="@dimen/setting_common_popup_width_v60" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.samsung.android.sdk.pen.setting.pencommon.SpenPenPreviewV2 android:id="@id/tape_preview" android:background="@drawable/rounding_bg" android:layout_width="264.0dp" android:layout_height="match_parent" android:paddingStart="70.0dp" android:paddingEnd="70.0dp" android:layout_marginStart="18.0dp" android:layout_marginEnd="18.0dp" app:enlargedValue="1.0" app:previewType="freeCurve" />
+</FrameLayout>

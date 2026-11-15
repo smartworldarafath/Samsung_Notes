@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="26.0dp" />
+    <stroke android:width="1.0dp" android:color="@color/widget_glance_setting_control_background_colors_popup_stroke_color" />
+</shape>

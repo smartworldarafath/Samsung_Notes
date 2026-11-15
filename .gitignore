@@ -1,0 +1,25 @@
+# Build and cache outputs
+build/
+dist/
+*.apk
+*.apks
+*.aab
+*.dex
+*.idsig
+
+# Keystores & sensitive credentials
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+.env
+.env.*
+
+# Logs, IDE, and temp files
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.bak

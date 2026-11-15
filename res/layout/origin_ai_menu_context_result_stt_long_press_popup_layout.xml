@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" style="@style/OriginPopupMenuView"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:id="@id/select_block" style="@style/OriginItemMenuContainer">
+        <ImageView android:src="@drawable/origin_ic_button_select_item_checkbox_checkmark_circle" style="@style/OriginItemMenuIcon" />
+        <TextView android:text="@string/ai_result_context_menu_select" style="@style/OriginItemMenuName" />
+    </LinearLayout>
+    <LinearLayout android:id="@id/edit_mode" style="@style/OriginItemMenuContainer">
+        <ImageView android:src="@drawable/ic_title_edit_text_character_pencil" style="@style/OriginItemMenuIcon" />
+        <TextView android:text="@string/ai_result_context_menu_action_edit" style="@style/OriginItemMenuName" />
+    </LinearLayout>
+    <LinearLayout android:id="@id/copy_all" style="@style/OriginItemMenuContainer">
+        <ImageView android:src="@drawable/ic_copy_rectangle_portrait_on_rectangle_portrait" style="@style/OriginItemMenuIcon" />
+        <TextView android:text="@string/ai_result_context_menu_copy_all" style="@style/OriginItemMenuName" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="widget_glance_medium_sub_title_margin_bottom">3.0dp</dimen>
+</resources>

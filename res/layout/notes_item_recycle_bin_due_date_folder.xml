@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_gravity="bottom" android:id="@id/recycle_bin_due_date" android:background="@color/noteslist_item_due_date_view_bg_color" android:layout_width="wrap_content" android:layout_height="@dimen/notes_list_item_due_date_view_height"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="@dimen/notes_list_item_due_date_text_size" android:textColor="@color/noteslist_item_trash_title_color_white" android:layout_gravity="start|center" android:id="@id/recycle_bin_due_date_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="@dimen/notes_folder_item_due_date_padding_start" />
+    <ImageView android:layout_gravity="end|center" android:id="@id/recycle_bin_due_date_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/recycle_bin_due_date_icon" android:paddingEnd="@dimen/notes_folder_item_due_date_padding_end" />
+</FrameLayout>

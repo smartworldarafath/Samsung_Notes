@@ -1,0 +1,32 @@
+.class public final Lcom/google/auth/oauth2/u0;
+.super Lcom/google/auth/oauth2/o0;
+.source "r8-map-id-9f87da9e7608372616d58c6c762a522dba22c90d56d24a8ee165917e8cdfe541"
+
+
+# virtual methods
+.method public final a()Lcom/google/auth/oauth2/OAuth2Credentials;
+    .locals 1
+
+    .line 1
+    new-instance v0, Lcom/google/auth/oauth2/OAuth2CredentialsWithRefresh;
+
+    .line 2
+    .line 3
+    invoke-direct {v0, p0}, Lcom/google/auth/oauth2/OAuth2CredentialsWithRefresh;-><init>(Lcom/google/auth/oauth2/u0;)V
+
+    .line 4
+    .line 5
+    .line 6
+    return-object v0
+.end method
+
+.method public final b(Lcom/google/auth/oauth2/AccessToken;)Lcom/google/auth/oauth2/o0;
+    .locals 0
+
+    .line 1
+    iput-object p1, p0, Lcom/google/auth/oauth2/o0;->a:Lcom/google/auth/oauth2/AccessToken;
+
+    .line 2
+    .line 3
+    return-object p0
+.end method

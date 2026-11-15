@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:id="@id/bubble_help_drag_handwriting" android:background="@drawable/comp_bubble_help_bg" android:visibility="gone" android:layout_width="@dimen/bubble_help_width" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="end|center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/bubble_help_close_btn_margin" android:paddingEnd="@dimen/bubble_help_close_btn_margin">
+            <ImageView android:id="@id/bubble_help_drag_handwriting_close" android:background="@drawable/bubble_help_close_ripple_circle_effect" android:layout_width="@dimen/bubble_help_close_btn_size" android:layout_height="@dimen/bubble_help_close_btn_size" android:src="@drawable/bubble_help_ic_close" android:contentDescription="@string/composer_string_close" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/bubble_help_drag_handwriting_ftu" android:paddingBottom="8.0dp" android:visibility="gone" android:layout_width="@dimen/bubble_help_width" android:layout_height="@dimen/bubble_help_guide_height" android:paddingStart="@dimen/bubble_help_padding" android:paddingEnd="@dimen/bubble_help_padding">
+            <com.samsung.android.support.senl.nt.base.winset.view.SwipeViewFlipper android:id="@id/bubble_help_drag_handwriting_flipper" android:focusable="false" android:clickable="false" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" />
+        </LinearLayout>
+        <TextView android:textSize="@dimen/bubble_help_title_text_size" android:textColor="@color/bubble_help_body_color" android:id="@id/bubble_help_drag_handwriting_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:text="@string/bubble_help_drag_handwriting_title" android:paddingStart="@dimen/bubble_help_padding" android:paddingEnd="@dimen/bubble_help_padding" />
+        <TextView android:textSize="@dimen/bubble_help_body_text_size" android:textColor="@color/bubble_help_body_color" android:id="@id/bubble_help_drag_handwriting_body" android:paddingBottom="@dimen/bubble_help_padding" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:text="@string/bubble_help_drag_handwriting_body" android:paddingStart="@dimen/bubble_help_padding" android:paddingEnd="@dimen/bubble_help_padding" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:id="@id/checkbox_withtext" android:background="@drawable/select_all_checkbox_layout_selector" android:focusable="true" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="@dimen/select_all_with_text_min_width" android:layout_marginStart="@dimen/select_all_with_text_margin_horizontal">
+        <CheckBox android:theme="@style/CheckBox" android:layout_gravity="center" android:id="@id/checkbox_all" android:focusable="false" android:clickable="false" android:duplicateParentState="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/checkbox_default_margin" android:layout_marginEnd="@dimen/checkbox_default_margin" />
+        <TextView android:enabled="false" android:id="@id/check_all_text" android:focusable="false" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/all_checkbox" style="@style/MultiSelectionCheckboxTextStyle" />
+    </LinearLayout>
+    <FrameLayout android:layout_gravity="center_vertical" android:id="@id/checkbox_info_container" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginEnd="@dimen/select_all_with_text_margin_horizontal" android:layout_toEndOf="@id/checkbox_withtext" android:paddingHorizontal="@dimen/select_all_with_text_msg_padding_horizontal">
+        <TextView android:textAppearance="@style/OneUISansGUIRegularStyle" android:textStyle="bold" android:id="@id/check_info" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textFontWeight="700" style="@style/MultiSelectionCountTextStyle" />
+        <TextView android:textAppearance="@style/OneUISansGUIRegularStyle" android:textStyle="bold" android:layout_gravity="center" android:id="@id/side_text" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingEnd="4.0dp" android:textFontWeight="700" style="@style/MultiSelectionCountTextStyle" />
+    </FrameLayout>
+</merge>

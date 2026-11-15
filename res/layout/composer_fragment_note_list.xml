@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/composer_fragment_for_list_system_area" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:tag="system_area_top" android:layout_width="match_parent" android:layout_height="10.0dp" android:importantForAccessibility="no" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
+        <View android:tag="system_area_start" android:layout_width="0.0dp" android:layout_height="match_parent" android:importantForAccessibility="no" />
+        <FrameLayout android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0">
+            <include android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/composer_fragment_main" />
+        </FrameLayout>
+        <View android:tag="system_area_end" android:layout_width="0.0dp" android:layout_height="match_parent" android:importantForAccessibility="no" />
+    </LinearLayout>
+    <View android:tag="system_area_bottom" android:layout_width="match_parent" android:layout_height="0.0dp" android:importantForAccessibility="no" />
+</LinearLayout>

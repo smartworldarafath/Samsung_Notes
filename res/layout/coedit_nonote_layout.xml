@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.samsung.android.support.senl.nt.app.main.noteslist.view.NoNoteLayout android:background="@color/noteslist_fragment_bg_color" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.samsung.android.support.senl.nt.base.winset.view.BaseNestedScrollView android:id="@id/coedit_nonote_layout_container" android:scrollbars="vertical" android:clipToPadding="false" android:layout_width="0.0dp" android:layout_height="wrap_content" android:fillViewport="true" app:layout_constrainedHeight="true" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.48" app:layout_constraintWidth_percent="0.75">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textAppearance="@style/TextAppearanceNoItem" android:layout_gravity="center_horizontal" android:id="@id/no_note" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/co_edit_no_item" android:textAlignment="center" />
+            <TextView android:textAppearance="@style/TextAppearanceNoItemSub" android:layout_gravity="center" android:id="@id/no_note_sub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:text="@string/co_edit_no_item_sub_message" android:textAlignment="center" />
+            <Button android:theme="@style/CoeditContainedButtonTheme" android:layout_gravity="center_horizontal" android:id="@id/coedit_start_button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="23.0dp" android:text="@string/co_edit_start" android:paddingStart="26.0dp" android:paddingEnd="26.0dp" style="@style/ContainedButton" />
+        </LinearLayout>
+    </com.samsung.android.support.senl.nt.base.winset.view.BaseNestedScrollView>
+</com.samsung.android.support.senl.nt.app.main.noteslist.view.NoNoteLayout>

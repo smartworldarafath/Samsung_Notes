@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_first_item_margin" layout="@layout/comp_btn_todo" />
+    <include android:id="@id/richtext_favorite_container" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_favorite_textstyle_container" />
+    <include android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_textcolor" />
+    <include android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_textbgcolor" />
+    <include android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_text_format" />
+    <include android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_fontsize" />
+    <include android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_ai_menu" />
+    <include android:id="@id/richtext_undo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_undo" />
+    <include android:id="@id/richtext_redo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_redo" />
+    <include android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_bold" />
+    <include android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_italic" />
+    <include android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_underline" />
+    <include android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_strikethrough" />
+    <include android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_line_spacing" />
+    <include android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_number" />
+    <include android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_bullet" />
+    <include android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_align" />
+    <include android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_indent" />
+    <include android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_outdent" />
+    <include android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" android:layout_marginEnd="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_textbox" />
+    <include android:id="@id/richtext_table_StyleBtn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" android:layout_marginEnd="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_empty" />
+    <include android:id="@id/richtext_table_cell_StyleBtn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/comp_hw_floating_menu_item_gap" android:layout_marginEnd="@dimen/comp_hw_floating_menu_item_gap" layout="@layout/comp_btn_empty" />
+</LinearLayout>

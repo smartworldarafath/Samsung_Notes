@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="20.0dp" android:width="20.0dp" android:viewportWidth="20.0" android:viewportHeight="20.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="@color/origin_menu_icon_color" android:pathData="M6.667,2.708C4.48,2.708 2.708,4.481 2.708,6.667V13.333C2.708,15.519 4.48,17.292 6.667,17.292H10.378C10.875,17.292 11.353,17.095 11.705,16.743L16.743,11.705C17.094,11.353 17.292,10.877 17.292,10.379V6.667C17.292,4.481 15.519,2.708 13.333,2.708H6.667ZM3.958,6.667C3.958,5.171 5.17,3.958 6.667,3.958H13.333C14.829,3.958 16.042,5.171 16.042,6.667V10.271H13.812C11.856,10.271 10.27,11.857 10.27,13.813V16.042H6.667C5.17,16.042 3.958,14.829 3.958,13.333V6.667ZM11.52,15.159L15.158,11.521H13.812C12.546,11.521 11.52,12.547 11.52,13.813V15.159Z" android:fillType="evenOdd" />
+</vector>

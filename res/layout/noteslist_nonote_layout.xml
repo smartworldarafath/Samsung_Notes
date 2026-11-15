@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.samsung.android.support.senl.nt.app.main.noteslist.view.NoNoteLayout android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textAppearance="@style/TextAppearanceNoItem" android:id="@id/no_result" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/no_result_found" android:textAlignment="center" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.48" app:layout_constraintWidth_percent="0.75" />
+    <com.samsung.android.support.senl.nt.base.winset.view.BaseNestedScrollView android:scrollbars="vertical" android:clipToPadding="false" android:layout_width="0.0dp" android:layout_height="wrap_content" app:layout_constrainedHeight="true" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.48" app:layout_constraintWidth_percent="0.75">
+        <LinearLayout android:orientation="vertical" android:id="@id/no_note_container" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textAppearance="@style/TextAppearanceNoItem" android:layout_gravity="center_horizontal" android:id="@id/no_note" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/no_notes" android:textAlignment="center" />
+            <TextView android:textAppearance="@style/TextAppearanceNoItemSub" android:layout_gravity="center" android:id="@id/no_note_sub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/noteslist_no_item_sub_text_margin_top" android:text="@string/sub_no_notes" android:textAlignment="center" />
+        </LinearLayout>
+    </com.samsung.android.support.senl.nt.base.winset.view.BaseNestedScrollView>
+</com.samsung.android.support.senl.nt.app.main.noteslist.view.NoNoteLayout>

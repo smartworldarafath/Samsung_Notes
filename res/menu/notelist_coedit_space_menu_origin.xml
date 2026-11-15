@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/ic_edit_note_only_origin" android:id="@id/action_create_note" android:orderInCategory="100" android:title="@string/aircommand_create_note" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/three_pane_open" android:id="@id/action_three_pane_open" android:orderInCategory="100" android:title="@string/split_view" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/three_pane_close" android:id="@id/action_three_pane_close" android:orderInCategory="100" android:title="@string/exit_split_view" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/ic_gcs_spacelist_add_member" android:id="@id/action_group_member_list" android:orderInCategory="100" android:title="@string/action_group_member" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/ic_button_select_item_checkbox_checkmark_circle" android:id="@id/action_edit" android:orderInCategory="100" android:title="@string/action_edit" android:showAsAction="never" />
+    <item android:icon="@drawable/ic_grid_small_default_view_square_split_2x2" android:id="@id/action_viewby" android:orderInCategory="100" android:title="@string/noteslist_option_menu_view" android:showAsAction="never" />
+    <item android:icon="@drawable/ic_sort_by_arrow_trianglehead_down_text_horizontal" android:id="@id/action_sortby" android:orderInCategory="100" android:title="@string/noteslist_option_menu_sort" android:showAsAction="never" />
+    <item android:icon="@drawable/ic_import_arrow_turn_down_left_square" android:id="@id/action_import_notes" android:orderInCategory="100" android:title="@string/import_notes" android:showAsAction="never" />
+    <item android:icon="@drawable/ic_switch_to_coedit" android:id="@id/action_switch_to_note" android:orderInCategory="100" android:title="@string/co_edit_switch_to_note" android:showAsAction="never" />
+    <item android:icon="@drawable/ic_edit_rename_pencil" android:id="@id/action_rename_shared_notebook" android:orderInCategory="100" android:title="@string/co_edit_space_rename" app:showAsAction="never" />
+    <item android:icon="@drawable/ic_leave_origin" android:id="@id/action_leave_shared_notebook" android:orderInCategory="100" android:title="@string/co_edit_space_leave" app:showAsAction="never" />
+    <item android:icon="@drawable/ic_delete_uninstall_remove_trash" android:id="@id/action_delete_shared_notebook" android:orderInCategory="100" android:title="@string/co_edit_space_delete" app:showAsAction="never" />
+</menu>

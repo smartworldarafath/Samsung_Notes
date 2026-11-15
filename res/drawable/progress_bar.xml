@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list android:autoMirrored="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background" android:height="5.0dp">
+        <shape>
+            <solid android:color="@color/primary_progress_background" />
+        </shape>
+    </item>
+    <item android:id="@android:id/secondaryProgress" android:height="5.0dp">
+        <clip>
+            <shape>
+                <solid android:color="@color/primary_progress_background" />
+            </shape>
+        </clip>
+    </item>
+    <item android:id="@android:id/progress" android:height="5.0dp">
+        <scale android:gravity="start" android:scaleWidth="100%">
+            <shape android:shape="rectangle">
+                <corners android:radius="999.0dp" />
+                <gradient android:startColor="#387aff" android:endColor="#387aff" android:angle="0.0" android:type="linear" android:centerX="0.35" android:centerColor="#3dcc87" />
+            </shape>
+        </scale>
+    </item>
+</layer-list>

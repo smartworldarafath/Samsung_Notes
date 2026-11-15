@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/sub_folder_list_item_container" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/sub_folder_layout_margin_vertical" android:layout_marginBottom="@dimen/sub_folder_layout_margin_vertical"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

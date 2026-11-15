@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include android:id="@id/info_text_container" layout="@layout/ai_result_info_text_view_in_viewpager" />
+    <ImageView android:id="@id/ai_menu_result_recognized_hw_image" android:layout_width="match_parent" android:layout_height="wrap_content" android:scaleType="fitXY" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/info_text_container" />
+</androidx.constraintlayout.widget.ConstraintLayout>

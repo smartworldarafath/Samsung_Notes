@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@id/drawer_icon_layout" android:focusable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="@dimen/drawer_list_item_icon_layout_min_width" android:paddingHorizontal="@dimen/tablet_drawer_list_item_icon_layout_padding_horizontal" android:paddingVertical="@dimen/basic_list_body_text_top_bottom_padding"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/arrow_icon_container" android:visibility="gone" android:layout_width="@dimen/folder_list_item_arrow_container_size" android:layout_height="@dimen/folder_list_item_arrow_container_size">
+        <ImageView android:layout_gravity="center" android:id="@id/arrow_icon" android:duplicateParentState="false" android:layout_width="@dimen/folder_list_item_arrow_size" android:layout_height="@dimen/folder_list_item_arrow_size" />
+    </FrameLayout>
+    <ImageView android:layout_gravity="center" android:id="@id/icon" android:layout_width="@dimen/drawer_list_item_icon_size" android:layout_height="@dimen/drawer_list_item_icon_size" />
+</LinearLayout>

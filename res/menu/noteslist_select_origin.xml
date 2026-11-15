@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/ic_search" android:id="@id/action_search" android:orderInCategory="100" android:title="@string/action_search" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/ic_edit_note_only_origin" android:id="@id/action_create_note" android:orderInCategory="100" android:title="@string/aircommand_create_note" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/fab_pdf" android:id="@id/action_pdf" android:orderInCategory="100" android:title="@string/import_pdf" app:showAsAction="ifRoom" />
+    <group android:id="@id/group_note_style">
+        <item android:icon="@drawable/fab_notestyle" android:id="@id/action_fab_note_style" android:orderInCategory="100" android:title="@string/composer_note_style" app:showAsAction="ifRoom" />
+    </group>
+    <group android:id="@id/group_three_pane">
+        <item android:icon="@drawable/three_pane_open" android:id="@id/action_three_pane_open" android:orderInCategory="100" android:title="@string/split_view" app:showAsAction="ifRoom" />
+        <item android:icon="@drawable/three_pane_close" android:id="@id/action_three_pane_close" android:orderInCategory="100" android:title="@string/exit_split_view" app:showAsAction="ifRoom" />
+    </group>
+    <group android:id="@id/action_more" android:orderInCategory="50">
+        <item android:icon="@drawable/ic_button_select_item_checkbox_checkmark_circle" android:id="@id/action_edit" android:orderInCategory="100" android:title="@string/action_edit" android:showAsAction="never" />
+        <item android:icon="@drawable/ic_grid_small_default_view_square_split_2x2" android:id="@id/action_viewby" android:orderInCategory="100" android:title="@string/noteslist_option_menu_view" android:showAsAction="never" />
+        <item android:icon="@drawable/ic_sort_by_arrow_trianglehead_down_text_horizontal" android:id="@id/action_sortby" android:orderInCategory="100" android:title="@string/noteslist_option_menu_sort" android:showAsAction="never" />
+        <item android:icon="@drawable/ic_create_folder_origin" android:id="@id/action_add_folder" android:orderInCategory="100" android:title="@string/add_category" android:showAsAction="never" />
+        <item android:icon="@drawable/ic_manage_folder" android:id="@id/action_manage_folder" android:orderInCategory="100" android:title="@string/manage_folder" android:showAsAction="never" />
+        <item android:icon="@drawable/ic_pin" android:id="@id/action_pin_to_favorites" android:orderInCategory="100" android:title="@string/dialog_sort_by_pin_favorite_to_top" android:showAsAction="never" />
+    </group>
+</menu>

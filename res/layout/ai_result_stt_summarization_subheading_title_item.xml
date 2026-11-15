@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/subheading_title_view" android:clickable="true" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/stt_summarization_subheading_spacing" android:paddingHorizontal="@dimen/ai_result_stt_side_margin_size"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:id="@id/subheading_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textDirection="anyRtl" style="@style/SummarySubHeadingTextStyle" />
+</LinearLayout>

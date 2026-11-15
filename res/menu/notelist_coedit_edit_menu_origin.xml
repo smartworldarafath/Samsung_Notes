@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/fab_close" android:id="@id/action_done" android:title="@string/cancel_btn" app:contentDescription="@string/cancel_btn" app:showAsAction="always" />
+    <item android:icon="@drawable/ic_save_arrow_down_square" android:id="@id/action_save_to_device" android:orderInCategory="100" android:title="@string/composer_save_to_device" app:contentDescription="@string/composer_save_to_device" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/ic_save_as_arrow_down_square_line" android:id="@id/action_save_as_file" android:orderInCategory="100" android:title="@string/action_save_as" app:contentDescription="@string/action_save_as" app:showAsAction="never" />
+    <item android:icon="@drawable/ic_share_point_3_connected_dotted" android:id="@id/action_share" android:orderInCategory="100" android:title="@string/action_share" app:contentDescription="@string/action_share" app:showAsAction="never" />
+    <item android:icon="@drawable/ic_switch_to_coedit" android:id="@id/action_switch_to_notebook" android:orderInCategory="100" android:title="@string/co_edit_switch_to_notebook" app:contentDescription="@string/co_edit_switch_to_notebook" app:showAsAction="never" />
+    <item android:icon="@drawable/ic_delete_uninstall_remove_trash" android:id="@id/action_delete" android:orderInCategory="100" android:title="@string/action_delete" app:showAsAction="never" />
+    <item android:icon="@drawable/ic_leave_rectangle_portrait_and_arrow_right" android:id="@id/action_leave_shared_note" android:visible="false" android:orderInCategory="100" android:title="@string/gcs_group_edit_menu_dialog_action_leave" app:contentDescription="@string/gcs_group_edit_menu_dialog_action_leave" app:showAsAction="never" />
+</menu>

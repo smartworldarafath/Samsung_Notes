@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/rt_font_size_step_header" android:layout_width="match_parent" android:layout_height="wrap_content" android:minWidth="@dimen/composer_rich_text_menu_font_size_dropdown_list_popup_min_width"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:baselineAligned="false">
+            <LinearLayout android:gravity="start" android:id="@id/rt_font_size_decrease" android:background="?android:selectableItemBackground" android:paddingTop="12.0dp" android:paddingBottom="9.0dp" android:focusable="true" android:clickable="true" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:contentDescription="@string/composer_tbopt_decrease_font_size" android:importantForAccessibility="yes" android:paddingStart="@dimen/composer_rich_text_menu_font_size_step_side_margin" android:tooltipText="@string/composer_tbopt_decrease_font_size">
+                <ImageView android:layout_width="@dimen/composer_rich_text_menu_font_size_step_icon" android:layout_height="@dimen/composer_rich_text_menu_font_size_step_icon" android:src="@drawable/ic_rt_font_size_step_down" />
+            </LinearLayout>
+            <LinearLayout android:gravity="end" android:orientation="horizontal" android:id="@id/rt_font_size_increase" android:background="?android:selectableItemBackground" android:paddingTop="12.0dp" android:paddingBottom="9.0dp" android:focusable="true" android:clickable="true" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:contentDescription="@string/composer_tbopt_increase_font_size" android:importantForAccessibility="yes" android:paddingEnd="@dimen/composer_rich_text_menu_font_size_step_side_margin" android:tooltipText="@string/composer_tbopt_increase_font_size">
+                <ImageView android:layout_width="@dimen/composer_rich_text_menu_font_size_step_icon" android:layout_height="@dimen/composer_rich_text_menu_font_size_step_icon" android:src="@drawable/ic_rt_font_size_step_up" />
+            </LinearLayout>
+        </LinearLayout>
+        <View android:layout_gravity="center" android:background="@color/composer_rich_text_menu_font_size_step_divider_color" android:layout_width="1.0dp" android:layout_height="@dimen/composer_rich_text_menu_font_size_step_divider_height" />
+    </FrameLayout>
+    <View android:background="@drawable/comp_rt_menu_font_size_step_dotted_divider" android:layout_width="match_parent" android:layout_height="3.0dp" android:layerType="software" android:importantForAccessibility="no" android:layout_marginStart="19.0dp" android:layout_marginEnd="19.0dp" />
+</LinearLayout>

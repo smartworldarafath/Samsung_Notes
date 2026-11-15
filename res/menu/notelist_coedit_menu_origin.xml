@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/ic_search" android:id="@id/action_search" android:orderInCategory="100" android:title="@string/action_search" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/ic_edit_note_only_origin" android:id="@id/action_create_note" android:orderInCategory="100" android:title="@string/aircommand_create_note" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/three_pane_open" android:id="@id/action_three_pane_open" android:orderInCategory="100" android:title="@string/split_view" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/three_pane_close" android:id="@id/action_three_pane_close" android:orderInCategory="100" android:title="@string/exit_split_view" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/ic_button_select_item_checkbox_checkmark_circle" android:id="@id/action_edit" android:orderInCategory="100" android:title="@string/action_edit" android:showAsAction="never" app:showAsAction="never" />
+    <item android:icon="@drawable/ic_grid_small_default_view_square_split_2x2" android:id="@id/action_viewby" android:orderInCategory="100" android:title="@string/noteslist_option_menu_view" android:showAsAction="never" app:showAsAction="never" />
+    <item android:icon="@drawable/ic_sort_by_arrow_trianglehead_down_text_horizontal" android:id="@id/action_sortby" android:orderInCategory="100" android:title="@string/noteslist_option_menu_sort" android:showAsAction="never" app:showAsAction="never" />
+    <item android:icon="@drawable/origin_ic_notes" android:id="@id/action_old_shared_notebook" android:orderInCategory="100" android:title="@string/co_edit_action_old_shared_notebook" app:showAsAction="never" />
+    <item android:icon="@drawable/ic_add_to_shared_album_folder_person_plus" android:id="@id/action_create_notebook" android:orderInCategory="100" android:title="@string/action_add_gcs_group" app:showAsAction="never" />
+    <item android:icon="@drawable/ic_all_reminder_checkmark_square_on_square" android:id="@id/action_mark_all_as_read" android:orderInCategory="100" android:title="@string/co_edit_action_mark_all_as_read" app:showAsAction="never" />
+</menu>

@@ -1,0 +1,45 @@
+.class public final Lcom/samsung/android/support/senl/nt/base/R$bool;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/samsung/android/support/senl/nt/base/R;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "bool"
+.end annotation
+
+
+# static fields
+.field public static config_materialPreferenceIconSpaceReserved:I = 0x7f050000
+
+.field public static hide_status_bar:I = 0x7f050005
+
+.field public static sesl_action_bar_text_item_mode:I = 0x7f050006
+
+.field public static sesl_config_closeDialogWhenTouchOutside:I = 0x7f050007
+
+.field public static sesl_config_desktop_mode:I = 0x7f050008
+
+.field public static sesl_config_showMenuShortcutsWhenKeyboardPresent:I = 0x7f050009
+
+.field public static sesl_responsive_pane_navigation_drawer_default_open:I = 0x7f05000a
+
+.field public static sesl_seekbar_sliding_animation:I = 0x7f05000b
+
+
+# direct methods
+.method private constructor <init>()V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method

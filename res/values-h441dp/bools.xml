@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="hide_status_bar">false</bool>
+    <bool name="show_expanded_appbar">false</bool>
+</resources>

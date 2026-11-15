@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ai_menu_context_drawing_assist" style="@style/OriginPopupMenuView"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ScrollView android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <LinearLayout android:orientation="vertical" android:id="@id/ai_menu_context_inner_container" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <LinearLayout android:id="@id/ai_menu_context_drawing_assist_create_image" style="@style/OriginItemMenuContainer">
+                <ImageView android:src="@drawable/ic_visual_toolkit_easel" style="@style/OriginItemMenuIcon" />
+                <TextView android:text="@string/ai_creative_studio_create_new_image" style="@style/OriginItemMenuName" />
+            </LinearLayout>
+            <LinearLayout android:id="@id/ai_menu_context_drawing_assist_generate_image" style="@style/OriginItemMenuContainer">
+                <ImageView android:src="@drawable/ic_sketch_to_image_paintbrush_scribble" style="@style/OriginItemMenuIcon" />
+                <TextView android:text="@string/ai_creative_studio_generate_from_existing" style="@style/OriginItemMenuName" />
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:id="@id/ai_menu_context_list_item_divider" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/origin_ai_menu_context_list_item_divider_horizontal_padding">
+                <ImageView android:gravity="center" android:layout_gravity="center_vertical" android:layout_width="match_parent" android:layout_height="@dimen/ai_menu_context_list_item_divider_height" android:src="@drawable/ai_menu_context_list_item_divider_bg" />
+            </LinearLayout>
+            <LinearLayout android:id="@id/ai_menu_context_drawing_assist_sticker" style="@style/OriginItemMenuContainer">
+                <ImageView android:src="@drawable/ic_sticker_face_smiling" style="@style/OriginItemMenuIcon" />
+                <TextView android:text="@string/ai_creative_studio_sticker" style="@style/OriginItemMenuName" />
+            </LinearLayout>
+            <LinearLayout android:id="@id/ai_menu_context_drawing_assist_invitation" style="@style/OriginItemMenuContainer">
+                <ImageView android:src="@drawable/ic_event_calendar_line_2" style="@style/OriginItemMenuIcon" />
+                <TextView android:text="@string/ai_creative_studio_invitation" style="@style/OriginItemMenuName" />
+            </LinearLayout>
+            <LinearLayout android:id="@id/ai_menu_context_drawing_assist_greeting_card" style="@style/OriginItemMenuContainer">
+                <ImageView android:src="@drawable/ic_greeting_card" style="@style/OriginItemMenuIcon" />
+                <TextView android:text="@string/ai_creative_studio_greeting_card" style="@style/OriginItemMenuName" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

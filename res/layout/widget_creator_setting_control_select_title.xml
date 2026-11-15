@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/select_title_container" android:layout_width="wrap_content" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textAppearance="@style/RobotoBoldStyle" android:textSize="20.0dp" android:textColor="@color/widget_setting_title_color" android:ellipsize="end" android:layout_gravity="center_vertical" android:id="@id/select_count_text" android:paddingTop="10.0dp" android:paddingBottom="10.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4/4" android:maxLines="1" android:paddingStart="18.0dp" android:paddingEnd="18.0dp" android:layout_marginStart="-18.0dp" />
+</FrameLayout>

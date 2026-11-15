@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:height="15.0dp" android:width="15.0dp" android:drawable="@drawable/recycle_bin_due_date_icon_simple_list_bg" android:top="4.0dp" android:bottom="13.0dp" android:start="13.0dp" android:end="4.0dp" />
+    <item android:height="11.0dp" android:width="11.0dp" android:drawable="@drawable/recycle_bin_due_date_icon" android:top="6.0dp" android:bottom="15.0dp" android:start="15.0dp" android:end="6.0dp" />
+</layer-list>

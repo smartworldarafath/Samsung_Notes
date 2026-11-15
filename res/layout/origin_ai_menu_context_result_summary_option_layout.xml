@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/ai_context_layout" style="@style/OriginPopupMenuView"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:id="@id/ai_menu_btn_standard" style="@style/OriginItemMenuContainer">
+        <ImageView android:src="@drawable/origin_ic_summary_style_standard" style="@style/OriginItemMenuIcon" />
+        <LinearLayout android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="174.0dp">
+            <TextView android:id="@id/ai_menu_txt_standard" android:text="@string/ai_summarize_option_dialog_standard" style="@style/OriginItemMenuName" />
+        </LinearLayout>
+        <ImageView android:layout_gravity="end|center" android:id="@id/ai_menu_icon_standard_checked" android:visibility="gone" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_done_selected_checkmark" android:layout_marginStart="16.0dp" app:tint="@color/ai_ai_summary_style_text_item_selected" />
+    </LinearLayout>
+    <LinearLayout android:id="@id/ai_menu_btn_detail" style="@style/OriginItemMenuContainer">
+        <ImageView android:src="@drawable/origin_ic_summary_style_detailed" style="@style/OriginItemMenuIcon" />
+        <LinearLayout android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="174.0dp">
+            <TextView android:id="@id/ai_menu_txt_detail" android:text="@string/ai_summarize_option_dialog_detail" style="@style/OriginItemMenuName" />
+        </LinearLayout>
+        <ImageView android:layout_gravity="center" android:id="@id/ai_menu_icon_detail_checked" android:visibility="visible" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_done_selected_checkmark" android:layout_marginStart="@dimen/ai_menu_context_item_icon_margin" app:tint="@color/ai_ai_summary_style_text_item_selected" />
+    </LinearLayout>
+</LinearLayout>

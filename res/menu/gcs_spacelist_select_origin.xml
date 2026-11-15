@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/ic_edit_note_only_origin" android:id="@id/action_create_note" android:orderInCategory="10" android:title="@string/aircommand_create_note" android:showAsAction="always" app:showAsAction="always" />
+    <item android:icon="@drawable/three_pane_open" android:id="@id/action_three_pane_open" android:orderInCategory="100" android:title="@string/split_view" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/three_pane_close" android:id="@id/action_three_pane_close" android:orderInCategory="100" android:title="@string/exit_split_view" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/ic_gcs_spacelist_add_member" android:id="@id/action_group_member_list" android:orderInCategory="100" android:title="@string/action_group_member" app:showAsAction="ifRoom" />
+    <group android:id="@id/action_more" android:orderInCategory="50">
+        <item android:icon="@drawable/ic_button_select_item_checkbox_checkmark_circle" android:id="@id/action_edit" android:orderInCategory="100" android:title="@string/action_edit" android:showAsAction="never" />
+        <item android:icon="@drawable/ic_sort_by_arrow_trianglehead_down_text_horizontal" android:id="@id/action_sortby" android:orderInCategory="100" android:title="@string/noteslist_option_menu_sort" android:showAsAction="never" />
+        <item android:icon="@drawable/ic_import_arrow_turn_down_left_square" android:id="@id/action_import_notes" android:orderInCategory="100" android:title="@string/import_notes" android:showAsAction="never" />
+        <item android:icon="@drawable/ic_shared_note_load_origin" android:id="@id/action_upload_now" android:orderInCategory="100" android:title="@string/action_upload_now" android:showAsAction="never" />
+    </group>
+</menu>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="16.0dp" android:width="16.0dp" android:viewportWidth="16.0" android:viewportHeight="16.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="@color/origin_menu_icon_color" android:pathData="M2.25,8C2.25,7.724 2.474,7.5 2.75,7.5H13.25C13.526,7.5 13.75,7.724 13.75,8C13.75,8.276 13.526,8.5 13.25,8.5H2.75C2.474,8.5 2.25,8.276 2.25,8Z" android:fillType="evenOdd" />
+</vector>

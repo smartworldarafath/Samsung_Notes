@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textAppearance="@style/SearchHeader" android:gravity="start|center" android:paddingTop="@dimen/search_filters_header_padding_top_bottom" android:paddingBottom="@dimen/search_filters_header_padding_top_bottom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/search_filters_header_margin_top" android:layout_marginBottom="@dimen/search_filters_header_margin_bottom" android:minHeight="@dimen/search_filters_header_min_height" android:text="@string/audio_picker_search_filter_time" android:textAlignment="viewStart" android:layout_marginStart="@dimen/search_filters_header_margin_start_end" />
+    <com.google.android.flexbox.FlexboxLayout android:orientation="horizontal" android:id="@id/filter_flexbox" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:fillViewport="true" android:layout_marginHorizontal="@dimen/search_flexbox_filter_item_margin_start_end" app:flexWrap="wrap" />
+</LinearLayout>

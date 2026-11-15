@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:clipChildren="false" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageButton android:id="@id/base_page_navigation_prev_btn" android:background="@drawable/comp_page_navigation_btn_effect" android:padding="0.0dp" android:visibility="invisible" android:layout_width="@dimen/comp_page_navigation_btn_size" android:layout_height="@dimen/comp_page_navigation_btn_size" android:src="@drawable/comp_ic_page_navigation_prev_chevron" android:scaleType="centerInside" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:elevation="@dimen/comp_page_navigation_btn_elevation" />
+    <ImageButton android:id="@id/base_page_navigation_next_btn" android:background="@drawable/comp_page_navigation_btn_effect" android:padding="0.0dp" android:visibility="invisible" android:layout_width="@dimen/comp_page_navigation_btn_size" android:layout_height="@dimen/comp_page_navigation_btn_size" android:src="@drawable/comp_ic_page_navigation_next_chevron" android:scaleType="centerInside" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:elevation="@dimen/comp_page_navigation_btn_elevation" />
+</RelativeLayout>

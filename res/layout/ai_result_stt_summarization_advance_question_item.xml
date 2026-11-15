@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:id="@id/advance_question_view" android:background="@drawable/ai_result_stt_summary_item_advance_question" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/stt_summarization_advance_question_item_spacing"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:id="@id/advance_question_textview" android:layout_width="match_parent" android:layout_height="wrap_content" android:textDirection="anyRtl" android:layout_marginHorizontal="@dimen/stt_summarization_advance_question_textbox_horizontal" android:layout_marginVertical="@dimen/stt_summarization_advance_question_textbox_vertical" style="@style/SummaryBodyTextStyle" />
+</LinearLayout>

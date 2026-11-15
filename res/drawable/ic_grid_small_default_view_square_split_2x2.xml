@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="20.0dp" android:width="20.0dp" android:viewportWidth="20.0" android:viewportHeight="20.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="@color/notes_toolbar_action_menu_color" android:pathData="M3.958,5C3.958,4.425 4.425,3.958 5,3.958H9.375V9.375H3.958V5ZM3.958,10.625V15C3.958,15.575 4.425,16.042 5,16.042H9.375V10.625H3.958ZM10.625,16.042H15C15.575,16.042 16.042,15.575 16.042,15V10.625H10.625V16.042ZM16.042,9.375V5C16.042,4.425 15.575,3.958 15,3.958H10.625V9.375H16.042ZM5,2.708C3.734,2.708 2.708,3.734 2.708,5V15C2.708,16.266 3.734,17.292 5,17.292H15C16.266,17.292 17.292,16.266 17.292,15V5C17.292,3.734 16.266,2.708 15,2.708H5Z" android:fillType="evenOdd" />
+</vector>

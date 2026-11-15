@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:id="@id/viewby" android:checkableBehavior="single">
+        <item android:icon="@drawable/ic_grid_small_default_view_square_split_2x2" android:id="@id/viewby_grid_large" android:orderInCategory="0" android:title="@string/action_gridview_large" />
+        <item android:icon="@drawable/ic_grid_view_square_split_3x3" android:id="@id/viewby_grid_small" android:orderInCategory="1" android:title="@string/action_gridview_small" />
+        <item android:icon="@drawable/ic_split_view_1_square_split_1x2" android:id="@id/viewby_list" android:orderInCategory="2" android:title="@string/action_listview" />
+        <item android:icon="@drawable/ic_list_bullet" android:id="@id/viewby_simple" android:orderInCategory="3" android:title="@string/action_simple_list" />
+    </group>
+</menu>

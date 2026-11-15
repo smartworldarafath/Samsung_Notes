@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Resources referenced only as string literals inside @RoutineActionMetadata /
+  @RoutineToolActionMetadata annotations (NoteRoutineActionSpecs.kt). The Release
+  resource shrinker cannot see these references and would otherwise remove the
+  resources, breaking Routines UI icon/label display.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="
+        @drawable/ic_routine_create_note,
+        @drawable/ic_routine_find_notes,
+        @drawable/ic_routine_add_text_to_note,
+        @drawable/ic_routine_show_note,
+        @string/routine_action_create_note_label,
+        @string/routine_action_create_note_description,
+        @string/routine_action_find_notes_label,
+        @string/routine_action_find_notes_description,
+        @string/routine_action_update_note_label,
+        @string/routine_action_update_note_description,
+        @string/routine_action_show_note_label,
+        @string/routine_action_show_note_description,
+        @string/routine_noun_note_lc,
+        @string/routine_noun_notes_lc,
+        @string/routine_param_enter_title,
+        @string/routine_param_enter_content,
+        @string/routine_param_find_notes_guide,
+        @string/routine_param_filter,
+        @string/routine_param_contains_keyword,
+        @string/routine_param_enter_text,
+        @string/routine_param_max_count_label,
+        @string/routine_param_note_to_add_text_to,
+        @string/routine_param_note_to_show_to" />

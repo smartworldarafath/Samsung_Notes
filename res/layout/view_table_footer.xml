@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="end" android:orientation="horizontal" android:id="@id/view_table_button_row" android:background="@color/capsule_view_table_background_color" android:paddingTop="6.0dp" android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="10.0dp" android:paddingHorizontal="14.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <Button android:textSize="15.0sp" android:textColor="@color/capsule_view_table_text_color" android:id="@id/view_table_copy_button" android:background="@drawable/view_table_footer_button_background" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="0.0dp" android:minHeight="32.0dp" android:text="@string/copy" android:textAllCaps="false" android:paddingHorizontal="10.0dp" style="@style/sec_600" />
+        <Button android:textSize="15.0sp" android:textColor="@color/capsule_view_table_text_color" android:id="@id/view_table_share_button" android:background="@drawable/view_table_footer_button_background" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="0.0dp" android:minHeight="32.0dp" android:text="@string/share" android:textAllCaps="false" android:paddingHorizontal="10.0dp" style="@style/sec_600" />
+    </LinearLayout>
+</LinearLayout>

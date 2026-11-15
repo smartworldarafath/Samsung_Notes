@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.preference.SwitchPreferenceCompat android:title="@string/show_recent_searches" android:key="recent_searches" android:defaultValue="true" />
+    <androidx.preference.SwitchPreferenceCompat android:title="@string/show_recent_tags" android:key="recent_tags" android:defaultValue="true" />
+    <androidx.preference.PreferenceCategory />
+    <com.samsung.android.support.senl.nt.app.settings.common.component.BottomDummyPreferenceCategory android:key="settings_bottom_dummy_preference_category" />
+</androidx.preference.PreferenceScreen>

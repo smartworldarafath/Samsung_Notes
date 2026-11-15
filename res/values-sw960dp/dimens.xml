@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="notes_simple_item_margin_end_three_pane">10.0dp</dimen>
+    <dimen name="noteslist_recycler_view_padding_end_three_pane">12.0dp</dimen>
+    <dimen name="noteslist_recycler_view_padding_start_three_pane">24.0dp</dimen>
+    <dimen name="noteslist_toolbar_content_inset_start_three_pane">52.0dp</dimen>
+    <dimen name="recyclebin_message_layout_margin_end_three_pane">0.0dp</dimen>
+    <dimen name="recyclebin_message_layout_margin_start_three_pane">18.0dp</dimen>
+    <dimen name="sub_folder_layout_padding_horizontal_end_three_pane">5.0dp</dimen>
+    <dimen name="tipcard_layout_margin_end_three_pane">10.0dp</dimen>
+</resources>

@@ -1,0 +1,19 @@
+.class public interface abstract Lcom/google/android/play/core/internal/b0;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Landroid/os/IInterface;
+
+
+# virtual methods
+.method public abstract a(Ljava/util/List;)V
+.end method
+
+.method public abstract b(Landroid/os/Bundle;)V
+.end method
+
+.method public abstract d(Landroid/os/Bundle;Landroid/os/Bundle;)V
+.end method
+
+.method public abstract e(Landroid/os/Bundle;Landroid/os/Bundle;)V
+.end method

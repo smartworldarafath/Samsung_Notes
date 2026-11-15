@@ -1,0 +1,277 @@
+.class public Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;
+.super Ljava/lang/Object;
+.source "r8-map-id-9f87da9e7608372616d58c6c762a522dba22c90d56d24a8ee165917e8cdfe541"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/samsung/android/sdk/mobileservice/profile/Profile;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "Health"
+.end annotation
+
+
+# instance fields
+.field private mAction:I
+
+.field private mActivityLevel:Ljava/lang/String;
+
+.field private mHeight:Ljava/lang/String;
+
+.field private mLocked:Z
+
+.field private mWeight:Ljava/lang/String;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    .line 7
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/os/Parcel;)V
+    .locals 2
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    invoke-virtual {p1}, Landroid/os/Parcel;->readByte()B
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    if-ne v0, v1, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v1, 0x0
+
+    :goto_0
+    iput-boolean v1, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mLocked:Z
+
+    .line 3
+    invoke-virtual {p1}, Landroid/os/Parcel;->readInt()I
+
+    move-result v0
+
+    iput v0, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mAction:I
+
+    .line 4
+    invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mHeight:Ljava/lang/String;
+
+    .line 5
+    invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mWeight:Ljava/lang/String;
+
+    .line 6
+    invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mActivityLevel:Ljava/lang/String;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public getAction()I
+    .locals 0
+
+    .line 1
+    iget p0, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mAction:I
+
+    .line 2
+    .line 3
+    return p0
+.end method
+
+.method public getActivityLevel()Ljava/lang/String;
+    .locals 0
+
+    .line 1
+    iget-object p0, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mActivityLevel:Ljava/lang/String;
+
+    .line 2
+    .line 3
+    return-object p0
+.end method
+
+.method public getHeight()Ljava/lang/String;
+    .locals 0
+
+    .line 1
+    iget-object p0, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mHeight:Ljava/lang/String;
+
+    .line 2
+    .line 3
+    return-object p0
+.end method
+
+.method public getWeight()Ljava/lang/String;
+    .locals 0
+
+    .line 1
+    iget-object p0, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mWeight:Ljava/lang/String;
+
+    .line 2
+    .line 3
+    return-object p0
+.end method
+
+.method public isLocked()Z
+    .locals 0
+
+    .line 1
+    iget-boolean p0, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mLocked:Z
+
+    .line 2
+    .line 3
+    return p0
+.end method
+
+.method public putParcelData(Landroid/os/Parcel;)V
+    .locals 1
+
+    .line 1
+    iget-boolean v0, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mLocked:Z
+
+    .line 2
+    .line 3
+    int-to-byte v0, v0
+
+    .line 4
+    invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeByte(B)V
+
+    .line 5
+    .line 6
+    .line 7
+    iget v0, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mAction:I
+
+    .line 8
+    .line 9
+    invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeInt(I)V
+
+    .line 10
+    .line 11
+    .line 12
+    iget-object v0, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mHeight:Ljava/lang/String;
+
+    .line 13
+    .line 14
+    invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+
+    .line 15
+    .line 16
+    .line 17
+    iget-object v0, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mWeight:Ljava/lang/String;
+
+    .line 18
+    .line 19
+    invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+
+    .line 20
+    .line 21
+    .line 22
+    iget-object p0, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mActivityLevel:Ljava/lang/String;
+
+    .line 23
+    .line 24
+    invoke-virtual {p1, p0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+
+    .line 25
+    .line 26
+    .line 27
+    return-void
+.end method
+
+.method public setAction(I)V
+    .locals 0
+
+    .line 1
+    iput p1, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mAction:I
+
+    .line 2
+    .line 3
+    return-void
+.end method
+
+.method public setActivityLevel(Ljava/lang/String;)V
+    .locals 0
+
+    .line 1
+    iput-object p1, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mActivityLevel:Ljava/lang/String;
+
+    .line 2
+    .line 3
+    return-void
+.end method
+
+.method public setHealth(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    .locals 0
+
+    .line 1
+    iput-object p1, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mHeight:Ljava/lang/String;
+
+    .line 2
+    .line 3
+    iput-object p2, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mWeight:Ljava/lang/String;
+
+    .line 4
+    .line 5
+    iput-object p3, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mActivityLevel:Ljava/lang/String;
+
+    .line 6
+    .line 7
+    return-void
+.end method
+
+.method public setHeight(Ljava/lang/String;)V
+    .locals 0
+
+    .line 1
+    iput-object p1, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mHeight:Ljava/lang/String;
+
+    .line 2
+    .line 3
+    return-void
+.end method
+
+.method public setLock(Z)V
+    .locals 0
+
+    .line 1
+    iput-boolean p1, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mLocked:Z
+
+    .line 2
+    .line 3
+    return-void
+.end method
+
+.method public setWeight(Ljava/lang/String;)V
+    .locals 0
+
+    .line 1
+    iput-object p1, p0, Lcom/samsung/android/sdk/mobileservice/profile/Profile$Health;->mWeight:Ljava/lang/String;
+
+    .line 2
+    .line 3
+    return-void
+.end method

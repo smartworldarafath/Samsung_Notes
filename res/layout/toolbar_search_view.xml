@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/toolbar_search_view_root" android:background="@drawable/search_toolbar_origin_background" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.samsung.android.support.senl.nt.app.main.noteslist.search.view.NotesSearchView android:id="@id/toolbar_search_view" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAutofill="no" app:closeIcon="@drawable/sesl_ic_search_bottom_clear" app:iconifiedByDefault="false" app:searchIcon="@drawable/comp_search_ic" />
+</FrameLayout>

@@ -1,0 +1,335 @@
+.class public Lorg/conscrypt/OpenSslSlhDsaPublicKey;
+.super Ljava/lang/Object;
+.source "r8-map-id-9f87da9e7608372616d58c6c762a522dba22c90d56d24a8ee165917e8cdfe541"
+
+# interfaces
+.implements Ljava/security/PublicKey;
+
+
+# static fields
+.field static final PUBLIC_KEY_SIZE_BYTES:I = 0x20
+
+.field private static final serialVersionUID:J = 0x4589aa00e279d127L
+
+
+# instance fields
+.field private final raw:[B
+
+
+# direct methods
+.method public constructor <init>([B)V
+    .locals 2
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    array-length v0, p1
+
+    .line 5
+    const/16 v1, 0x20
+
+    .line 6
+    .line 7
+    if-ne v0, v1, :cond_0
+
+    .line 8
+    .line 9
+    invoke-virtual {p1}, [B->clone()Ljava/lang/Object;
+
+    .line 10
+    .line 11
+    .line 12
+    move-result-object p1
+
+    .line 13
+    check-cast p1, [B
+
+    .line 14
+    .line 15
+    iput-object p1, p0, Lorg/conscrypt/OpenSslSlhDsaPublicKey;->raw:[B
+
+    .line 16
+    .line 17
+    return-void
+
+    .line 18
+    :cond_0
+    new-instance p0, Ljava/lang/IllegalArgumentException;
+
+    .line 19
+    .line 20
+    const-string p1, "Invalid key size"
+
+    .line 21
+    .line 22
+    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    .line 23
+    .line 24
+    .line 25
+    throw p0
+.end method
+
+.method private readObject(Ljava/io/ObjectInputStream;)V
+    .locals 0
+
+    .line 1
+    invoke-virtual {p1}, Ljava/io/ObjectInputStream;->defaultReadObject()V
+
+    .line 2
+    .line 3
+    .line 4
+    iget-object p0, p0, Lorg/conscrypt/OpenSslSlhDsaPublicKey;->raw:[B
+
+    .line 5
+    .line 6
+    array-length p0, p0
+
+    .line 7
+    const/16 p1, 0x20
+
+    .line 8
+    .line 9
+    if-ne p0, p1, :cond_0
+
+    .line 10
+    .line 11
+    return-void
+
+    .line 12
+    :cond_0
+    new-instance p0, Ljava/io/IOException;
+
+    .line 13
+    .line 14
+    const-string p1, "Invalid key size"
+
+    .line 15
+    .line 16
+    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    .line 17
+    .line 18
+    .line 19
+    throw p0
+.end method
+
+.method private writeObject(Ljava/io/ObjectOutputStream;)V
+    .locals 0
+
+    .line 1
+    invoke-virtual {p1}, Ljava/io/ObjectOutputStream;->defaultWriteObject()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+
+# virtual methods
+.method public equals(Ljava/lang/Object;)Z
+    .locals 1
+
+    .line 1
+    iget-object v0, p0, Lorg/conscrypt/OpenSslSlhDsaPublicKey;->raw:[B
+
+    .line 2
+    .line 3
+    if-eqz v0, :cond_2
+
+    .line 4
+    .line 5
+    if-ne p0, p1, :cond_0
+
+    .line 6
+    .line 7
+    const/4 p0, 0x1
+
+    .line 8
+    return p0
+
+    .line 9
+    :cond_0
+    instance-of p0, p1, Lorg/conscrypt/OpenSslSlhDsaPublicKey;
+
+    .line 10
+    .line 11
+    if-nez p0, :cond_1
+
+    .line 12
+    .line 13
+    const/4 p0, 0x0
+
+    .line 14
+    return p0
+
+    .line 15
+    :cond_1
+    check-cast p1, Lorg/conscrypt/OpenSslSlhDsaPublicKey;
+
+    .line 16
+    .line 17
+    iget-object p0, p1, Lorg/conscrypt/OpenSslSlhDsaPublicKey;->raw:[B
+
+    .line 18
+    .line 19
+    invoke-static {v0, p0}, Ljava/util/Arrays;->equals([B[B)Z
+
+    .line 20
+    .line 21
+    .line 22
+    move-result p0
+
+    .line 23
+    return p0
+
+    .line 24
+    :cond_2
+    new-instance p0, Ljava/lang/IllegalStateException;
+
+    .line 25
+    .line 26
+    const-string p1, "key is destroyed"
+
+    .line 27
+    .line 28
+    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    .line 29
+    .line 30
+    .line 31
+    throw p0
+.end method
+
+.method public getAlgorithm()Ljava/lang/String;
+    .locals 0
+
+    .line 1
+    const-string p0, "SLH-DSA-SHA2-128S"
+
+    .line 2
+    .line 3
+    return-object p0
+.end method
+
+.method public getEncoded()[B
+    .locals 1
+
+    .line 1
+    sget-object v0, Lorg/conscrypt/OpenSslSlhDsaKeyFactory;->x509Preamble:[B
+
+    .line 2
+    .line 3
+    iget-object p0, p0, Lorg/conscrypt/OpenSslSlhDsaPublicKey;->raw:[B
+
+    .line 4
+    .line 5
+    invoke-static {v0, p0}, Lorg/conscrypt/ArrayUtils;->concat([B[B)[B
+
+    .line 6
+    .line 7
+    .line 8
+    move-result-object p0
+
+    .line 9
+    return-object p0
+.end method
+
+.method public getFormat()Ljava/lang/String;
+    .locals 0
+
+    .line 1
+    const-string p0, "X.509"
+
+    .line 2
+    .line 3
+    return-object p0
+.end method
+
+.method public getRaw()[B
+    .locals 1
+
+    .line 1
+    iget-object p0, p0, Lorg/conscrypt/OpenSslSlhDsaPublicKey;->raw:[B
+
+    .line 2
+    .line 3
+    if-eqz p0, :cond_0
+
+    .line 4
+    .line 5
+    invoke-virtual {p0}, [B->clone()Ljava/lang/Object;
+
+    .line 6
+    .line 7
+    .line 8
+    move-result-object p0
+
+    .line 9
+    check-cast p0, [B
+
+    .line 10
+    .line 11
+    return-object p0
+
+    .line 12
+    :cond_0
+    new-instance p0, Ljava/lang/IllegalStateException;
+
+    .line 13
+    .line 14
+    const-string v0, "key is destroyed"
+
+    .line 15
+    .line 16
+    invoke-direct {p0, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    .line 17
+    .line 18
+    .line 19
+    throw p0
+.end method
+
+.method public hashCode()I
+    .locals 1
+
+    .line 1
+    iget-object p0, p0, Lorg/conscrypt/OpenSslSlhDsaPublicKey;->raw:[B
+
+    .line 2
+    .line 3
+    if-eqz p0, :cond_0
+
+    .line 4
+    .line 5
+    invoke-static {p0}, Ljava/util/Arrays;->hashCode([B)I
+
+    .line 6
+    .line 7
+    .line 8
+    move-result p0
+
+    .line 9
+    return p0
+
+    .line 10
+    :cond_0
+    new-instance p0, Ljava/lang/IllegalStateException;
+
+    .line 11
+    .line 12
+    const-string v0, "key is destroyed"
+
+    .line 13
+    .line 14
+    invoke-direct {p0, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    .line 15
+    .line 16
+    .line 17
+    throw p0
+.end method

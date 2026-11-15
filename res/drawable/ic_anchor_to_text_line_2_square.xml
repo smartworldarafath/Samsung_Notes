@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="20.0dp" android:width="20.0dp" android:viewportWidth="20.0" android:viewportHeight="20.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="@color/origin_menu_icon_color" android:pathData="M19,18.25C19.414,18.25 19.75,18.586 19.75,19C19.75,19.414 19.414,19.75 19,19.75H5C4.586,19.75 4.25,19.414 4.25,19C4.25,18.586 4.586,18.25 5,18.25H19Z" />
+    <path android:fillColor="@color/origin_menu_icon_color" android:pathData="M9.2,8.4C10.443,8.401 11.45,9.408 11.45,10.65V13.351C11.45,14.593 10.443,15.601 9.2,15.601H6.5C5.258,15.601 4.25,14.593 4.25,13.351V10.65C4.25,9.408 5.257,8.4 6.5,8.4H9.2ZM6.5,9.9C6.086,9.9 5.75,10.236 5.75,10.65V13.351C5.75,13.764 6.086,14.101 6.5,14.101H9.2C9.614,14.101 9.95,13.764 9.95,13.351V10.65C9.95,10.236 9.614,9.901 9.2,9.9H6.5Z" android:fillType="evenOdd" />
+    <path android:fillColor="@color/origin_menu_icon_color" android:pathData="M19,4.25C19.414,4.25 19.75,4.586 19.75,5C19.75,5.414 19.414,5.75 19,5.75H5C4.586,5.75 4.25,5.414 4.25,5C4.25,4.586 4.586,4.25 5,4.25H19Z" />
+</vector>

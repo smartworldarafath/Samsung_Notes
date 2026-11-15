@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ViewStub android:layout_gravity="center_vertical" android:id="@id/checkbox" android:visibility="gone" android:layout="@layout/default_checkbox" android:inflatedId="@id/inflate_checkbox" android:layout_width="wrap_content" android:layout_height="@dimen/sub_header_check_box_height" />
+    <TextView android:textAppearance="@style/RobotoMediumStyle" android:textSize="14.0sp" android:textColor="@color/ftu_ai_composer_title_color" android:layout_gravity="center_vertical" android:id="@id/sub_header_title" android:paddingTop="@dimen/sub_header_default_padding_top" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/sub_header_text_margin_top" android:layout_marginBottom="@dimen/sub_header_text_margin_bottom" />
+</LinearLayout>

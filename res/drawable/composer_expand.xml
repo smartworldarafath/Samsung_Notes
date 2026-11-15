@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="13.0dp" android:width="17.0dp" android:autoMirrored="true" android:viewportWidth="17.0" android:viewportHeight="13.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="@color/pager_back_button_color" android:pathData="M0.751,0C1.165,0 1.501,0.336 1.501,0.75V12.25C1.501,12.664 1.165,13 0.751,13C0.336,13 0,12.664 0,12.25V0.75C0,0.336 0.336,0 0.751,0ZM3.452,7.029C3.159,6.736 3.159,6.261 3.452,5.968L9.185,0.24C9.478,-0.052 9.954,-0.052 10.247,0.24C10.54,0.533 10.54,1.008 10.247,1.301L5.794,5.75H15.449C15.864,5.75 16.2,6.086 16.2,6.5C16.2,6.914 15.864,7.25 15.449,7.25H5.798L10.247,11.696C10.54,11.988 10.54,12.463 10.247,12.756C9.954,13.049 9.478,13.049 9.185,12.756L3.452,7.029Z" android:fillType="evenOdd" />
+</vector>

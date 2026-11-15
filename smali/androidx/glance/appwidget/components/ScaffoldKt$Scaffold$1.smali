@@ -1,0 +1,184 @@
+.class final Landroidx/glance/appwidget/components/ScaffoldKt$Scaffold$1;
+.super Lkotlin/jvm/internal/Lambda;
+.source "r8-map-id-9f87da9e7608372616d58c6c762a522dba22c90d56d24a8ee165917e8cdfe541"
+
+# interfaces
+.implements Lro0/p;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lkotlin/jvm/internal/Lambda;",
+        "Lro0/p;"
+    }
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000\u000c\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0003\u0010\u0004\u001a\u00020\u0001*\u00020\u0000H\u000b\u00a2\u0006\u0004\u0008\u0002\u0010\u0003"
+    }
+    d2 = {
+        "Landroidx/glance/layout/e;",
+        "Lkotlin/w;",
+        "invoke",
+        "(Landroidx/glance/layout/e;Landroidx/compose/runtime/l;I)V",
+        "<anonymous>"
+    }
+    k = 0x3
+    mv = {
+        0x1,
+        0x9,
+        0x0
+    }
+.end annotation
+
+
+# instance fields
+.field final synthetic $content:Lro0/o;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lro0/o;"
+        }
+    .end annotation
+.end field
+
+.field final synthetic $horizontalPadding:F
+
+.field final synthetic $titleBar:Lro0/o;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lro0/o;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Lro0/o;FLro0/o;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lro0/o;",
+            "F",
+            "Lro0/o;",
+            ")V"
+        }
+    .end annotation
+
+    .line 1
+    iput-object p1, p0, Landroidx/glance/appwidget/components/ScaffoldKt$Scaffold$1;->$titleBar:Lro0/o;
+
+    .line 2
+    .line 3
+    iput p2, p0, Landroidx/glance/appwidget/components/ScaffoldKt$Scaffold$1;->$horizontalPadding:F
+
+    .line 4
+    .line 5
+    iput-object p3, p0, Landroidx/glance/appwidget/components/ScaffoldKt$Scaffold$1;->$content:Lro0/o;
+
+    .line 6
+    .line 7
+    const/4 p1, 0x3
+
+    .line 8
+    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
+
+    .line 9
+    .line 10
+    .line 11
+    return-void
+.end method
+
+
+# virtual methods
+.method public bridge synthetic invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+
+    .line 1
+    check-cast p1, Landroidx/glance/layout/e;
+
+    check-cast p2, Landroidx/compose/runtime/l;
+
+    check-cast p3, Ljava/lang/Number;
+
+    invoke-virtual {p3}, Ljava/lang/Number;->intValue()I
+
+    move-result p3
+
+    invoke-virtual {p0, p1, p2, p3}, Landroidx/glance/appwidget/components/ScaffoldKt$Scaffold$1;->invoke(Landroidx/glance/layout/e;Landroidx/compose/runtime/l;I)V
+
+    sget-object p0, Lkotlin/w;->a:Lkotlin/w;
+
+    return-object p0
+.end method
+
+.method public final invoke(Landroidx/glance/layout/e;Landroidx/compose/runtime/l;I)V
+    .locals 6
+
+    const-string p3, "$this$Column"
+
+    invoke-static {p1, p3}, Lkotlin/jvm/internal/g;->g(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 2
+    iget-object p3, p0, Landroidx/glance/appwidget/components/ScaffoldKt$Scaffold$1;->$titleBar:Lro0/o;
+
+    move-object v3, p2
+
+    check-cast v3, Landroidx/compose/runtime/i0;
+
+    const p2, 0x28bd0ab2
+
+    invoke-virtual {v3, p2}, Landroidx/compose/runtime/i0;->Z(I)V
+
+    const/4 p2, 0x0
+
+    if-nez p3, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    invoke-interface {p3, v3, v0}, Lro0/o;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 3
+    :goto_0
+    invoke-virtual {v3, p2}, Landroidx/compose/runtime/i0;->p(Z)V
+
+    .line 4
+    iget p3, p0, Landroidx/glance/appwidget/components/ScaffoldKt$Scaffold$1;->$horizontalPadding:F
+
+    int-to-float p2, p2
+
+    .line 5
+    sget-object v0, Landroidx/glance/u;->a:Landroidx/glance/u;
+
+    invoke-static {v0, p3, p2}, Landroidx/glance/layout/d;->k(Landroidx/glance/w;FF)Landroidx/glance/w;
+
+    move-result-object p2
+
+    .line 6
+    check-cast p1, Landroidx/glance/layout/f;
+
+    invoke-virtual {p1, p2}, Landroidx/glance/layout/f;->a(Landroidx/glance/w;)Landroidx/glance/w;
+
+    move-result-object v0
+
+    .line 7
+    iget-object v2, p0, Landroidx/glance/appwidget/components/ScaffoldKt$Scaffold$1;->$content:Lro0/o;
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x2
+
+    const/4 v1, 0x0
+
+    .line 8
+    invoke-static/range {v0 .. v5}, Landroidx/glance/layout/d;->a(Landroidx/glance/w;Landroidx/glance/layout/c;Lro0/o;Landroidx/compose/runtime/l;II)V
+
+    return-void
+.end method

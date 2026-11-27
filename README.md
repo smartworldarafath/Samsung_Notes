@@ -1,35 +1,39 @@
-<p align="center">
-  <img src="art/icon.png" width="128" height="128" alt="Samsung Notes Logo" />
-</p>
-
-<h1 align="center">Samsung Notes</h1>
-
-<p align="center">
-  <strong>The powerful, versatile digital notebook for Android — now universal, vendor-independent, and open source.</strong>
-</p>
+<div align="center" id="overview">
+  <img src="art/icon.png" width="120" height="120" alt="Samsung Notes Logo" />
+  <br/>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/hero-title.svg"><img src="art/readme/light/hero-title.svg" alt="Samsung Notes v4.4.49.69 — Universal Open-Source Build Tree" width="760"></picture>
+</div>
 
 <p align="center">
-  <a href="https://android.com"><img src="https://img.shields.io/badge/Platform-Android%2010%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Platform" /></a>
-  <a href="https://github.com/smartworldarafath/Samsung_Notes/releases"><img src="https://img.shields.io/badge/Version-v4.4.49.69-blue?style=for-the-badge&logo=github" alt="Version" /></a>
-  <a href="#-high-refresh-rate-engine"><img src="https://img.shields.io/badge/Display-120Hz%20%7C%20144Hz%20Dynamic-8A2BE2?style=for-the-badge" alt="Display" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL%20v3-orange?style=for-the-badge" alt="License" /></a>
-  <a href="https://github.com/smartworldarafath/Samsung_Notes/releases/latest"><img src="https://img.shields.io/badge/Download-APK-success?style=for-the-badge&logo=android" alt="Download" /></a>
+  <a href="https://github.com/smartworldarafath/Samsung_Notes/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/btn-download.svg"><img src="art/readme/light/btn-download.svg" alt="Download Samsung Notes APK" height="52"></picture></a>
+  <a href="https://github.com/smartworldarafath/Samsung_Notes/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/btn-releases.svg"><img src="art/readme/light/btn-releases.svg" alt="All Releases" height="52"></picture></a>
+  <a href="#building-from-source"><picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/btn-build.svg"><img src="art/readme/light/btn-build.svg" alt="Build from Source" height="52"></picture></a>
+  <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/btn-license.svg"><img src="art/readme/light/btn-license.svg" alt="GPL v3 License" height="52"></picture></a>
 </p>
 
 <p align="center">
-  <a href="#-about-samsung-notes">About</a> •
-  <a href="#-core-features--capabilities">Features</a> •
-  <a href="#-high-refresh-rate-engine">144Hz & 120Hz Engine</a> •
-  <a href="#-tablet--large-screen-experience">Tablet UI</a> •
-  <a href="#-architecture--clean-room-stubs">Architecture</a> •
-  <a href="#%EF%B8%8F-building-from-source">Building</a> •
-  <a href="#-device-compatibility">Compatibility</a> •
-  <a href="#-faq">FAQ</a>
+  <a href="https://android.com"><picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/badge-platform.svg"><img src="art/readme/light/badge-platform.svg" alt="Platform Android 10+" height="32"></picture></a>
+  <a href="https://github.com/smartworldarafath/Samsung_Notes/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/badge-version.svg"><img src="art/readme/light/badge-version.svg" alt="Version v4.4.49.69" height="32"></picture></a>
+  <a href="#high-refresh-rate-engine"><picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/badge-refresh.svg"><img src="art/readme/light/badge-refresh.svg" alt="120Hz | 144Hz Dynamic" height="32"></picture></a>
+  <a href="#architecture--clean-room-stubs"><picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/badge-stubs.svg"><img src="art/readme/light/badge-stubs.svg" alt="52 Clean-Room Stubs" height="32"></picture></a>
+  <a href="#core-features--capabilities"><picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/badge-offline.svg"><img src="art/readme/light/badge-offline.svg" alt="100% Local-First" height="32"></picture></a>
+  <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/badge-license.svg"><img src="art/readme/light/badge-license.svg" alt="License GPL v3" height="32"></picture></a>
+</p>
+
+<p align="center">
+  <a href="#about-samsung-notes"><picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/tab-about.svg"><img src="art/readme/light/tab-about.svg" alt="About" height="34"></picture></a>
+  <a href="#core-features--capabilities"><picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/tab-features.svg"><img src="art/readme/light/tab-features.svg" alt="Features" height="34"></picture></a>
+  <a href="#high-refresh-rate-engine"><picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/tab-engine.svg"><img src="art/readme/light/tab-engine.svg" alt="144Hz Engine" height="34"></picture></a>
+  <a href="#tablet--large-screen-experience"><picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/tab-tablet.svg"><img src="art/readme/light/tab-tablet.svg" alt="Tablet UI" height="34"></picture></a>
+  <a href="#architecture--clean-room-stubs"><picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/tab-arch.svg"><img src="art/readme/light/tab-arch.svg" alt="Architecture" height="34"></picture></a>
+  <a href="#building-from-source"><picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/tab-building.svg"><img src="art/readme/light/tab-building.svg" alt="Building" height="34"></picture></a>
+  <a href="#device-compatibility"><picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/tab-compat.svg"><img src="art/readme/light/tab-compat.svg" alt="Compatibility" height="34"></picture></a>
+  <a href="#frequently-asked-questions"><picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/tab-faq.svg"><img src="art/readme/light/tab-faq.svg" alt="FAQ" height="34"></picture></a>
 </p>
 
 ---
 
-## 📖 About Samsung Notes
+<h2 id="about-samsung-notes"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="art/readme/dark/hm-about.svg"><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/h-about.svg"><source media="(max-width: 640px)" srcset="art/readme/light/hm-about.svg"><img src="art/readme/light/h-about.svg" alt="About Samsung Notes" width="100%"></picture></h2>
 
 **Samsung Notes** is widely regarded as one of the most sophisticated, fluid, and feature-complete note-taking and document annotation applications in the mobile computing ecosystem. Originally created exclusively for Samsung Galaxy smartphones and tablets with S-Pen hardware, it bridges the gap between the tactile warmth of a real paper notebook and the infinite versatility of modern digital media.
 
@@ -40,22 +44,26 @@ This repository provides a **fully open-source, vendor-independent build tree** 
 
 ---
 
-## ✨ Core Features & Capabilities
+<h2 id="core-features--capabilities"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="art/readme/dark/hm-features.svg"><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/h-features.svg"><source media="(max-width: 640px)" srcset="art/readme/light/hm-features.svg"><img src="art/readme/light/h-features.svg" alt="Core Features &amp; Capabilities" width="100%"></picture></h2>
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                        SAMSUNG NOTES ECOSYSTEM                         │
-├──────────────────┬──────────────────┬──────────────────┬───────────────┤
-│   Handwriting    │  PDF Annotation  │    Audio Sync    │  Organization │
-│   & Vector Ink   │   & Documents    │  & Bookmarking   │  & Security   │
-├──────────────────┼──────────────────┼──────────────────┼───────────────┤
-│ • Fountain Pen   │ • Native Import  │ • Real-time Sync │ • Hierarchical│
-│ • Calligraphy    │ • In-place Edit  │ • Tap-to-Seek    │   Folders     │
-│ • Highlighter    │ • Vector Export  │ • Multi-track    │ • Color Tags  │
-│ • Lasso & Select │ • Form Fill      │ • Background Mic │ • App Lock    │
-│ • 144Hz Latency  │ • Signatures     │ • Waveform View  │ • 100% Offline│
-└──────────────────┴──────────────────┴──────────────────┴───────────────┘
-```
+<table width="100%">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/card-inking.svg"><img src="art/readme/light/card-inking.svg" alt="Handwriting &amp; Vector Ink" width="100%"></picture>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/card-pdf.svg"><img src="art/readme/light/card-pdf.svg" alt="PDF Annotation &amp; Export" width="100%"></picture>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/card-audio.svg"><img src="art/readme/light/card-audio.svg" alt="Synchronized Audio Sync" width="100%"></picture>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/card-privacy.svg"><img src="art/readme/light/card-privacy.svg" alt="Organization &amp; 100% Offline" width="100%"></picture>
+    </td>
+  </tr>
+</table>
 
 ### 1. ✍️ Expressive Inking & Drawing Engine
 * **Diverse Pen Styles:** Choose between Fountain Pen, Calligraphy Pen, Ballpoint Pen, Pencil, and Highlighters with custom stroke thickness, opacity, and hex color palettes.
@@ -87,32 +95,11 @@ This repository provides a **fully open-source, vendor-independent build tree** 
 
 ---
 
-## ⚡ High-Refresh-Rate Engine
+<h2 id="high-refresh-rate-engine"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="art/readme/dark/hm-engine.svg"><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/h-engine.svg"><source media="(max-width: 640px)" srcset="art/readme/light/hm-engine.svg"><img src="art/readme/light/h-engine.svg" alt="High-Refresh-Rate Engine" width="100%"></picture></h2>
 
 The native drawing pipeline relies on `libSPenSamsungNoteBundle.so`, which handles real-time input event queuing, Bezier stroke generation, and GPU rendering.
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│             DYNAMIC HIGH-REFRESH-RATE PIPELINE              │
-└─────────────────────────────────────────────────────────────┘
-                              │
-               Query Display.getSupportedModes()
-                              │
-        ┌─────────────────────┴─────────────────────┐
-        ▼                                           ▼
- 144Hz Detected                              120Hz Detected
-(e.g., Xiaomi Pad 7 Pro)                 (e.g., Vivo X90 Pro)
-        │                                           │
-        └─────────────────────┬─────────────────────┘
-                              ▼
-           Round to Integer (Math.round(F))
-                              ▼
-    Native_setHWRefreshRate(144.0f / 120.0f)
-                              ▼
-  libSPenSamsungNoteBundle.so Low-Latency Canvas
-                              ▼
-   Ultra-Smooth Hardware-Accelerated Vector Inking
-```
+<picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/diagram-refresh-pipeline.svg"><img src="art/readme/light/diagram-refresh-pipeline.svg" alt="Dynamic 144Hz / 120Hz High-Refresh-Rate Pipeline" width="100%"></picture>
 
 * **Dynamic Display Mode Negotiation:** In original Samsung firmware, high-refresh rates were gated by hardcoded Samsung model strings (`SM-G...`, `SM-X...`). This open-source edition queries `Display.getSupportedModes()` dynamically at runtime.
 * **Hardware Refresh Rate Delivery:** Automatically detects and applies **144Hz** on high-refresh tablets (such as Xiaomi Pad 7 Pro) and **120Hz** on flagship smartphones (such as Vivo X90 Pro, OnePlus, and Google Pixel).
@@ -120,21 +107,9 @@ The native drawing pipeline relies on `libSPenSamsungNoteBundle.so`, which handl
 
 ---
 
-## 📱 Tablet & Large-Screen Experience
+<h2 id="tablet--large-screen-experience"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="art/readme/dark/hm-tablet.svg"><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/h-tablet.svg"><source media="(max-width: 640px)" srcset="art/readme/light/hm-tablet.svg"><img src="art/readme/light/h-tablet.svg" alt="Tablet &amp; Large-Screen Experience" width="100%"></picture></h2>
 
-```
-+-------------------------------------------------------------+
-| [=] Samsung Notes  | 2026 Strategy Plan           [Share] [:]|
-+--------------------+----------------------------------------+
-| 📁 Work Notes      |                                        |
-|   • Architecture   |  # Project Overview                    |
-|   • Roadmaps       |  -----------------------------------   |
-| 📁 Personal        |  Lorem ipsum dolor sit amet,           |
-|   • Journal        |  consectetur adipiscing elit.          |
-| 📁 Reading List    |                                        |
-|                    |  [ Fountain Pen ] [ Highlighter ]      |
-+--------------------+----------------------------------------+
-```
+<picture><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/diagram-tablet-dualpane.svg"><img src="art/readme/light/diagram-tablet-dualpane.svg" alt="Samsung Notes Adaptive Dual-Pane Tablet Interface" width="100%"></picture>
 
 * **Adaptive Dual-Pane Interface:** On screens wider than `600dp` (tablets and foldables), Samsung Notes automatically expands into a productivity-oriented dual-pane workspace with persistent navigation on the left and full canvas on the right.
 * **Split-Screen Multitasking:** Fully supports Android multi-window, picture-in-picture, and freeform floating windows. Take notes on one half of the screen while watching a lecture or reading an e-book on the other.
@@ -142,24 +117,16 @@ The native drawing pipeline relies on `libSPenSamsungNoteBundle.so`, which handl
 
 ---
 
-## 🧩 Architecture & Clean-Room Stubs
+<h2 id="architecture--clean-room-stubs"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="art/readme/dark/hm-arch.svg"><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/h-arch.svg"><source media="(max-width: 640px)" srcset="art/readme/light/hm-arch.svg"><img src="art/readme/light/h-arch.svg" alt="Architecture &amp; Clean-Room Stubs" width="100%"></picture></h2>
 
 To achieve 100% crash-free stability on non-Samsung Android devices, this codebase incorporates 52 reconstructed Android framework stubs:
 
 | Subsystem | Original Samsung Proprietary API | Reconstructed Clean-Room Implementation |
-|---|---|---|
-| **Biometrics** | `com.samsung.android.bio.fingerprint.SemFingerprintManager` | Clean-room stub fallback; prevents `NoClassDefFoundError` on non-Samsung ROMs. |
-| **Windowing** | `com.samsung.android.multiwindow.SemMultiWindowManager` | Safe AOSP multi-window delegation without vendor hooks. |
-| **Stylus Hover** | `com.samsung.android.widget.SemHoverPopupWindow` | Standard Android pointer hover and tooltip provider. |
-| **Smart Covers** | `com.samsung.android.cover.ICoverManager` | AIDL interface stub implementing standard `android.os.Binder`. |
-| **Iris Security**| `com.samsung.android.camera.iris.IIrisService` | Stubbed AIDL receiver interface guaranteeing clean DEX verification. |
-| **Dual Apps** | `com.samsung.android.app.SemDualAppManager` | Standard single-user sandbox fallback. |
-| **AOSP Fields** | `Configuration.semDesktopModeEnabled` & `Build$VERSION.SEM_*` | Sanitized standard AOSP field references to eliminate `NoSuchFieldError`. |
-| **FGS Services**| Android 14+ Foreground Service Restrictions | Explicit `android:foregroundServiceType="dataSync"` across all 8 background services. |
+|
 
 ---
 
-## 🛠️ Building from Source
+<h2 id="building-from-source"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="art/readme/dark/hm-building.svg"><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/h-building.svg"><source media="(max-width: 640px)" srcset="art/readme/light/hm-building.svg"><img src="art/readme/light/h-building.svg" alt="Building from Source" width="100%"></picture></h2>
 
 This repository contains the complete, buildable Apktool source structure.
 
@@ -198,22 +165,16 @@ This repository contains the complete, buildable Apktool source structure.
 
 ---
 
-## 📲 Device Compatibility
+<h2 id="device-compatibility"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="art/readme/dark/hm-compat.svg"><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/h-compat.svg"><source media="(max-width: 640px)" srcset="art/readme/light/hm-compat.svg"><img src="art/readme/light/h-compat.svg" alt="Device Compatibility" width="100%"></picture></h2>
 
 This open-source release has been verified on the following hardware:
 
 | Device | Type | Operating System | Refresh Rate | Verification Status |
-|---|---|---|---|---|
-| **Vivo X90 Pro** | Flagship Smartphone | FuntouchOS / OriginOS (Android 16) | 120Hz | ✅ Tested & Working |
-| **Xiaomi Pad 7 Pro CN** | Premium Tablet | HyperOS (Android 15) | 144Hz | ✅ Tested & Working |
-| **Google Pixel 7 / 8 / 9** | Smartphone | Stock Android (Android 14–16) | 120Hz | ✅ Tested & Working |
-| **OnePlus 11 / 12** | Smartphone | OxygenOS | 120Hz | ✅ Tested & Working |
-| **Samsung Galaxy Devices** | Smartphone & Tablet | One UI | 60Hz–120Hz | ✅ Backward Compatible |
-| **Generic Android Tablets** | Large Screens | Android 10+ | 60Hz–144Hz | ✅ Tested & Working |
+|
 
 ---
 
-## ❓ Frequently Asked Questions (FAQ)
+<h2 id="frequently-asked-questions"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="art/readme/dark/hm-faq.svg"><source media="(prefers-color-scheme: dark)" srcset="art/readme/dark/h-faq.svg"><source media="(max-width: 640px)" srcset="art/readme/light/hm-faq.svg"><img src="art/readme/light/h-faq.svg" alt="Frequently Asked Questions &amp; License" width="100%"></picture></h2>
 
 #### Q: Does this require root or Magisk?
 **A:** No. This is a standalone, standard Android application package (`.apk`). You can install it on any regular Android phone or tablet via standard sideloading without root access.
@@ -227,9 +188,7 @@ This open-source release has been verified on the following hardware:
 #### Q: Is my data private?
 **A:** Yes, 100%. All notes, sketches, recordings, and PDFs are stored locally in the app's private sandbox directory on your device.
 
----
-
-## ⚖️ License & Disclaimers
+### ⚖️ License & Disclaimers
 
 * **License:** Code enhancements, framework stubs, and build configurations are distributed under the [GNU General Public License v3.0](LICENSE).
 * **Trademark Notice:** Samsung Notes, S-Pen, and One UI are trademarks of Samsung Electronics Co., Ltd. This open-source project is an independent community effort for educational, accessibility, and interoperability purposes.

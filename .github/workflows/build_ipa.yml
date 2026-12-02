@@ -1,0 +1,46 @@
+name: Build Unsigned iOS IPA
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'ios_app/**'
+      - '.github/workflows/build_ipa.yml'
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-15-intel
+    defaults:
+      run:
+        working-directory: ios_app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Install Dart dependencies
+        run: flutter pub get
+
+      - name: Run Flutter tests
+        run: flutter test
+
+      - name: Build unsigned iOS app
+        run: flutter build ios --release --no-codesign
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -r build/ios/iphoneos/Runner.app Payload/Runner.app
+          zip -r ../SamsungNotes-iOS-unsigned.ipa Payload
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SamsungNotes-iOS-unsigned-ipa
+          path: SamsungNotes-iOS-unsigned.ipa
+          retention-days: 30

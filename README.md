@@ -98,6 +98,12 @@ Normally restricted to Galaxy devices through Samsung hardware checks and propri
 
 ## Setup and Build
 
+### Android (APK)
 1. Download **`SamsungNotes-v4.4.49.69.apk`** from the [Latest Release](https://github.com/smartworldarafath/Samsung_Notes/releases/latest) (`172.88 MB`).
 2. Install on any Android 10–16+ device and grant **Storage / Media** and **Microphone** (only needed for audio notes) permissions.
 3. For rebuilding from this repository tree, compile with `apktool`, align with `zipalign`, and sign with your own local release keystore via `apksigner` (never commit keystores or `.env` secrets).
+
+### iOS & iPadOS (`ios_app/` — Flutter Edition)
+1. Download **`SamsungNotes-iOS-unsigned.ipa`** from the [Latest Release](https://github.com/smartworldarafath/Samsung_Notes/releases/latest).
+2. Sideload onto your iPhone or iPad via **Sideloadly** or **AltStore** over USB (then trust the developer profile under **Settings → General → VPN & Device Management**).
+3. Source code lives in [`ios_app/`](ios_app/) with One UI Light/AMOLED Dark themes, 12 pen/tool modes (`Fountain`, `Calligraphy`, `Pen`, `Pencil`, `Marker`, `Glow`, `Highlighter`, `Straight line`, `Tape`, `Laser`, `Eraser`, `Lasso`), 15 page templates, PDF import/annotation/export, multi-page sorter, audio sync replay, folders, and passcode lock. Automated unsigned `.ipa` builds run via [`.github/workflows/build_ipa.yml`](.github/workflows/build_ipa.yml).

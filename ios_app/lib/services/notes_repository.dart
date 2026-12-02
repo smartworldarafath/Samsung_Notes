@@ -214,6 +214,7 @@ class NotesRepository extends ChangeNotifier {
       updatedAt: now,
       pageTemplate: template ?? _settings.defaultTemplate,
       pageColorValue: pageColorValue ?? _settings.defaultPageColorValue,
+      infiniteScrollMode: _settings.infiniteScrollDefault,
     );
     _notes.insert(0, note);
     await _persist();
@@ -372,6 +373,33 @@ class NotesRepository extends ChangeNotifier {
       };
     });
     return filtered;
+  }
+
+  Future<int> importBackupJson(String raw) async {
+    final data = jsonDecode(raw) as Map<String, dynamic>;
+    final incomingNotes = (data['notes'] as List<dynamic>? ?? [])
+        .map((e) => NoteDocument.fromJson(e as Map<String, dynamic>))
+        .toList();
+    final existingIds = _notes.map((n) => n.id).toSet();
+    int added = 0;
+    for (final n in incomingNotes) {
+      if (!existingIds.contains(n.id)) {
+        _notes.add(n);
+        added++;
+      }
+    }
+    final incomingFolders = (data['folders'] as List<dynamic>? ?? [])
+        .map((e) => NoteFolder.fromJson(e as Map<String, dynamic>))
+        .toList();
+    final existingFolderIds = _folders.map((f) => f.id).toSet();
+    for (final f in incomingFolders) {
+      if (!existingFolderIds.contains(f.id)) {
+        _folders.add(f);
+      }
+    }
+    await _persist();
+    notifyListeners();
+    return added;
   }
 
   Future<File> exportFullBackupJson() async {

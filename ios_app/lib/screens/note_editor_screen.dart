@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:printing/printing.dart';
 import 'package:uuid/uuid.dart';
 
@@ -18,12 +19,14 @@ class NoteEditorScreen extends StatefulWidget {
   final NotesRepository repository;
   final NoteDocument note;
   final bool startInEditMode;
+  final bool startInDrawMode;
 
   const NoteEditorScreen({
     super.key,
     required this.repository,
     required this.note,
     this.startInEditMode = false,
+    this.startInDrawMode = false,
   });
 
   @override
@@ -42,6 +45,8 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
   bool _fullScreen = false;
   bool _drawMode = false;
   bool _showFindBar = false;
+  bool _easyWritingPad = false;
+  bool _smartGuideline = false;
 
   BrushType _brush = BrushType.fountain;
   EraserMode _eraserMode = EraserMode.stroke;
@@ -57,6 +62,7 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
   void initState() {
     super.initState();
     _note = widget.note;
+    _drawMode = widget.startInDrawMode;
     _readMode = !widget.startInEditMode &&
         (widget.note.bodyText.isNotEmpty || widget.note.strokes.isNotEmpty);
     _titleController = TextEditingController(text: _note.title);
@@ -190,6 +196,133 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
     await _saveNow();
   }
 
+  void _insertTextPrefix(String prefix) {
+    final cur = _bodyController.text;
+    final addition = cur.isEmpty || cur.endsWith('\n') ? prefix : '\n$prefix';
+    _bodyController.text = '$cur$addition';
+    _bodyController.selection = TextSelection.collapsed(
+      offset: _bodyController.text.length,
+    );
+    _saveNow();
+  }
+
+  void _insertTextBox() {
+    final ctrl = TextEditingController();
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Insert text box'),
+        content: TextField(
+          controller: ctrl,
+          maxLines: 3,
+          autofocus: true,
+          decoration: const InputDecoration(
+            hintText: 'Text box content',
+            border: OutlineInputBorder(),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () {
+              final txt = ctrl.text.trim();
+              if (txt.isNotEmpty) {
+                setState(() {
+                  _note = _note.copyWith(
+                    textBoxes: [
+                      ..._note.textBoxes,
+                      NoteTextBox(id: _uuid.v4(), text: txt),
+                    ],
+                  );
+                });
+                _saveNow();
+              }
+              Navigator.pop(ctx);
+            },
+            child: const Text('Insert'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _insertTableDialog() {
+    int rows = 3;
+    int cols = 3;
+    showDialog(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDlg) => AlertDialog(
+          title: const Text('Insert table'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  const Text('Rows'),
+                  const Spacer(),
+                  IconButton(
+                    icon: const Icon(Icons.remove),
+                    onPressed: rows > 1 ? () => setDlg(() => rows--) : null,
+                  ),
+                  Text('$rows'),
+                  IconButton(
+                    icon: const Icon(Icons.add),
+                    onPressed: rows < 8 ? () => setDlg(() => rows++) : null,
+                  ),
+                ],
+              ),
+              Row(
+                children: [
+                  const Text('Columns'),
+                  const Spacer(),
+                  IconButton(
+                    icon: const Icon(Icons.remove),
+                    onPressed: cols > 1 ? () => setDlg(() => cols--) : null,
+                  ),
+                  Text('$cols'),
+                  IconButton(
+                    icon: const Icon(Icons.add),
+                    onPressed: cols < 6 ? () => setDlg(() => cols++) : null,
+                  ),
+                ],
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () {
+                setState(() {
+                  _note = _note.copyWith(
+                    tables: [
+                      ..._note.tables,
+                      NoteTable(
+                        id: _uuid.v4(),
+                        rows: rows,
+                        cols: cols,
+                        cells: List.filled(rows * cols, ''),
+                      ),
+                    ],
+                  );
+                });
+                _saveNow();
+                Navigator.pop(ctx);
+              },
+              child: const Text('Insert'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   void _showInsertSheet() {
     showModalBottomSheet(
       context: context,
@@ -232,6 +365,22 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
               },
             ),
             ListTile(
+              leading: const Icon(Icons.table_chart_outlined),
+              title: const Text('Table'),
+              onTap: () {
+                Navigator.pop(ctx);
+                _insertTableDialog();
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.text_fields_rounded),
+              title: const Text('Text box'),
+              onTap: () {
+                Navigator.pop(ctx);
+                _insertTextBox();
+              },
+            ),
+            ListTile(
               leading: const Icon(Icons.check_box_outlined),
               title: const Text('Checklist item'),
               onTap: () {
@@ -241,7 +390,7 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
             ),
             ListTile(
               leading: const Icon(Icons.brush_outlined),
-              title: const Text('Drawing mode'),
+              title: const Text('Drawing'),
               onTap: () {
                 Navigator.pop(ctx);
                 setState(() {
@@ -351,16 +500,26 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
       builder: (ctx) => SafeArea(
         child: DraggableScrollableSheet(
           expand: false,
-          initialChildSize: 0.65,
+          initialChildSize: 0.7,
           builder: (_, scrollCtrl) => ListView(
             controller: scrollCtrl,
             padding: const EdgeInsets.all(16),
             children: [
               const Text(
-                'Page template & color',
+                'Page settings & template',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 12),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Infinite scrolling page'),
+                value: _note.infiniteScrollMode,
+                onChanged: (v) {
+                  setState(() => _note = _note.copyWith(infiniteScrollMode: v));
+                  _saveNow();
+                },
+              ),
+              const SizedBox(height: 10),
               const Text(
                 'Background color',
                 style: TextStyle(fontWeight: FontWeight.w600),
@@ -499,6 +658,41 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
     );
   }
 
+  void _showNoteInfoDialog() {
+    final words = _bodyController.text
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((w) => w.isNotEmpty)
+        .length;
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Note information'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Created: ${DateFormat.yMMMd().add_jm().format(_note.createdAt)}'),
+            const SizedBox(height: 4),
+            Text('Modified: ${DateFormat.yMMMd().add_jm().format(_note.updatedAt)}'),
+            const Divider(height: 18),
+            Text('Words: $words'),
+            Text('Characters: ${_bodyController.text.length}'),
+            Text('Handwritten strokes: ${_note.strokes.length}'),
+            Text('Pages: ${_note.pageCount}'),
+            Text('Audio clips: ${_note.audioBookmarks.length}'),
+          ],
+        ),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _toggleLock() async {
     if (!widget.repository.hasPasscode) {
       final ctrl = TextEditingController();
@@ -535,12 +729,59 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
     await _saveNow();
   }
 
+  void _pickTextColor({required bool isHighlight}) {
+    showModalBottomSheet(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              ActionChip(
+                label: const Text('Default'),
+                onPressed: () {
+                  setState(() {
+                    _note = isHighlight
+                        ? _note.copyWith(clearTextBgColor: true)
+                        : _note.copyWith(clearTextColor: true);
+                  });
+                  _saveNow();
+                  Navigator.pop(ctx);
+                },
+              ),
+              ...SamsungColors.penPalette.map((c) {
+                return GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      _note = isHighlight
+                          ? _note.copyWith(textBgColorValue: c)
+                          : _note.copyWith(textColorValue: c);
+                    });
+                    _saveNow();
+                    Navigator.pop(ctx);
+                  },
+                  child: CircleAvatar(radius: 18, backgroundColor: Color(c)),
+                );
+              }),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final settings = widget.repository.settings;
     final pageBg = Color(_note.pageColorValue);
     final pageBgDark = pageBg.computeLuminance() < 0.35;
-    final inkTextColor = pageBgDark ? const Color(0xFFFAFAFA) : const Color(0xFF252525);
+    final defaultInkColor =
+        pageBgDark ? const Color(0xFFFAFAFA) : const Color(0xFF252525);
+    final activeTextColor = _note.textColorValue != null
+        ? Color(_note.textColorValue!)
+        : defaultInkColor;
     final matchCount = _findController.text.trim().isEmpty
         ? 0
         : RegExp(
@@ -554,19 +795,20 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
           ? null
           : AppBar(
               backgroundColor: pageBg,
-              foregroundColor: inkTextColor,
+              foregroundColor: defaultInkColor,
               title: TextField(
                 controller: _titleController,
                 readOnly: _readMode,
                 decoration: InputDecoration(
                   hintText: 'Title',
-                  hintStyle: TextStyle(color: inkTextColor.withValues(alpha: 0.45)),
+                  hintStyle:
+                      TextStyle(color: defaultInkColor.withValues(alpha: 0.45)),
                   border: InputBorder.none,
                 ),
                 style: TextStyle(
                   fontSize: 19,
                   fontWeight: FontWeight.w700,
-                  color: inkTextColor,
+                  color: defaultInkColor,
                 ),
                 onChanged: (_) => _saveNow(),
               ),
@@ -574,11 +816,25 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                 if (!_readMode)
                   IconButton(
                     icon: Icon(
-                      _drawMode ? Icons.keyboard_alt_outlined : Icons.brush_rounded,
+                      _drawMode
+                          ? Icons.keyboard_alt_outlined
+                          : Icons.brush_rounded,
                     ),
                     color: _drawMode ? SamsungColors.primaryBlue : null,
                     tooltip: _drawMode ? 'Text mode' : 'Handwriting mode',
                     onPressed: () => setState(() => _drawMode = !_drawMode),
+                  ),
+                if (!_readMode)
+                  IconButton(
+                    icon: const Icon(Icons.flare),
+                    color: _brush == BrushType.laserPointer && _drawMode
+                        ? SamsungColors.coralFab
+                        : null,
+                    tooltip: 'Laser pointer',
+                    onPressed: () => setState(() {
+                      _drawMode = true;
+                      _brush = BrushType.laserPointer;
+                    }),
                   ),
                 IconButton(
                   icon: Icon(
@@ -621,6 +877,8 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                         _showPageStyleSheet();
                       case 'tags':
                         _editTagsDialog();
+                      case 'guideline':
+                        setState(() => _smartGuideline = !_smartGuideline);
                       case 'fullscreen':
                         setState(() => _fullScreen = true);
                       case 'finger':
@@ -631,10 +889,14 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                         );
                       case 'neat':
                         await widget.repository.updateSettings(
-                          settings.copyWith(autoFixShapes: !settings.autoFixShapes),
+                          settings.copyWith(
+                            autoFixShapes: !settings.autoFixShapes,
+                          ),
                         );
                       case 'pin':
-                        setState(() => _note = _note.copyWith(isPinned: !_note.isPinned));
+                        setState(
+                          () => _note = _note.copyWith(isPinned: !_note.isPinned),
+                        );
                         await _saveNow();
                       case 'lock':
                         await _toggleLock();
@@ -648,6 +910,8 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                       case 'export_txt':
                         await _saveNow();
                         await PdfExportService.shareAsText(_note);
+                      case 'info':
+                        _showNoteInfoDialog();
                       case 'delete':
                         await widget.repository.moveToTrash(_note.id);
                         if (context.mounted) Navigator.pop(context);
@@ -655,8 +919,19 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                   },
                   itemBuilder: (_) => [
                     const PopupMenuItem(value: 'find', child: Text('Search in note')),
-                    const PopupMenuItem(value: 'style', child: Text('Page template & color')),
+                    const PopupMenuItem(
+                      value: 'style',
+                      child: Text('Page template & color'),
+                    ),
                     const PopupMenuItem(value: 'tags', child: Text('Add / edit tags')),
+                    PopupMenuItem(
+                      value: 'guideline',
+                      child: Text(
+                        _smartGuideline
+                            ? 'Hide smart guideline'
+                            : 'Show smart guideline',
+                      ),
+                    ),
                     const PopupMenuItem(value: 'fullscreen', child: Text('Full screen')),
                     PopupMenuItem(
                       value: 'finger',
@@ -677,7 +952,9 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                     const PopupMenuDivider(),
                     PopupMenuItem(
                       value: 'pin',
-                      child: Text(_note.isPinned ? 'Remove favorite' : 'Add to favorites'),
+                      child: Text(
+                        _note.isPinned ? 'Remove favorite' : 'Add to favorites',
+                      ),
                     ),
                     PopupMenuItem(
                       value: 'lock',
@@ -686,9 +963,13 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                     const PopupMenuItem(value: 'export_pdf', child: Text('Save as PDF')),
                     const PopupMenuItem(value: 'export_txt', child: Text('Save as Text')),
                     const PopupMenuItem(value: 'print', child: Text('Print')),
+                    const PopupMenuItem(value: 'info', child: Text('Information')),
                     const PopupMenuItem(
                       value: 'delete',
-                      child: Text('Delete', style: TextStyle(color: SamsungColors.coralFab)),
+                      child: Text(
+                        'Delete',
+                        style: TextStyle(color: SamsungColors.coralFab),
+                      ),
                     ),
                   ],
                 ),
@@ -752,35 +1033,48 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                           ),
                         ),
                       if (!_drawMode)
-                        TextField(
-                          controller: _bodyController,
-                          readOnly: _readMode,
-                          maxLines: null,
-                          textAlign: TextAlign.values[_note.textAlignIndex.clamp(0, 2)],
-                          decoration: InputDecoration(
-                            hintText: _readMode
-                                ? ''
-                                : 'Tap here to type, or tap brush icon to draw...',
-                            hintStyle: TextStyle(
-                              color: inkTextColor.withValues(alpha: 0.4),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: _note.indentLevel * 18.0,
+                          ),
+                          child: TextField(
+                            controller: _bodyController,
+                            readOnly: _readMode,
+                            maxLines: null,
+                            textAlign: TextAlign
+                                .values[_note.textAlignIndex.clamp(0, 2)],
+                            decoration: InputDecoration(
+                              hintText: _readMode
+                                  ? ''
+                                  : 'Tap here to type, or tap brush icon to draw...',
+                              hintStyle: TextStyle(
+                                color: defaultInkColor.withValues(alpha: 0.4),
+                              ),
+                              border: InputBorder.none,
                             ),
-                            border: InputBorder.none,
+                            style: TextStyle(
+                              fontSize: _note.fontSize,
+                              height: _note.lineHeight,
+                              color: activeTextColor,
+                              backgroundColor: _note.textBgColorValue != null
+                                  ? Color(_note.textBgColorValue!)
+                                      .withValues(alpha: 0.35)
+                                  : null,
+                              fontWeight: _note.isBold
+                                  ? FontWeight.bold
+                                  : FontWeight.normal,
+                              fontStyle: _note.isItalic
+                                  ? FontStyle.italic
+                                  : FontStyle.normal,
+                              decoration: TextDecoration.combine([
+                                if (_note.isUnderline)
+                                  TextDecoration.underline,
+                                if (_note.isStrikethrough)
+                                  TextDecoration.lineThrough,
+                              ]),
+                            ),
+                            onChanged: (_) => _saveNow(),
                           ),
-                          style: TextStyle(
-                            fontSize: _note.fontSize,
-                            height: 1.5,
-                            color: inkTextColor,
-                            fontWeight: _note.isBold
-                                ? FontWeight.bold
-                                : FontWeight.normal,
-                            fontStyle: _note.isItalic
-                                ? FontStyle.italic
-                                : FontStyle.normal,
-                            decoration: _note.isUnderline
-                                ? TextDecoration.underline
-                                : TextDecoration.none,
-                          ),
-                          onChanged: (_) => _saveNow(),
                         ),
                       if (_note.checklist.isNotEmpty) ...[
                         const SizedBox(height: 8),
@@ -793,7 +1087,7 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                             title: Text(
                               item.text,
                               style: TextStyle(
-                                color: inkTextColor,
+                                color: defaultInkColor,
                                 decoration: item.isChecked
                                     ? TextDecoration.lineThrough
                                     : null,
@@ -808,12 +1102,39 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                                           : c;
                                     }).toList();
                                     setState(
-                                      () => _note = _note.copyWith(checklist: updated),
+                                      () => _note = _note.copyWith(
+                                        checklist: updated,
+                                      ),
                                     );
                                     _saveNow();
                                   },
                           ),
                         ),
+                      ],
+                      if (_note.textBoxes.isNotEmpty) ...[
+                        const SizedBox(height: 10),
+                        ..._note.textBoxes.map(
+                          (box) => Container(
+                            width: double.infinity,
+                            margin: const EdgeInsets.only(bottom: 10),
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: Color(box.borderColorValue),
+                                width: 1.5,
+                              ),
+                            ),
+                            child: Text(
+                              box.text,
+                              style: TextStyle(color: defaultInkColor),
+                            ),
+                          ),
+                        ),
+                      ],
+                      if (_note.tables.isNotEmpty) ...[
+                        const SizedBox(height: 10),
+                        ..._note.tables.map((table) => _buildTableWidget(table, defaultInkColor)),
                       ],
                       if (_note.imagePaths.isNotEmpty) ...[
                         const SizedBox(height: 10),
@@ -832,81 +1153,150 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                           ),
                         ),
                       ],
-                      ...List.generate(_note.pageCount, (pageIdx) {
-                        return Column(
-                          children: [
-                            Container(
-                              margin: const EdgeInsets.only(bottom: 14),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(
-                                  color: inkTextColor.withValues(alpha: 0.12),
+                      ...List.generate(
+                        _note.infiniteScrollMode ? 1 : _note.pageCount,
+                        (pageIdx) {
+                          final effectiveTemplate = _smartGuideline &&
+                                  _note.pageTemplate == PageTemplate.blank
+                              ? PageTemplate.lined
+                              : _note.pageTemplate;
+                          return Column(
+                            children: [
+                              Container(
+                                margin: const EdgeInsets.only(bottom: 14),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(
+                                    color:
+                                        defaultInkColor.withValues(alpha: 0.12),
+                                  ),
+                                ),
+                                clipBehavior: Clip.antiAlias,
+                                height: _note.infiniteScrollMode
+                                    ? 1600
+                                    : ((pageIdx == 0 && _pdfPages.isNotEmpty)
+                                        ? _pdfPages.length * 700.0
+                                        : 780),
+                                width: double.infinity,
+                                child: InkCanvas(
+                                  strokes: _note.strokes,
+                                  activeBrush: _brush,
+                                  eraserMode: _eraserMode,
+                                  activeColor: _penColor,
+                                  activeWidth: _penWidth,
+                                  drawEnabled: !_readMode && _drawMode,
+                                  fingerDrawingEnabled:
+                                      settings.fingerDrawingEnabled,
+                                  autoFixShapes: settings.autoFixShapes,
+                                  pageTemplate: effectiveTemplate,
+                                  pageColorValue: _note.pageColorValue,
+                                  pageIndex: pageIdx,
+                                  pdfPages: pageIdx == 0 ? _pdfPages : const [],
+                                  hiddenTapeIds: _note.hiddenTapeIds.toSet(),
+                                  currentAudioOffsetMs: () =>
+                                      _audioController.isRecording
+                                          ? _audioController.elapsedMs
+                                          : null,
+                                  onStrokesChanged: _updateStrokes,
+                                  onToggleTape: (tapeId) {
+                                    final set = _note.hiddenTapeIds.toSet();
+                                    if (set.contains(tapeId)) {
+                                      set.remove(tapeId);
+                                    } else {
+                                      set.add(tapeId);
+                                    }
+                                    setState(
+                                      () => _note = _note.copyWith(
+                                        hiddenTapeIds: set.toList(),
+                                      ),
+                                    );
+                                    _saveNow();
+                                  },
+                                  onSeekAudio: (ms) {
+                                    if (_note.audioBookmarks.isNotEmpty) {
+                                      _audioController.seekAndPlay(
+                                        _note.audioBookmarks.last,
+                                        ms,
+                                      );
+                                    }
+                                  },
                                 ),
                               ),
-                              clipBehavior: Clip.antiAlias,
-                              height: (pageIdx == 0 && _pdfPages.isNotEmpty)
-                                  ? _pdfPages.length * 700.0
-                                  : 780,
-                              width: double.infinity,
-                              child: InkCanvas(
-                                strokes: _note.strokes,
-                                activeBrush: _brush,
-                                eraserMode: _eraserMode,
-                                activeColor: _penColor,
-                                activeWidth: _penWidth,
-                                drawEnabled: !_readMode && _drawMode,
-                                fingerDrawingEnabled:
-                                    settings.fingerDrawingEnabled,
-                                autoFixShapes: settings.autoFixShapes,
-                                pageTemplate: _note.pageTemplate,
-                                pageColorValue: _note.pageColorValue,
-                                pageIndex: pageIdx,
-                                pdfPages: pageIdx == 0 ? _pdfPages : const [],
-                                hiddenTapeIds: _note.hiddenTapeIds.toSet(),
-                                currentAudioOffsetMs: () =>
-                                    _audioController.isRecording
-                                        ? _audioController.elapsedMs
-                                        : null,
-                                onStrokesChanged: _updateStrokes,
-                                onToggleTape: (tapeId) {
-                                  final set = _note.hiddenTapeIds.toSet();
-                                  if (set.contains(tapeId)) {
-                                    set.remove(tapeId);
-                                  } else {
-                                    set.add(tapeId);
-                                  }
-                                  setState(
-                                    () => _note = _note.copyWith(
-                                      hiddenTapeIds: set.toList(),
-                                    ),
-                                  );
-                                  _saveNow();
-                                },
-                                onSeekAudio: (ms) {
-                                  if (_note.audioBookmarks.isNotEmpty) {
-                                    _audioController.seekAndPlay(
-                                      _note.audioBookmarks.last,
-                                      ms,
-                                    );
-                                  }
-                                },
-                              ),
-                            ),
-                            Text(
-                              'Page ${pageIdx + 1} of ${_note.pageCount}',
-                              style: TextStyle(
-                                fontSize: 11,
-                                color: inkTextColor.withValues(alpha: 0.5),
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                          ],
-                        );
-                      }),
+                              if (!_note.infiniteScrollMode)
+                                Text(
+                                  'Page ${pageIdx + 1} of ${_note.pageCount}',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    color:
+                                        defaultInkColor.withValues(alpha: 0.5),
+                                  ),
+                                ),
+                              const SizedBox(height: 12),
+                            ],
+                          );
+                        },
+                      ),
                     ],
                   ),
                 ),
               ),
+              if (_easyWritingPad && _drawMode && !_readMode)
+                Container(
+                  height: 140,
+                  margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(
+                      color: SamsungColors.primaryBlue,
+                      width: 2,
+                    ),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: Stack(
+                    children: [
+                      InkCanvas(
+                        strokes: const [],
+                        activeBrush: _brush,
+                        activeColor: _penColor,
+                        activeWidth: _penWidth * 1.3,
+                        drawEnabled: true,
+                        fingerDrawingEnabled: settings.fingerDrawingEnabled,
+                        autoFixShapes: settings.autoFixShapes,
+                        pageTemplate: PageTemplate.lined,
+                        pageColorValue: _note.pageColorValue,
+                        onStrokesChanged: (newPadStrokes) {
+                          if (newPadStrokes.isEmpty) return;
+                          final offsetY = 120.0 + (_note.strokes.length % 8) * 55;
+                          final scaled = newPadStrokes.last.copyWith(
+                            points: newPadStrokes.last.points
+                                .map(
+                                  (p) => StrokePoint(
+                                    x: p.x * 0.55 + 24,
+                                    y: p.y * 0.55 + offsetY,
+                                    pressure: p.pressure,
+                                    timestampMs: p.timestampMs,
+                                  ),
+                                )
+                                .toList(),
+                          );
+                          _updateStrokes([..._note.strokes, scaled]);
+                        },
+                      ),
+                      const Positioned(
+                        top: 6,
+                        left: 12,
+                        child: Text(
+                          'Easy Writing Pad',
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: SamsungColors.primaryBlue,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               if (!_readMode)
                 _drawMode ? _buildPenToolbar() : _buildRichTextToolbar(),
             ],
@@ -940,11 +1330,51 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
     );
   }
 
+  Widget _buildTableWidget(NoteTable table, Color borderColor) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Table(
+        border: TableBorder.all(color: borderColor.withValues(alpha: 0.35)),
+        children: List.generate(table.rows, (r) {
+          return TableRow(
+            children: List.generate(table.cols, (c) {
+              final idx = r * table.cols + c;
+              final val = idx < table.cells.length ? table.cells[idx] : '';
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                child: TextFormField(
+                  initialValue: val,
+                  readOnly: _readMode,
+                  style: TextStyle(fontSize: 13, color: borderColor),
+                  decoration: const InputDecoration(
+                    border: InputBorder.none,
+                    isDense: true,
+                  ),
+                  onChanged: (txt) {
+                    final updatedCells = List<String>.from(table.cells);
+                    if (idx < updatedCells.length) updatedCells[idx] = txt;
+                    final nextTables = _note.tables
+                        .map((t) => t.id == table.id
+                            ? t.copyWith(cells: updatedCells)
+                            : t)
+                        .toList();
+                    _note = _note.copyWith(tables: nextTables);
+                    _saveNow();
+                  },
+                ),
+              );
+            }),
+          );
+        }),
+      ),
+    );
+  }
+
   Widget _buildRichTextToolbar() {
     return SafeArea(
       top: false,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
           border: Border(
@@ -955,6 +1385,51 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
           scrollDirection: Axis.horizontal,
           child: Row(
             children: [
+              IconButton(
+                icon: const Icon(Icons.check_box_outlined),
+                tooltip: 'To-do list',
+                onPressed: _addChecklistItem,
+              ),
+              IconButton(
+                icon: Icon(
+                  Icons.format_color_text,
+                  color: _note.textColorValue != null
+                      ? Color(_note.textColorValue!)
+                      : null,
+                ),
+                tooltip: 'Text color',
+                onPressed: () => _pickTextColor(isHighlight: false),
+              ),
+              IconButton(
+                icon: Icon(
+                  Icons.format_color_fill,
+                  color: _note.textBgColorValue != null
+                      ? Color(_note.textBgColorValue!)
+                      : null,
+                ),
+                tooltip: 'Highlight color',
+                onPressed: () => _pickTextColor(isHighlight: true),
+              ),
+              IconButton(
+                icon: const Icon(Icons.text_decrease),
+                onPressed: () {
+                  setState(() => _note = _note.copyWith(
+                      fontSize: (_note.fontSize - 2).clamp(12.0, 32.0)));
+                  _saveNow();
+                },
+              ),
+              Text(
+                '${_note.fontSize.toInt()}',
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              IconButton(
+                icon: const Icon(Icons.text_increase),
+                onPressed: () {
+                  setState(() => _note = _note.copyWith(
+                      fontSize: (_note.fontSize + 2).clamp(12.0, 32.0)));
+                  _saveNow();
+                },
+              ),
               IconButton(
                 icon: const Icon(Icons.format_bold),
                 color: _note.isBold ? SamsungColors.primaryBlue : null,
@@ -982,7 +1457,41 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                 },
               ),
               IconButton(
+                icon: const Icon(Icons.format_strikethrough),
+                color: _note.isStrikethrough ? SamsungColors.primaryBlue : null,
+                onPressed: () {
+                  setState(() => _note =
+                      _note.copyWith(isStrikethrough: !_note.isStrikethrough));
+                  _saveNow();
+                },
+              ),
+              PopupMenuButton<double>(
+                icon: const Icon(Icons.format_line_spacing),
+                tooltip: 'Line spacing',
+                onSelected: (v) {
+                  setState(() => _note = _note.copyWith(lineHeight: v));
+                  _saveNow();
+                },
+                itemBuilder: (_) => const [
+                  PopupMenuItem(value: 1.0, child: Text('1.0')),
+                  PopupMenuItem(value: 1.25, child: Text('1.25')),
+                  PopupMenuItem(value: 1.5, child: Text('1.5')),
+                  PopupMenuItem(value: 2.0, child: Text('2.0')),
+                ],
+              ),
+              IconButton(
+                icon: const Icon(Icons.format_list_numbered),
+                tooltip: 'Numbered list',
+                onPressed: () => _insertTextPrefix('1. '),
+              ),
+              IconButton(
+                icon: const Icon(Icons.format_list_bulleted),
+                tooltip: 'Bulleted list',
+                onPressed: () => _insertTextPrefix('• '),
+              ),
+              IconButton(
                 icon: const Icon(Icons.format_align_left),
+                tooltip: 'Alignment',
                 onPressed: () {
                   final next = (_note.textAlignIndex + 1) % 3;
                   setState(() => _note = _note.copyWith(textAlignIndex: next));
@@ -990,27 +1499,32 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                 },
               ),
               IconButton(
-                icon: const Icon(Icons.text_decrease),
+                icon: const Icon(Icons.format_indent_increase),
+                tooltip: 'Indent',
                 onPressed: () {
-                  setState(() => _note = _note.copyWith(
-                      fontSize: (_note.fontSize - 2).clamp(12.0, 32.0)));
-                  _saveNow();
-                },
-              ),
-              Text('${_note.fontSize.toInt()}',
-                  style: const TextStyle(fontWeight: FontWeight.w600)),
-              IconButton(
-                icon: const Icon(Icons.text_increase),
-                onPressed: () {
-                  setState(() => _note = _note.copyWith(
-                      fontSize: (_note.fontSize + 2).clamp(12.0, 32.0)));
+                  setState(() => _note =
+                      _note.copyWith(indentLevel: (_note.indentLevel + 1).clamp(0, 6)));
                   _saveNow();
                 },
               ),
               IconButton(
-                icon: const Icon(Icons.check_box_outlined),
-                tooltip: 'Add checklist item',
-                onPressed: _addChecklistItem,
+                icon: const Icon(Icons.format_indent_decrease),
+                tooltip: 'Outdent',
+                onPressed: () {
+                  setState(() => _note =
+                      _note.copyWith(indentLevel: (_note.indentLevel - 1).clamp(0, 6)));
+                  _saveNow();
+                },
+              ),
+              IconButton(
+                icon: const Icon(Icons.text_fields_rounded),
+                tooltip: 'Insert text box',
+                onPressed: _insertTextBox,
+              ),
+              IconButton(
+                icon: const Icon(Icons.table_chart_outlined),
+                tooltip: 'Insert table',
+                onPressed: _insertTableDialog,
               ),
               IconButton(
                 icon: Icon(
@@ -1030,6 +1544,7 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
 
   Widget _buildPenToolbar() {
     final favs = widget.repository.settings.favoritePens;
+    final showQuick = widget.repository.settings.quickTools;
     return SafeArea(
       top: false,
       child: Container(
@@ -1043,59 +1558,68 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  IconButton(
-                    icon: const Icon(Icons.undo),
-                    onPressed: _undoStack.isEmpty ? null : _undo,
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.redo),
-                    onPressed: _redoStack.isEmpty ? null : _redo,
-                  ),
-                  ...favs.map((f) {
-                    final active = _brush == f.brush &&
-                        _penColor.toARGB32() == f.colorValue;
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 3),
-                      child: ActionChip(
-                        avatar: CircleAvatar(
-                          backgroundColor: Color(f.colorValue),
-                          radius: 7,
-                        ),
-                        label: Text(_brushLabel(f.brush)),
-                        side: BorderSide(
-                          color: active
-                              ? SamsungColors.primaryBlue
-                              : Colors.grey.shade400,
-                        ),
-                        onPressed: () => setState(() {
-                          _brush = f.brush;
-                          _penColor = Color(f.colorValue);
-                          _penWidth = f.width;
-                        }),
-                      ),
-                    );
-                  }),
-                  IconButton(
-                    icon: const Icon(Icons.star_border_rounded),
-                    tooltip: 'Add/remove favorite pen',
-                    onPressed: () {
-                      widget.repository.toggleFavoritePen(
-                        FavoritePen(
-                          id: _uuid.v4(),
-                          brush: _brush,
-                          colorValue: _penColor.toARGB32(),
-                          width: _penWidth,
+            if (showQuick)
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    IconButton(
+                      icon: const Icon(Icons.undo),
+                      onPressed: _undoStack.isEmpty ? null : _undo,
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.redo),
+                      onPressed: _redoStack.isEmpty ? null : _redo,
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.subtitles_outlined),
+                      color:
+                          _easyWritingPad ? SamsungColors.primaryBlue : null,
+                      tooltip: 'Easy Writing Pad',
+                      onPressed: () =>
+                          setState(() => _easyWritingPad = !_easyWritingPad),
+                    ),
+                    ...favs.map((f) {
+                      final active = _brush == f.brush &&
+                          _penColor.toARGB32() == f.colorValue;
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 3),
+                        child: ActionChip(
+                          avatar: CircleAvatar(
+                            backgroundColor: Color(f.colorValue),
+                            radius: 7,
+                          ),
+                          label: Text(_brushLabel(f.brush)),
+                          side: BorderSide(
+                            color: active
+                                ? SamsungColors.primaryBlue
+                                : Colors.grey.shade400,
+                          ),
+                          onPressed: () => setState(() {
+                            _brush = f.brush;
+                            _penColor = Color(f.colorValue);
+                            _penWidth = f.width;
+                          }),
                         ),
                       );
-                    },
-                  ),
-                ],
+                    }),
+                    IconButton(
+                      icon: const Icon(Icons.star_border_rounded),
+                      tooltip: 'Add/remove favorite pen',
+                      onPressed: () {
+                        widget.repository.toggleFavoritePen(
+                          FavoritePen(
+                            id: _uuid.v4(),
+                            brush: _brush,
+                            colorValue: _penColor.toARGB32(),
+                            width: _penWidth,
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
               ),
-            ),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
@@ -1108,7 +1632,8 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                       label: Text(_brushLabel(b)),
                       avatar: Icon(_brushIcon(b), size: 16),
                       onSelected: (_) {
-                        if (b == BrushType.eraser && _brush == BrushType.eraser) {
+                        if (b == BrushType.eraser &&
+                            _brush == BrushType.eraser) {
                           _showEraserSheet();
                         } else {
                           setState(() => _brush = b);

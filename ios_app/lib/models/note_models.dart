@@ -56,6 +56,12 @@ enum NotesSortBy {
   titleDesc,
 }
 
+enum DefaultEditingMode {
+  keyboard,
+  handwriting,
+  readMode,
+}
+
 class StrokePoint {
   final double x;
   final double y;
@@ -225,6 +231,90 @@ class ChecklistItem {
       );
 }
 
+class NoteTable {
+  final String id;
+  final int rows;
+  final int cols;
+  final List<String> cells;
+
+  const NoteTable({
+    required this.id,
+    required this.rows,
+    required this.cols,
+    required this.cells,
+  });
+
+  NoteTable copyWith({int? rows, int? cols, List<String>? cells}) {
+    return NoteTable(
+      id: id,
+      rows: rows ?? this.rows,
+      cols: cols ?? this.cols,
+      cells: cells ?? this.cells,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'rows': rows,
+        'cols': cols,
+        'cells': cells,
+      };
+
+  factory NoteTable.fromJson(Map<String, dynamic> json) => NoteTable(
+        id: json['id'] as String,
+        rows: (json['rows'] as num?)?.toInt() ?? 2,
+        cols: (json['cols'] as num?)?.toInt() ?? 2,
+        cells: List<String>.from(json['cells'] as List<dynamic>? ?? []),
+      );
+}
+
+class NoteTextBox {
+  final String id;
+  final String text;
+  final double x;
+  final double y;
+  final int borderColorValue;
+
+  const NoteTextBox({
+    required this.id,
+    this.text = '',
+    this.x = 24,
+    this.y = 24,
+    this.borderColorValue = 0xFF387AFF,
+  });
+
+  NoteTextBox copyWith({
+    String? text,
+    double? x,
+    double? y,
+    int? borderColorValue,
+  }) {
+    return NoteTextBox(
+      id: id,
+      text: text ?? this.text,
+      x: x ?? this.x,
+      y: y ?? this.y,
+      borderColorValue: borderColorValue ?? this.borderColorValue,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'text': text,
+        'x': x,
+        'y': y,
+        'borderColor': borderColorValue,
+      };
+
+  factory NoteTextBox.fromJson(Map<String, dynamic> json) => NoteTextBox(
+        id: json['id'] as String,
+        text: json['text'] as String? ?? '',
+        x: (json['x'] as num?)?.toDouble() ?? 24,
+        y: (json['y'] as num?)?.toDouble() ?? 24,
+        borderColorValue: (json['borderColor'] as num?)?.toInt() ?? 0xFF387AFF,
+      );
+}
+
 class AudioBookmark {
   final String id;
   final String title;
@@ -321,15 +411,23 @@ class NoteDocument {
   final DateTime updatedAt;
   final List<InkStroke> strokes;
   final List<ChecklistItem> checklist;
+  final List<NoteTable> tables;
+  final List<NoteTextBox> textBoxes;
   final String? pdfPath;
   final List<String> imagePaths;
   final List<AudioBookmark> audioBookmarks;
   final PageTemplate pageTemplate;
   final int pageCount;
+  final bool infiniteScrollMode;
   final bool isBold;
   final bool isItalic;
   final bool isUnderline;
+  final bool isStrikethrough;
+  final int? textColorValue;
+  final int? textBgColorValue;
   final double fontSize;
+  final double lineHeight;
+  final int indentLevel;
   final int textAlignIndex;
   final List<String> hiddenTapeIds;
 
@@ -347,15 +445,23 @@ class NoteDocument {
     required this.updatedAt,
     this.strokes = const [],
     this.checklist = const [],
+    this.tables = const [],
+    this.textBoxes = const [],
     this.pdfPath,
     this.imagePaths = const [],
     this.audioBookmarks = const [],
     this.pageTemplate = PageTemplate.blank,
     this.pageCount = 1,
+    this.infiniteScrollMode = false,
     this.isBold = false,
     this.isItalic = false,
     this.isUnderline = false,
+    this.isStrikethrough = false,
+    this.textColorValue,
+    this.textBgColorValue,
     this.fontSize = 16.0,
+    this.lineHeight = 1.5,
+    this.indentLevel = 0,
     this.textAlignIndex = 0,
     this.hiddenTapeIds = const [],
   });
@@ -375,16 +481,26 @@ class NoteDocument {
     DateTime? updatedAt,
     List<InkStroke>? strokes,
     List<ChecklistItem>? checklist,
+    List<NoteTable>? tables,
+    List<NoteTextBox>? textBoxes,
     String? pdfPath,
     bool clearPdfPath = false,
     List<String>? imagePaths,
     List<AudioBookmark>? audioBookmarks,
     PageTemplate? pageTemplate,
     int? pageCount,
+    bool? infiniteScrollMode,
     bool? isBold,
     bool? isItalic,
     bool? isUnderline,
+    bool? isStrikethrough,
+    int? textColorValue,
+    bool clearTextColor = false,
+    int? textBgColorValue,
+    bool clearTextBgColor = false,
     double? fontSize,
+    double? lineHeight,
+    int? indentLevel,
     int? textAlignIndex,
     List<String>? hiddenTapeIds,
   }) {
@@ -402,15 +518,25 @@ class NoteDocument {
       updatedAt: updatedAt ?? this.updatedAt,
       strokes: strokes ?? this.strokes,
       checklist: checklist ?? this.checklist,
+      tables: tables ?? this.tables,
+      textBoxes: textBoxes ?? this.textBoxes,
       pdfPath: clearPdfPath ? null : (pdfPath ?? this.pdfPath),
       imagePaths: imagePaths ?? this.imagePaths,
       audioBookmarks: audioBookmarks ?? this.audioBookmarks,
       pageTemplate: pageTemplate ?? this.pageTemplate,
       pageCount: pageCount ?? this.pageCount,
+      infiniteScrollMode: infiniteScrollMode ?? this.infiniteScrollMode,
       isBold: isBold ?? this.isBold,
       isItalic: isItalic ?? this.isItalic,
       isUnderline: isUnderline ?? this.isUnderline,
+      isStrikethrough: isStrikethrough ?? this.isStrikethrough,
+      textColorValue:
+          clearTextColor ? null : (textColorValue ?? this.textColorValue),
+      textBgColorValue:
+          clearTextBgColor ? null : (textBgColorValue ?? this.textBgColorValue),
       fontSize: fontSize ?? this.fontSize,
+      lineHeight: lineHeight ?? this.lineHeight,
+      indentLevel: indentLevel ?? this.indentLevel,
       textAlignIndex: textAlignIndex ?? this.textAlignIndex,
       hiddenTapeIds: hiddenTapeIds ?? this.hiddenTapeIds,
     );
@@ -430,15 +556,23 @@ class NoteDocument {
         'updatedAt': updatedAt.toIso8601String(),
         'strokes': strokes.map((s) => s.toJson()).toList(),
         'checklist': checklist.map((c) => c.toJson()).toList(),
+        'tables': tables.map((t) => t.toJson()).toList(),
+        'textBoxes': textBoxes.map((b) => b.toJson()).toList(),
         'pdfPath': pdfPath,
         'imagePaths': imagePaths,
         'audioBookmarks': audioBookmarks.map((a) => a.toJson()).toList(),
         'pageTemplate': pageTemplate.name,
         'pageCount': pageCount,
+        'infiniteScrollMode': infiniteScrollMode,
         'isBold': isBold,
         'isItalic': isItalic,
         'isUnderline': isUnderline,
+        'isStrikethrough': isStrikethrough,
+        'textColorValue': textColorValue,
+        'textBgColorValue': textBgColorValue,
         'fontSize': fontSize,
+        'lineHeight': lineHeight,
+        'indentLevel': indentLevel,
         'textAlignIndex': textAlignIndex,
         'hiddenTapeIds': hiddenTapeIds,
       };
@@ -463,6 +597,12 @@ class NoteDocument {
         checklist: (json['checklist'] as List<dynamic>? ?? [])
             .map((e) => ChecklistItem.fromJson(e as Map<String, dynamic>))
             .toList(),
+        tables: (json['tables'] as List<dynamic>? ?? [])
+            .map((e) => NoteTable.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        textBoxes: (json['textBoxes'] as List<dynamic>? ?? [])
+            .map((e) => NoteTextBox.fromJson(e as Map<String, dynamic>))
+            .toList(),
         pdfPath: json['pdfPath'] as String?,
         imagePaths: List<String>.from(json['imagePaths'] as List<dynamic>? ?? []),
         audioBookmarks: (json['audioBookmarks'] as List<dynamic>? ?? [])
@@ -473,10 +613,16 @@ class NoteDocument {
           orElse: () => PageTemplate.blank,
         ),
         pageCount: (json['pageCount'] as num?)?.toInt() ?? 1,
+        infiniteScrollMode: json['infiniteScrollMode'] as bool? ?? false,
         isBold: json['isBold'] as bool? ?? false,
         isItalic: json['isItalic'] as bool? ?? false,
         isUnderline: json['isUnderline'] as bool? ?? false,
+        isStrikethrough: json['isStrikethrough'] as bool? ?? false,
+        textColorValue: (json['textColorValue'] as num?)?.toInt(),
+        textBgColorValue: (json['textBgColorValue'] as num?)?.toInt(),
         fontSize: (json['fontSize'] as num?)?.toDouble() ?? 16.0,
+        lineHeight: (json['lineHeight'] as num?)?.toDouble() ?? 1.5,
+        indentLevel: (json['indentLevel'] as num?)?.toInt() ?? 0,
         textAlignIndex: (json['textAlignIndex'] as num?)?.toInt() ?? 0,
         hiddenTapeIds:
             List<String>.from(json['hiddenTapeIds'] as List<dynamic>? ?? []),
@@ -495,6 +641,22 @@ class SamsungAppSettings {
   final bool autoFixShapes;
   final PageTemplate defaultTemplate;
   final int defaultPageColorValue;
+  final bool infiniteScrollDefault;
+  final DefaultEditingMode defaultEditingMode;
+  final bool autoSaveNotes;
+  final int screenOffPenColorValue;
+  final bool syncSharedNotesWifiOnly;
+  final bool quickTools;
+  final bool hideScrollBarWhileEditing;
+  final bool blockBackKeyWhileEditing;
+  final bool hideNavigationBarWhileWriting;
+  final bool showLinksInNotes;
+  final bool clippingOptions;
+  final bool showWebPreviews;
+  final bool actionIcons;
+  final bool handwritingRecognition;
+  final bool matchPastedStyle;
+  final bool useBluetoothMic;
   final double audioPlaySpeed;
   final List<FavoritePen> favoritePens;
 
@@ -507,6 +669,22 @@ class SamsungAppSettings {
     this.autoFixShapes = false,
     this.defaultTemplate = PageTemplate.blank,
     this.defaultPageColorValue = 0xFFFFFFFF,
+    this.infiniteScrollDefault = false,
+    this.defaultEditingMode = DefaultEditingMode.keyboard,
+    this.autoSaveNotes = true,
+    this.screenOffPenColorValue = 0xFFFBE156,
+    this.syncSharedNotesWifiOnly = true,
+    this.quickTools = true,
+    this.hideScrollBarWhileEditing = false,
+    this.blockBackKeyWhileEditing = false,
+    this.hideNavigationBarWhileWriting = false,
+    this.showLinksInNotes = true,
+    this.clippingOptions = true,
+    this.showWebPreviews = false,
+    this.actionIcons = true,
+    this.handwritingRecognition = true,
+    this.matchPastedStyle = false,
+    this.useBluetoothMic = false,
     this.audioPlaySpeed = 1.0,
     this.favoritePens = const [
       FavoritePen(
@@ -533,6 +711,22 @@ class SamsungAppSettings {
     bool? autoFixShapes,
     PageTemplate? defaultTemplate,
     int? defaultPageColorValue,
+    bool? infiniteScrollDefault,
+    DefaultEditingMode? defaultEditingMode,
+    bool? autoSaveNotes,
+    int? screenOffPenColorValue,
+    bool? syncSharedNotesWifiOnly,
+    bool? quickTools,
+    bool? hideScrollBarWhileEditing,
+    bool? blockBackKeyWhileEditing,
+    bool? hideNavigationBarWhileWriting,
+    bool? showLinksInNotes,
+    bool? clippingOptions,
+    bool? showWebPreviews,
+    bool? actionIcons,
+    bool? handwritingRecognition,
+    bool? matchPastedStyle,
+    bool? useBluetoothMic,
     double? audioPlaySpeed,
     List<FavoritePen>? favoritePens,
   }) {
@@ -544,7 +738,31 @@ class SamsungAppSettings {
       fingerDrawingEnabled: fingerDrawingEnabled ?? this.fingerDrawingEnabled,
       autoFixShapes: autoFixShapes ?? this.autoFixShapes,
       defaultTemplate: defaultTemplate ?? this.defaultTemplate,
-      defaultPageColorValue: defaultPageColorValue ?? this.defaultPageColorValue,
+      defaultPageColorValue:
+          defaultPageColorValue ?? this.defaultPageColorValue,
+      infiniteScrollDefault:
+          infiniteScrollDefault ?? this.infiniteScrollDefault,
+      defaultEditingMode: defaultEditingMode ?? this.defaultEditingMode,
+      autoSaveNotes: autoSaveNotes ?? this.autoSaveNotes,
+      screenOffPenColorValue:
+          screenOffPenColorValue ?? this.screenOffPenColorValue,
+      syncSharedNotesWifiOnly:
+          syncSharedNotesWifiOnly ?? this.syncSharedNotesWifiOnly,
+      quickTools: quickTools ?? this.quickTools,
+      hideScrollBarWhileEditing:
+          hideScrollBarWhileEditing ?? this.hideScrollBarWhileEditing,
+      blockBackKeyWhileEditing:
+          blockBackKeyWhileEditing ?? this.blockBackKeyWhileEditing,
+      hideNavigationBarWhileWriting:
+          hideNavigationBarWhileWriting ?? this.hideNavigationBarWhileWriting,
+      showLinksInNotes: showLinksInNotes ?? this.showLinksInNotes,
+      clippingOptions: clippingOptions ?? this.clippingOptions,
+      showWebPreviews: showWebPreviews ?? this.showWebPreviews,
+      actionIcons: actionIcons ?? this.actionIcons,
+      handwritingRecognition:
+          handwritingRecognition ?? this.handwritingRecognition,
+      matchPastedStyle: matchPastedStyle ?? this.matchPastedStyle,
+      useBluetoothMic: useBluetoothMic ?? this.useBluetoothMic,
       audioPlaySpeed: audioPlaySpeed ?? this.audioPlaySpeed,
       favoritePens: favoritePens ?? this.favoritePens,
     );
@@ -559,6 +777,22 @@ class SamsungAppSettings {
         'autoFixShapes': autoFixShapes,
         'defaultTemplate': defaultTemplate.name,
         'defaultPageColorValue': defaultPageColorValue,
+        'infiniteScrollDefault': infiniteScrollDefault,
+        'defaultEditingMode': defaultEditingMode.name,
+        'autoSaveNotes': autoSaveNotes,
+        'screenOffPenColorValue': screenOffPenColorValue,
+        'syncSharedNotesWifiOnly': syncSharedNotesWifiOnly,
+        'quickTools': quickTools,
+        'hideScrollBarWhileEditing': hideScrollBarWhileEditing,
+        'blockBackKeyWhileEditing': blockBackKeyWhileEditing,
+        'hideNavigationBarWhileWriting': hideNavigationBarWhileWriting,
+        'showLinksInNotes': showLinksInNotes,
+        'clippingOptions': clippingOptions,
+        'showWebPreviews': showWebPreviews,
+        'actionIcons': actionIcons,
+        'handwritingRecognition': handwritingRecognition,
+        'matchPastedStyle': matchPastedStyle,
+        'useBluetoothMic': useBluetoothMic,
         'audioPlaySpeed': audioPlaySpeed,
         'favoritePens': favoritePens.map((f) => f.toJson()).toList(),
       };
@@ -583,6 +817,31 @@ class SamsungAppSettings {
         ),
         defaultPageColorValue:
             (json['defaultPageColorValue'] as num?)?.toInt() ?? 0xFFFFFFFF,
+        infiniteScrollDefault: json['infiniteScrollDefault'] as bool? ?? false,
+        defaultEditingMode: DefaultEditingMode.values.firstWhere(
+          (e) => e.name == json['defaultEditingMode'],
+          orElse: () => DefaultEditingMode.keyboard,
+        ),
+        autoSaveNotes: json['autoSaveNotes'] as bool? ?? true,
+        screenOffPenColorValue:
+            (json['screenOffPenColorValue'] as num?)?.toInt() ?? 0xFFFBE156,
+        syncSharedNotesWifiOnly:
+            json['syncSharedNotesWifiOnly'] as bool? ?? true,
+        quickTools: json['quickTools'] as bool? ?? true,
+        hideScrollBarWhileEditing:
+            json['hideScrollBarWhileEditing'] as bool? ?? false,
+        blockBackKeyWhileEditing:
+            json['blockBackKeyWhileEditing'] as bool? ?? false,
+        hideNavigationBarWhileWriting:
+            json['hideNavigationBarWhileWriting'] as bool? ?? false,
+        showLinksInNotes: json['showLinksInNotes'] as bool? ?? true,
+        clippingOptions: json['clippingOptions'] as bool? ?? true,
+        showWebPreviews: json['showWebPreviews'] as bool? ?? false,
+        actionIcons: json['actionIcons'] as bool? ?? true,
+        handwritingRecognition:
+            json['handwritingRecognition'] as bool? ?? true,
+        matchPastedStyle: json['matchPastedStyle'] as bool? ?? false,
+        useBluetoothMic: json['useBluetoothMic'] as bool? ?? false,
         audioPlaySpeed: (json['audioPlaySpeed'] as num?)?.toDouble() ?? 1.0,
         favoritePens: (json['favoritePens'] as List<dynamic>? ?? [])
             .map((e) => FavoritePen.fromJson(e as Map<String, dynamic>))

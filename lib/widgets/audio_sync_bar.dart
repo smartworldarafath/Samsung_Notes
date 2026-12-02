@@ -7,6 +7,7 @@ import 'package:record/record.dart';
 import 'package:uuid/uuid.dart';
 
 import '../models/note_models.dart';
+import '../theme/samsung_theme.dart';
 
 class AudioSyncController extends ChangeNotifier {
   AudioRecorder? _recorder;
@@ -17,6 +18,7 @@ class AudioSyncController extends ChangeNotifier {
   bool _isPlaying = false;
   int _elapsedMs = 0;
   int _durationMs = 0;
+  double _playSpeed = 1.0;
   String? _activeRecordingPath;
   Timer? _timer;
   StreamSubscription<Duration>? _posSub;
@@ -27,6 +29,7 @@ class AudioSyncController extends ChangeNotifier {
   bool get isPlaying => _isPlaying;
   int get elapsedMs => _elapsedMs;
   int get durationMs => _durationMs;
+  double get playSpeed => _playSpeed;
 
   AudioPlayer _ensurePlayer() {
     if (_player != null) return _player!;
@@ -48,9 +51,7 @@ class AudioSyncController extends ChangeNotifier {
     return player;
   }
 
-  AudioRecorder _ensureRecorder() {
-    return _recorder ??= AudioRecorder();
-  }
+  AudioRecorder _ensureRecorder() => _recorder ??= AudioRecorder();
 
   Future<bool> startRecording(Directory mediaDir) async {
     if (_isRecording) return false;
@@ -59,7 +60,7 @@ class AudioSyncController extends ChangeNotifier {
     if (!hasPermission) return false;
 
     final filePath =
-        '${mediaDir.path}${Platform.pathSeparator}audio_${DateTime.now().millisecondsSinceEpoch}.m4a';
+        '${mediaDir.path}${Platform.pathSeparator}voice_${DateTime.now().millisecondsSinceEpoch}.m4a';
     await recorder.start(const RecordConfig(), path: filePath);
     _activeRecordingPath = filePath;
     _isRecording = true;
@@ -73,7 +74,7 @@ class AudioSyncController extends ChangeNotifier {
     return true;
   }
 
-  Future<AudioBookmark?> stopRecording() async {
+  Future<AudioBookmark?> stopRecording({int index = 1}) async {
     if (!_isRecording) return null;
     _timer?.cancel();
     final path = await _recorder?.stop() ?? _activeRecordingPath;
@@ -84,10 +85,19 @@ class AudioSyncController extends ChangeNotifier {
     if (path == null) return null;
     return AudioBookmark(
       id: _uuid.v4(),
+      title: 'Voice recording $index',
       filePath: path,
       durationMs: total,
       recordedAt: DateTime.now(),
     );
+  }
+
+  Future<void> setPlaySpeed(double speed) async {
+    _playSpeed = speed;
+    if (_player != null) {
+      await _player!.setPlaybackRate(speed);
+    }
+    notifyListeners();
   }
 
   Future<void> togglePlay(AudioBookmark bookmark) async {
@@ -98,6 +108,7 @@ class AudioSyncController extends ChangeNotifier {
       notifyListeners();
     } else {
       await player.play(DeviceFileSource(bookmark.filePath));
+      await player.setPlaybackRate(_playSpeed);
       _isPlaying = true;
       notifyListeners();
     }
@@ -106,6 +117,7 @@ class AudioSyncController extends ChangeNotifier {
   Future<void> seekAndPlay(AudioBookmark bookmark, int ms) async {
     final player = _ensurePlayer();
     await player.play(DeviceFileSource(bookmark.filePath));
+    await player.setPlaybackRate(_playSpeed);
     await player.seek(Duration(milliseconds: ms));
     _isPlaying = true;
     notifyListeners();
@@ -127,12 +139,14 @@ class AudioSyncBar extends StatelessWidget {
   final AudioSyncController controller;
   final List<AudioBookmark> bookmarks;
   final VoidCallback onToggleRecord;
+  final ValueChanged<AudioBookmark>? onSelectBookmark;
 
   const AudioSyncBar({
     super.key,
     required this.controller,
     required this.bookmarks,
     required this.onToggleRecord,
+    this.onSelectBookmark,
   });
 
   String _formatMs(int ms) {
@@ -151,17 +165,19 @@ class AudioSyncBar extends StatelessWidget {
         if (!controller.isRecording && latest == null) {
           return const SizedBox.shrink();
         }
+        final isDark = Theme.of(context).brightness == Brightness.dark;
         return Container(
-          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+          margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(20),
+            color: isDark ? SamsungColors.darkListItem : SamsungColors.lightSurface,
+            borderRadius: BorderRadius.circular(22),
           ),
           child: Row(
             children: [
               if (controller.isRecording) ...[
-                const Icon(Icons.fiber_manual_record, color: Colors.red, size: 16),
+                const Icon(Icons.fiber_manual_record,
+                    color: SamsungColors.coralFab, size: 16),
                 const SizedBox(width: 8),
                 Text(
                   'Recording ${_formatMs(controller.elapsedMs)}',
@@ -176,19 +192,21 @@ class AudioSyncBar extends StatelessWidget {
               ] else if (latest != null) ...[
                 IconButton(
                   icon: Icon(
-                    controller.isPlaying ? Icons.pause_circle : Icons.play_circle,
-                    size: 28,
-                    color: const Color(0xFF3E68FF),
+                    controller.isPlaying
+                        ? Icons.pause_circle_filled
+                        : Icons.play_circle_filled,
+                    size: 30,
+                    color: SamsungColors.coralFab,
                   ),
                   onPressed: () => controller.togglePlay(latest),
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: 4),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Audio Bookmark (${bookmarks.length})',
+                        '${latest.title} (${bookmarks.length})',
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
@@ -199,6 +217,33 @@ class AudioSyncBar extends StatelessWidget {
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ],
+                  ),
+                ),
+                PopupMenuButton<double>(
+                  initialValue: controller.playSpeed,
+                  onSelected: controller.setPlaySpeed,
+                  itemBuilder: (_) => const [
+                    PopupMenuItem(value: 0.5, child: Text('0.5x')),
+                    PopupMenuItem(value: 1.0, child: Text('1.0x')),
+                    PopupMenuItem(value: 1.5, child: Text('1.5x')),
+                    PopupMenuItem(value: 2.0, child: Text('2.0x')),
+                  ],
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: Theme.of(context).dividerColor,
+                      ),
+                    ),
+                    child: Text(
+                      '${controller.playSpeed}x',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
                 ),
               ],

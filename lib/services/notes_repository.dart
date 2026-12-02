@@ -14,6 +14,7 @@ class NotesRepository extends ChangeNotifier {
 
   List<NoteDocument> _notes = [];
   List<NoteFolder> _folders = [];
+  SamsungAppSettings _settings = const SamsungAppSettings();
   String? _passcodeHash;
   bool _initialized = false;
 
@@ -23,6 +24,15 @@ class NotesRepository extends ChangeNotifier {
   bool get hasPasscode => _passcodeHash != null && _passcodeHash!.isNotEmpty;
   List<NoteDocument> get allNotes => List.unmodifiable(_notes);
   List<NoteFolder> get folders => List.unmodifiable(_folders);
+  SamsungAppSettings get settings => _settings;
+
+  Set<String> get allTags {
+    final set = <String>{};
+    for (final n in _notes) {
+      if (!n.isTrashed) set.addAll(n.tags);
+    }
+    return set;
+  }
 
   Future<Directory> _baseDir() async {
     if (_overrideDir != null) return _overrideDir;
@@ -31,7 +41,8 @@ class NotesRepository extends ChangeNotifier {
 
   Future<File> _dataFile() async {
     final dir = await _baseDir();
-    final appDir = Directory('${dir.path}${Platform.pathSeparator}samsung_notes_data');
+    final appDir =
+        Directory('${dir.path}${Platform.pathSeparator}samsung_notes_data');
     if (!await appDir.exists()) {
       await appDir.create(recursive: true);
     }
@@ -62,6 +73,10 @@ class NotesRepository extends ChangeNotifier {
         _folders = (data['folders'] as List<dynamic>? ?? [])
             .map((e) => NoteFolder.fromJson(e as Map<String, dynamic>))
             .toList();
+        if (data['settings'] is Map<String, dynamic>) {
+          _settings =
+              SamsungAppSettings.fromJson(data['settings'] as Map<String, dynamic>);
+        }
         _passcodeHash = data['passcodeHash'] as String?;
       } catch (_) {
         _seedDefaultData();
@@ -77,30 +92,59 @@ class NotesRepository extends ChangeNotifier {
   void _seedDefaultData() {
     final now = DateTime.now();
     final personalId = _uuid.v4();
+    final studyId = _uuid.v4();
     _folders = [
       NoteFolder(
         id: personalId,
         name: 'Personal',
-        colorValue: 0xFF3E68FF,
+        colorValue: 0xFF5485EE,
+        createdAt: now,
+      ),
+      NoteFolder(
+        id: studyId,
+        name: 'Study',
+        colorValue: 0xFF009E7C,
         createdAt: now,
       ),
     ];
     _notes = [
       NoteDocument(
         id: _uuid.v4(),
-        title: 'Welcome to Samsung Notes (iPadOS)',
-        bodyText:
-            'Local-first notes with vector ink brushes, checklists, PDF annotation, audio sync, and folder organization.\n\nTap the pen icon to draw with Apple Pencil or touch, or attach a PDF to annotate directly.',
+        title: 'Handwritten note',
+        folderId: studyId,
+        tags: const ['ink', 'sketch'],
+        pageColorValue: 0xFF1E1E20,
+        createdAt: now.subtract(const Duration(days: 1)),
+        updatedAt: now.subtract(const Duration(hours: 2)),
+        strokes: [
+          InkStroke(
+            id: _uuid.v4(),
+            brush: BrushType.fountain,
+            colorValue: 0xFF387AFF,
+            width: 3.5,
+            opacity: 1.0,
+            points: const [
+              StrokePoint(x: 40, y: 70, pressure: 0.5),
+              StrokePoint(x: 90, y: 35, pressure: 0.8),
+              StrokePoint(x: 150, y: 110, pressure: 0.9),
+              StrokePoint(x: 210, y: 50, pressure: 0.6),
+              StrokePoint(x: 260, y: 120, pressure: 0.7),
+            ],
+          ),
+        ],
+      ),
+      NoteDocument(
+        id: _uuid.v4(),
+        title: 'Text note',
+        bodyText: 'Hi there\n\nHow is it going?',
         folderId: personalId,
-        tags: const ['welcome', 'guide'],
-        colorTag: 0xFF3E68FF,
-        isPinned: true,
-        createdAt: now,
-        updatedAt: now,
+        tags: const ['daily'],
+        createdAt: now.subtract(const Duration(days: 2)),
+        updatedAt: now.subtract(const Duration(days: 1)),
         checklist: [
-          ChecklistItem(id: _uuid.v4(), text: 'Try Fountain, Calligraphy & Pencil brushes'),
-          ChecklistItem(id: _uuid.v4(), text: 'Import and annotate a PDF'),
-          ChecklistItem(id: _uuid.v4(), text: 'Record audio synced with strokes'),
+          ChecklistItem(id: _uuid.v4(), text: 'Try Fountain, Calligraphy & Glow pens'),
+          ChecklistItem(id: _uuid.v4(), text: 'Import & annotate PDF pages'),
+          ChecklistItem(id: _uuid.v4(), text: 'Record voice synced to strokes'),
         ],
       ),
     ];
@@ -111,9 +155,32 @@ class NotesRepository extends ChangeNotifier {
     final payload = jsonEncode({
       'notes': _notes.map((n) => n.toJson()).toList(),
       'folders': _folders.map((f) => f.toJson()).toList(),
+      'settings': _settings.toJson(),
       'passcodeHash': _passcodeHash,
     });
     await file.writeAsString(payload, flush: true);
+  }
+
+  Future<void> updateSettings(SamsungAppSettings next) async {
+    _settings = next;
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> toggleFavoritePen(FavoritePen pen) async {
+    final list = List<FavoritePen>.from(_settings.favoritePens);
+    final idx = list.indexWhere(
+      (p) =>
+          p.brush == pen.brush &&
+          p.colorValue == pen.colorValue &&
+          (p.width - pen.width).abs() < 0.2,
+    );
+    if (idx >= 0) {
+      list.removeAt(idx);
+    } else {
+      list.add(pen);
+    }
+    await updateSettings(_settings.copyWith(favoritePens: list));
   }
 
   String _hashPasscode(String pin) {
@@ -135,7 +202,8 @@ class NotesRepository extends ChangeNotifier {
   Future<NoteDocument> createNote({
     String title = '',
     String? folderId,
-    PageTemplate template = PageTemplate.blank,
+    PageTemplate? template,
+    int? pageColorValue,
   }) async {
     final now = DateTime.now();
     final note = NoteDocument(
@@ -144,7 +212,8 @@ class NotesRepository extends ChangeNotifier {
       folderId: folderId,
       createdAt: now,
       updatedAt: now,
-      pageTemplate: template,
+      pageTemplate: template ?? _settings.defaultTemplate,
+      pageColorValue: pageColorValue ?? _settings.defaultPageColorValue,
     );
     _notes.insert(0, note);
     await _persist();
@@ -165,9 +234,14 @@ class NotesRepository extends ChangeNotifier {
   }
 
   Future<void> moveToTrash(String noteId) async {
-    final idx = _notes.indexWhere((n) => n.id == noteId);
-    if (idx < 0) return;
-    _notes[idx] = _notes[idx].copyWith(isTrashed: true, isPinned: false);
+    await moveMultipleToTrash({noteId});
+  }
+
+  Future<void> moveMultipleToTrash(Set<String> noteIds) async {
+    _notes = _notes.map((n) {
+      if (!noteIds.contains(n.id)) return n;
+      return n.copyWith(isTrashed: true, isPinned: false);
+    }).toList();
     await _persist();
     notifyListeners();
   }
@@ -186,7 +260,40 @@ class NotesRepository extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<NoteFolder> createFolder(String name, {String? parentId, int colorValue = 0xFF3E68FF}) async {
+  Future<void> emptyTrash() async {
+    _notes.removeWhere((n) => n.isTrashed);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> moveNotesToFolder(Set<String> noteIds, String? folderId) async {
+    _notes = _notes.map((n) {
+      if (!noteIds.contains(n.id)) return n;
+      return folderId == null
+          ? n.copyWith(clearFolderId: true)
+          : n.copyWith(folderId: folderId);
+    }).toList();
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> togglePinMultiple(Set<String> noteIds) async {
+    final allPinned = _notes
+        .where((n) => noteIds.contains(n.id))
+        .every((n) => n.isPinned);
+    _notes = _notes.map((n) {
+      if (!noteIds.contains(n.id)) return n;
+      return n.copyWith(isPinned: !allPinned);
+    }).toList();
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<NoteFolder> createFolder(
+    String name, {
+    String? parentId,
+    int colorValue = 0xFF797979,
+  }) async {
     final folder = NoteFolder(
       id: _uuid.v4(),
       name: name.trim(),
@@ -200,6 +307,14 @@ class NotesRepository extends ChangeNotifier {
     return folder;
   }
 
+  Future<void> updateFolder(NoteFolder updated) async {
+    final idx = _folders.indexWhere((f) => f.id == updated.id);
+    if (idx < 0) return;
+    _folders[idx] = updated;
+    await _persist();
+    notifyListeners();
+  }
+
   Future<void> deleteFolder(String folderId) async {
     _folders.removeWhere((f) => f.id == folderId || f.parentId == folderId);
     _notes = _notes
@@ -209,9 +324,20 @@ class NotesRepository extends ChangeNotifier {
     notifyListeners();
   }
 
+  int countForFolder(String folderId) =>
+      _notes.where((n) => !n.isTrashed && n.folderId == folderId).length;
+
+  int get allActiveCount => _notes.where((n) => !n.isTrashed).length;
+  int get favoritesCount =>
+      _notes.where((n) => !n.isTrashed && n.isPinned).length;
+  int get lockedCount =>
+      _notes.where((n) => !n.isTrashed && n.isLocked).length;
+  int get trashCount => _notes.where((n) => n.isTrashed).length;
+
   List<NoteDocument> queryNotes({
     String search = '',
     String? folderId,
+    String? tag,
     bool showTrashed = false,
     bool favoritesOnly = false,
     bool lockedOnly = false,
@@ -222,6 +348,7 @@ class NotesRepository extends ChangeNotifier {
       if (favoritesOnly && !n.isPinned) return false;
       if (lockedOnly && !n.isLocked) return false;
       if (folderId != null && n.folderId != folderId) return false;
+      if (tag != null && !n.tags.contains(tag)) return false;
       if (q.isEmpty) return true;
       final inTitle = n.title.toLowerCase().contains(q);
       final inBody = !n.isLocked && n.bodyText.toLowerCase().contains(q);
@@ -230,9 +357,35 @@ class NotesRepository extends ChangeNotifier {
     }).toList();
 
     filtered.sort((a, b) {
-      if (a.isPinned != b.isPinned) return a.isPinned ? -1 : 1;
-      return b.updatedAt.compareTo(a.updatedAt);
+      if (_settings.pinFavoritesToTop && a.isPinned != b.isPinned) {
+        return a.isPinned ? -1 : 1;
+      }
+      return switch (_settings.sortBy) {
+        NotesSortBy.dateModifiedDesc => b.updatedAt.compareTo(a.updatedAt),
+        NotesSortBy.dateModifiedAsc => a.updatedAt.compareTo(b.updatedAt),
+        NotesSortBy.dateCreatedDesc => b.createdAt.compareTo(a.createdAt),
+        NotesSortBy.dateCreatedAsc => a.createdAt.compareTo(b.createdAt),
+        NotesSortBy.titleAsc =>
+          a.title.toLowerCase().compareTo(b.title.toLowerCase()),
+        NotesSortBy.titleDesc =>
+          b.title.toLowerCase().compareTo(a.title.toLowerCase()),
+      };
     });
     return filtered;
+  }
+
+  Future<File> exportFullBackupJson() async {
+    final dir = await _baseDir();
+    final out = File(
+      '${dir.path}${Platform.pathSeparator}SamsungNotesBackup_${DateTime.now().millisecondsSinceEpoch}.json',
+    );
+    final raw = jsonEncode({
+      'version': '4.4.49.69',
+      'exportedAt': DateTime.now().toIso8601String(),
+      'notes': _notes.map((n) => n.toJson()).toList(),
+      'folders': _folders.map((f) => f.toJson()).toList(),
+    });
+    await out.writeAsString(raw, flush: true);
+    return out;
   }
 }

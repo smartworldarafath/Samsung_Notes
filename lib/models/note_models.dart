@@ -1,20 +1,59 @@
 import 'dart:convert';
 
 enum BrushType {
-  ballpoint,
   fountain,
   calligraphy,
+  pen,
   pencil,
+  marker,
+  glow,
   highlighter,
+  straightLine,
+  tape,
+  laserPointer,
   eraser,
   lasso,
 }
 
+enum EraserMode {
+  stroke,
+  area,
+  highlighterOnly,
+}
+
 enum PageTemplate {
   blank,
-  ruled,
+  lined,
+  linedNarrow,
+  linedWide,
   grid,
-  dotted,
+  gridNarrow,
+  gridWide,
+  dot,
+  dotNarrow,
+  dotWide,
+  checklist,
+  oxford,
+  music,
+  weeklyPlan,
+  monthlyPlan,
+}
+
+enum NotesViewMode {
+  gridSmall,
+  gridMedium,
+  gridLarge,
+  list,
+  simpleList,
+}
+
+enum NotesSortBy {
+  dateModifiedDesc,
+  dateModifiedAsc,
+  dateCreatedDesc,
+  dateCreatedAsc,
+  titleAsc,
+  titleDesc,
 }
 
 class StrokePoint {
@@ -30,14 +69,12 @@ class StrokePoint {
     this.timestampMs = 0,
   });
 
-  StrokePoint translate(double dx, double dy) {
-    return StrokePoint(
-      x: x + dx,
-      y: y + dy,
-      pressure: pressure,
-      timestampMs: timestampMs,
-    );
-  }
+  StrokePoint translate(double dx, double dy) => StrokePoint(
+        x: x + dx,
+        y: y + dy,
+        pressure: pressure,
+        timestampMs: timestampMs,
+      );
 
   Map<String, dynamic> toJson() => {
         'x': x,
@@ -62,6 +99,7 @@ class InkStroke {
   final double opacity;
   final List<StrokePoint> points;
   final int? audioOffsetMs;
+  final int pageIndex;
 
   const InkStroke({
     required this.id,
@@ -71,6 +109,7 @@ class InkStroke {
     required this.opacity,
     required this.points,
     this.audioOffsetMs,
+    this.pageIndex = 0,
   });
 
   InkStroke copyWith({
@@ -81,6 +120,7 @@ class InkStroke {
     double? opacity,
     List<StrokePoint>? points,
     int? audioOffsetMs,
+    int? pageIndex,
   }) {
     return InkStroke(
       id: id ?? this.id,
@@ -90,6 +130,7 @@ class InkStroke {
       opacity: opacity ?? this.opacity,
       points: points ?? this.points,
       audioOffsetMs: audioOffsetMs ?? this.audioOffsetMs,
+      pageIndex: pageIndex ?? this.pageIndex,
     );
   }
 
@@ -101,13 +142,14 @@ class InkStroke {
         'opacity': opacity,
         'points': points.map((p) => p.toJson()).toList(),
         'audioOffsetMs': audioOffsetMs,
+        'pageIndex': pageIndex,
       };
 
   factory InkStroke.fromJson(Map<String, dynamic> json) => InkStroke(
         id: json['id'] as String,
         brush: BrushType.values.firstWhere(
           (e) => e.name == json['brush'],
-          orElse: () => BrushType.ballpoint,
+          orElse: () => BrushType.pen,
         ),
         colorValue: (json['color'] as num).toInt(),
         width: (json['width'] as num).toDouble(),
@@ -116,6 +158,38 @@ class InkStroke {
             .map((e) => StrokePoint.fromJson(e as Map<String, dynamic>))
             .toList(),
         audioOffsetMs: (json['audioOffsetMs'] as num?)?.toInt(),
+        pageIndex: (json['pageIndex'] as num?)?.toInt() ?? 0,
+      );
+}
+
+class FavoritePen {
+  final String id;
+  final BrushType brush;
+  final int colorValue;
+  final double width;
+
+  const FavoritePen({
+    required this.id,
+    required this.brush,
+    required this.colorValue,
+    required this.width,
+  });
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'brush': brush.name,
+        'color': colorValue,
+        'width': width,
+      };
+
+  factory FavoritePen.fromJson(Map<String, dynamic> json) => FavoritePen(
+        id: json['id'] as String,
+        brush: BrushType.values.firstWhere(
+          (e) => e.name == json['brush'],
+          orElse: () => BrushType.fountain,
+        ),
+        colorValue: (json['color'] as num).toInt(),
+        width: (json['width'] as num).toDouble(),
       );
 }
 
@@ -153,12 +227,14 @@ class ChecklistItem {
 
 class AudioBookmark {
   final String id;
+  final String title;
   final String filePath;
   final int durationMs;
   final DateTime recordedAt;
 
   const AudioBookmark({
     required this.id,
+    this.title = 'Voice recording',
     required this.filePath,
     required this.durationMs,
     required this.recordedAt,
@@ -166,6 +242,7 @@ class AudioBookmark {
 
   Map<String, dynamic> toJson() => {
         'id': id,
+        'title': title,
         'filePath': filePath,
         'durationMs': durationMs,
         'recordedAt': recordedAt.toIso8601String(),
@@ -173,6 +250,7 @@ class AudioBookmark {
 
   factory AudioBookmark.fromJson(Map<String, dynamic> json) => AudioBookmark(
         id: json['id'] as String,
+        title: json['title'] as String? ?? 'Voice recording',
         filePath: json['filePath'] as String,
         durationMs: (json['durationMs'] as num?)?.toInt() ?? 0,
         recordedAt: DateTime.tryParse(json['recordedAt'] as String? ?? '') ??
@@ -191,7 +269,7 @@ class NoteFolder {
     required this.id,
     required this.name,
     this.parentId,
-    this.colorValue = 0xFF3E68FF,
+    this.colorValue = 0xFF797979,
     required this.createdAt,
   });
 
@@ -223,7 +301,7 @@ class NoteFolder {
         id: json['id'] as String,
         name: json['name'] as String,
         parentId: json['parentId'] as String?,
-        colorValue: (json['colorValue'] as num?)?.toInt() ?? 0xFF3E68FF,
+        colorValue: (json['colorValue'] as num?)?.toInt() ?? 0xFF797979,
         createdAt: DateTime.tryParse(json['createdAt'] as String? ?? '') ??
             DateTime.now(),
       );
@@ -235,7 +313,7 @@ class NoteDocument {
   final String bodyText;
   final String? folderId;
   final List<String> tags;
-  final int? colorTag;
+  final int pageColorValue;
   final bool isPinned;
   final bool isLocked;
   final bool isTrashed;
@@ -247,6 +325,13 @@ class NoteDocument {
   final List<String> imagePaths;
   final List<AudioBookmark> audioBookmarks;
   final PageTemplate pageTemplate;
+  final int pageCount;
+  final bool isBold;
+  final bool isItalic;
+  final bool isUnderline;
+  final double fontSize;
+  final int textAlignIndex;
+  final List<String> hiddenTapeIds;
 
   const NoteDocument({
     required this.id,
@@ -254,7 +339,7 @@ class NoteDocument {
     this.bodyText = '',
     this.folderId,
     this.tags = const [],
-    this.colorTag,
+    this.pageColorValue = 0xFFFFFFFF,
     this.isPinned = false,
     this.isLocked = false,
     this.isTrashed = false,
@@ -266,6 +351,13 @@ class NoteDocument {
     this.imagePaths = const [],
     this.audioBookmarks = const [],
     this.pageTemplate = PageTemplate.blank,
+    this.pageCount = 1,
+    this.isBold = false,
+    this.isItalic = false,
+    this.isUnderline = false,
+    this.fontSize = 16.0,
+    this.textAlignIndex = 0,
+    this.hiddenTapeIds = const [],
   });
 
   NoteDocument copyWith({
@@ -275,8 +367,7 @@ class NoteDocument {
     String? folderId,
     bool clearFolderId = false,
     List<String>? tags,
-    int? colorTag,
-    bool clearColorTag = false,
+    int? pageColorValue,
     bool? isPinned,
     bool? isLocked,
     bool? isTrashed,
@@ -289,6 +380,13 @@ class NoteDocument {
     List<String>? imagePaths,
     List<AudioBookmark>? audioBookmarks,
     PageTemplate? pageTemplate,
+    int? pageCount,
+    bool? isBold,
+    bool? isItalic,
+    bool? isUnderline,
+    double? fontSize,
+    int? textAlignIndex,
+    List<String>? hiddenTapeIds,
   }) {
     return NoteDocument(
       id: id ?? this.id,
@@ -296,7 +394,7 @@ class NoteDocument {
       bodyText: bodyText ?? this.bodyText,
       folderId: clearFolderId ? null : (folderId ?? this.folderId),
       tags: tags ?? this.tags,
-      colorTag: clearColorTag ? null : (colorTag ?? this.colorTag),
+      pageColorValue: pageColorValue ?? this.pageColorValue,
       isPinned: isPinned ?? this.isPinned,
       isLocked: isLocked ?? this.isLocked,
       isTrashed: isTrashed ?? this.isTrashed,
@@ -308,6 +406,13 @@ class NoteDocument {
       imagePaths: imagePaths ?? this.imagePaths,
       audioBookmarks: audioBookmarks ?? this.audioBookmarks,
       pageTemplate: pageTemplate ?? this.pageTemplate,
+      pageCount: pageCount ?? this.pageCount,
+      isBold: isBold ?? this.isBold,
+      isItalic: isItalic ?? this.isItalic,
+      isUnderline: isUnderline ?? this.isUnderline,
+      fontSize: fontSize ?? this.fontSize,
+      textAlignIndex: textAlignIndex ?? this.textAlignIndex,
+      hiddenTapeIds: hiddenTapeIds ?? this.hiddenTapeIds,
     );
   }
 
@@ -317,7 +422,7 @@ class NoteDocument {
         'bodyText': bodyText,
         'folderId': folderId,
         'tags': tags,
-        'colorTag': colorTag,
+        'pageColorValue': pageColorValue,
         'isPinned': isPinned,
         'isLocked': isLocked,
         'isTrashed': isTrashed,
@@ -329,6 +434,13 @@ class NoteDocument {
         'imagePaths': imagePaths,
         'audioBookmarks': audioBookmarks.map((a) => a.toJson()).toList(),
         'pageTemplate': pageTemplate.name,
+        'pageCount': pageCount,
+        'isBold': isBold,
+        'isItalic': isItalic,
+        'isUnderline': isUnderline,
+        'fontSize': fontSize,
+        'textAlignIndex': textAlignIndex,
+        'hiddenTapeIds': hiddenTapeIds,
       };
 
   factory NoteDocument.fromJson(Map<String, dynamic> json) => NoteDocument(
@@ -337,7 +449,7 @@ class NoteDocument {
         bodyText: json['bodyText'] as String? ?? '',
         folderId: json['folderId'] as String?,
         tags: List<String>.from(json['tags'] as List<dynamic>? ?? []),
-        colorTag: (json['colorTag'] as num?)?.toInt(),
+        pageColorValue: (json['pageColorValue'] as num?)?.toInt() ?? 0xFFFFFFFF,
         isPinned: json['isPinned'] as bool? ?? false,
         isLocked: json['isLocked'] as bool? ?? false,
         isTrashed: json['isTrashed'] as bool? ?? false,
@@ -360,15 +472,120 @@ class NoteDocument {
           (e) => e.name == json['pageTemplate'],
           orElse: () => PageTemplate.blank,
         ),
+        pageCount: (json['pageCount'] as num?)?.toInt() ?? 1,
+        isBold: json['isBold'] as bool? ?? false,
+        isItalic: json['isItalic'] as bool? ?? false,
+        isUnderline: json['isUnderline'] as bool? ?? false,
+        fontSize: (json['fontSize'] as num?)?.toDouble() ?? 16.0,
+        textAlignIndex: (json['textAlignIndex'] as num?)?.toInt() ?? 0,
+        hiddenTapeIds:
+            List<String>.from(json['hiddenTapeIds'] as List<dynamic>? ?? []),
       );
 
   static String encodeList(List<NoteDocument> notes) =>
       jsonEncode(notes.map((n) => n.toJson()).toList());
+}
 
-  static List<NoteDocument> decodeList(String raw) {
-    final decoded = jsonDecode(raw) as List<dynamic>;
-    return decoded
-        .map((e) => NoteDocument.fromJson(e as Map<String, dynamic>))
-        .toList();
+class SamsungAppSettings {
+  final NotesViewMode viewMode;
+  final NotesSortBy sortBy;
+  final bool groupByDate;
+  final bool pinFavoritesToTop;
+  final bool fingerDrawingEnabled;
+  final bool autoFixShapes;
+  final PageTemplate defaultTemplate;
+  final int defaultPageColorValue;
+  final double audioPlaySpeed;
+  final List<FavoritePen> favoritePens;
+
+  const SamsungAppSettings({
+    this.viewMode = NotesViewMode.gridMedium,
+    this.sortBy = NotesSortBy.dateModifiedDesc,
+    this.groupByDate = true,
+    this.pinFavoritesToTop = true,
+    this.fingerDrawingEnabled = true,
+    this.autoFixShapes = false,
+    this.defaultTemplate = PageTemplate.blank,
+    this.defaultPageColorValue = 0xFFFFFFFF,
+    this.audioPlaySpeed = 1.0,
+    this.favoritePens = const [
+      FavoritePen(
+        id: 'fav_1',
+        brush: BrushType.fountain,
+        colorValue: 0xFF387AFF,
+        width: 3.5,
+      ),
+      FavoritePen(
+        id: 'fav_2',
+        brush: BrushType.highlighter,
+        colorValue: 0xFFFFCC00,
+        width: 14.0,
+      ),
+    ],
+  });
+
+  SamsungAppSettings copyWith({
+    NotesViewMode? viewMode,
+    NotesSortBy? sortBy,
+    bool? groupByDate,
+    bool? pinFavoritesToTop,
+    bool? fingerDrawingEnabled,
+    bool? autoFixShapes,
+    PageTemplate? defaultTemplate,
+    int? defaultPageColorValue,
+    double? audioPlaySpeed,
+    List<FavoritePen>? favoritePens,
+  }) {
+    return SamsungAppSettings(
+      viewMode: viewMode ?? this.viewMode,
+      sortBy: sortBy ?? this.sortBy,
+      groupByDate: groupByDate ?? this.groupByDate,
+      pinFavoritesToTop: pinFavoritesToTop ?? this.pinFavoritesToTop,
+      fingerDrawingEnabled: fingerDrawingEnabled ?? this.fingerDrawingEnabled,
+      autoFixShapes: autoFixShapes ?? this.autoFixShapes,
+      defaultTemplate: defaultTemplate ?? this.defaultTemplate,
+      defaultPageColorValue: defaultPageColorValue ?? this.defaultPageColorValue,
+      audioPlaySpeed: audioPlaySpeed ?? this.audioPlaySpeed,
+      favoritePens: favoritePens ?? this.favoritePens,
+    );
   }
+
+  Map<String, dynamic> toJson() => {
+        'viewMode': viewMode.name,
+        'sortBy': sortBy.name,
+        'groupByDate': groupByDate,
+        'pinFavoritesToTop': pinFavoritesToTop,
+        'fingerDrawingEnabled': fingerDrawingEnabled,
+        'autoFixShapes': autoFixShapes,
+        'defaultTemplate': defaultTemplate.name,
+        'defaultPageColorValue': defaultPageColorValue,
+        'audioPlaySpeed': audioPlaySpeed,
+        'favoritePens': favoritePens.map((f) => f.toJson()).toList(),
+      };
+
+  factory SamsungAppSettings.fromJson(Map<String, dynamic> json) =>
+      SamsungAppSettings(
+        viewMode: NotesViewMode.values.firstWhere(
+          (e) => e.name == json['viewMode'],
+          orElse: () => NotesViewMode.gridMedium,
+        ),
+        sortBy: NotesSortBy.values.firstWhere(
+          (e) => e.name == json['sortBy'],
+          orElse: () => NotesSortBy.dateModifiedDesc,
+        ),
+        groupByDate: json['groupByDate'] as bool? ?? true,
+        pinFavoritesToTop: json['pinFavoritesToTop'] as bool? ?? true,
+        fingerDrawingEnabled: json['fingerDrawingEnabled'] as bool? ?? true,
+        autoFixShapes: json['autoFixShapes'] as bool? ?? false,
+        defaultTemplate: PageTemplate.values.firstWhere(
+          (e) => e.name == json['defaultTemplate'],
+          orElse: () => PageTemplate.blank,
+        ),
+        defaultPageColorValue:
+            (json['defaultPageColorValue'] as num?)?.toInt() ?? 0xFFFFFFFF,
+        audioPlaySpeed: (json['audioPlaySpeed'] as num?)?.toDouble() ?? 1.0,
+        favoritePens: (json['favoritePens'] as List<dynamic>? ?? [])
+            .map((e) => FavoritePen.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      );
 }

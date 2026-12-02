@@ -1,11 +1,15 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../models/note_models.dart';
 import '../services/notes_repository.dart';
+import '../theme/samsung_theme.dart';
+import '../widgets/note_thumbnail.dart';
 import 'note_editor_screen.dart';
+import 'settings_screen.dart';
 
-enum SidebarFilter { all, favorites, locked, trash, folder }
+enum SidebarFilter { all, favorites, locked, trash, folder, tag }
 
 class HomeScreen extends StatefulWidget {
   final NotesRepository repository;
@@ -20,7 +24,10 @@ class _HomeScreenState extends State<HomeScreen> {
   final TextEditingController _searchController = TextEditingController();
   SidebarFilter _filter = SidebarFilter.all;
   String? _selectedFolderId;
-  bool _gridView = true;
+  String? _selectedTag;
+  bool _searchVisible = false;
+  bool _editMode = false;
+  final Set<String> _selectedIds = {};
 
   @override
   void dispose() {
@@ -38,6 +45,8 @@ class _HomeScreenState extends State<HomeScreen> {
         return 'Locked notes';
       case SidebarFilter.trash:
         return 'Trash';
+      case SidebarFilter.tag:
+        return '#${_selectedTag ?? ''}';
       case SidebarFilter.folder:
         final folder = widget.repository.folders
             .where((f) => f.id == _selectedFolderId)
@@ -47,6 +56,17 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _openNote(NoteDocument note) async {
+    if (_editMode) {
+      setState(() {
+        if (_selectedIds.contains(note.id)) {
+          _selectedIds.remove(note.id);
+        } else {
+          _selectedIds.add(note.id);
+        }
+      });
+      return;
+    }
+
     if (note.isLocked) {
       final unlocked = await _promptPasscodeVerify();
       if (!unlocked) return;
@@ -62,19 +82,37 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Future<void> _createNewNote() async {
+  Future<void> _createNewNote({String? initialPdfPath}) async {
     final note = await widget.repository.createNote(
       folderId: _filter == SidebarFilter.folder ? _selectedFolderId : null,
     );
+    final target = initialPdfPath != null
+        ? note.copyWith(pdfPath: initialPdfPath)
+        : note;
+    if (initialPdfPath != null) {
+      await widget.repository.saveNote(target);
+    }
     if (!mounted) return;
     await Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => NoteEditorScreen(
           repository: widget.repository,
-          note: note,
+          note: target,
+          startInEditMode: true,
         ),
       ),
     );
+  }
+
+  Future<void> _importPdfQuick() async {
+    final res = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['pdf'],
+    );
+    final path = res.firstOrNull?.path;
+    if (path != null) {
+      await _createNewNote(initialPdfPath: path);
+    }
   }
 
   Future<bool> _promptPasscodeVerify() async {
@@ -83,7 +121,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Unlock Note'),
+        title: const Text('Unlock note'),
         content: TextField(
           controller: ctrl,
           obscureText: true,
@@ -99,10 +137,10 @@ class _HomeScreenState extends State<HomeScreen> {
             child: const Text('Cancel'),
           ),
           FilledButton(
-            onPressed: () {
-              final valid = widget.repository.verifyPasscode(ctrl.text.trim());
-              Navigator.pop(ctx, valid);
-            },
+            onPressed: () => Navigator.pop(
+              ctx,
+              widget.repository.verifyPasscode(ctrl.text.trim()),
+            ),
             child: const Text('Unlock'),
           ),
         ],
@@ -116,135 +154,410 @@ class _HomeScreenState extends State<HomeScreen> {
     return ok ?? false;
   }
 
-  Future<void> _createFolderDialog() async {
-    final ctrl = TextEditingController();
-    final name = await showDialog<String>(
+  Future<void> _createOrEditFolder({NoteFolder? existing, String? parentId}) async {
+    final ctrl = TextEditingController(text: existing?.name ?? '');
+    int colorVal = existing?.colorValue ?? SamsungColors.folderColors.first;
+    final result = await showDialog<({String name, int color})>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('New Folder'),
-        content: TextField(
-          controller: ctrl,
-          autofocus: true,
-          decoration: const InputDecoration(
-            hintText: 'Folder name',
-            border: OutlineInputBorder(),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDlgState) => AlertDialog(
+          title: Text(
+            existing != null
+                ? 'Rename folder'
+                : (parentId != null ? 'Create subfolder' : 'Create folder'),
           ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: ctrl,
+                autofocus: true,
+                decoration: const InputDecoration(
+                  hintText: 'Folder name',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 14),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: SamsungColors.folderColors.map((c) {
+                  final sel = colorVal == c;
+                  return GestureDetector(
+                    onTap: () => setDlgState(() => colorVal = c),
+                    child: Container(
+                      width: 26,
+                      height: 26,
+                      decoration: BoxDecoration(
+                        color: Color(c),
+                        shape: BoxShape.circle,
+                        border: sel
+                            ? Border.all(
+                                color: SamsungColors.primaryBlue,
+                                width: 2.5,
+                              )
+                            : null,
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(
+                ctx,
+                (name: ctrl.text.trim(), color: colorVal),
+              ),
+              child: Text(existing != null ? 'Save' : 'Add'),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
-            child: const Text('Create'),
-          ),
-        ],
       ),
     );
-    if (name != null && name.isNotEmpty) {
-      await widget.repository.createFolder(name);
+
+    if (result == null || result.name.isEmpty) return;
+    if (existing != null) {
+      await widget.repository.updateFolder(
+        existing.copyWith(name: result.name, colorValue: result.color),
+      );
+    } else {
+      await widget.repository.createFolder(
+        result.name,
+        parentId: parentId,
+        colorValue: result.color,
+      );
     }
   }
 
-  Widget _buildSidebar(BuildContext context, {bool isDrawer = false}) {
+  void _showFolderPopup(NoteFolder folder) {
+    showModalBottomSheet(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.create_new_folder_outlined),
+              title: const Text('Create subfolder'),
+              onTap: () {
+                Navigator.pop(ctx);
+                _createOrEditFolder(parentId: folder.id);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.edit_outlined),
+              title: const Text('Rename / Change color'),
+              onTap: () {
+                Navigator.pop(ctx);
+                _createOrEditFolder(existing: folder);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.delete_outline, color: SamsungColors.coralFab),
+              title: const Text('Delete'),
+              onTap: () {
+                Navigator.pop(ctx);
+                if (_selectedFolderId == folder.id) {
+                  setState(() {
+                    _filter = SidebarFilter.all;
+                    _selectedFolderId = null;
+                  });
+                }
+                widget.repository.deleteFolder(folder.id);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showViewSheet() {
+    final s = widget.repository.settings;
+    showModalBottomSheet(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const ListTile(
+              title: Text('View', style: TextStyle(fontWeight: FontWeight.w700)),
+            ),
+            ...NotesViewMode.values.map((m) {
+              final label = switch (m) {
+                NotesViewMode.gridSmall => 'Grid (Small)',
+                NotesViewMode.gridMedium => 'Grid (Medium)',
+                NotesViewMode.gridLarge => 'Grid (Large)',
+                NotesViewMode.list => 'List',
+                NotesViewMode.simpleList => 'Simple list',
+              };
+              final sel = s.viewMode == m;
+              return ListTile(
+                leading: Icon(
+                  sel ? Icons.radio_button_checked : Icons.radio_button_off,
+                  color: sel ? SamsungColors.primaryBlue : null,
+                ),
+                title: Text(label),
+                onTap: () {
+                  widget.repository.updateSettings(s.copyWith(viewMode: m));
+                  Navigator.pop(ctx);
+                },
+              );
+            }),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showSortSheet() {
+    final s = widget.repository.settings;
+    showModalBottomSheet(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const ListTile(
+              title: Text('Sort by', style: TextStyle(fontWeight: FontWeight.w700)),
+            ),
+            ...NotesSortBy.values.map((sort) {
+              final label = switch (sort) {
+                NotesSortBy.dateModifiedDesc => 'Date modified (descending)',
+                NotesSortBy.dateModifiedAsc => 'Date modified (ascending)',
+                NotesSortBy.dateCreatedDesc => 'Date created (descending)',
+                NotesSortBy.dateCreatedAsc => 'Date created (ascending)',
+                NotesSortBy.titleAsc => 'Name (A to Z)',
+                NotesSortBy.titleDesc => 'Name (Z to A)',
+              };
+              final sel = s.sortBy == sort;
+              return ListTile(
+                leading: Icon(
+                  sel ? Icons.radio_button_checked : Icons.radio_button_off,
+                  color: sel ? SamsungColors.primaryBlue : null,
+                ),
+                title: Text(label),
+                onTap: () {
+                  widget.repository.updateSettings(s.copyWith(sortBy: sort));
+                  Navigator.pop(ctx);
+                },
+              );
+            }),
+            SwitchListTile(
+              title: const Text('Group by date'),
+              value: s.groupByDate,
+              onChanged: (v) {
+                widget.repository.updateSettings(s.copyWith(groupByDate: v));
+                Navigator.pop(ctx);
+              },
+            ),
+            SwitchListTile(
+              title: const Text('Pin favorites to top'),
+              value: s.pinFavoritesToTop,
+              onChanged: (v) {
+                widget.repository.updateSettings(s.copyWith(pinFavoritesToTop: v));
+                Navigator.pop(ctx);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Map<String, List<NoteDocument>> _groupNotes(List<NoteDocument> notes) {
+    final s = widget.repository.settings;
+    if (!s.groupByDate) {
+      return {'Notes': notes};
+    }
+    final now = DateTime.now();
+    final todayStart = DateTime(now.year, now.month, now.day);
+    final weekStart = todayStart.subtract(const Duration(days: 7));
+    final monthStart = todayStart.subtract(const Duration(days: 30));
+
+    final map = <String, List<NoteDocument>>{};
+    for (final n in notes) {
+      final String bucket;
+      if (s.pinFavoritesToTop && n.isPinned) {
+        bucket = 'Favorites';
+      } else if (n.updatedAt.isAfter(todayStart)) {
+        bucket = 'Today';
+      } else if (n.updatedAt.isAfter(weekStart)) {
+        bucket = 'This week';
+      } else if (n.updatedAt.isAfter(monthStart)) {
+        bucket = 'This month';
+      } else {
+        bucket = 'Older';
+      }
+      map.putIfAbsent(bucket, () => []).add(n);
+    }
+    return map;
+  }
+
+  Widget _buildDrawer(BuildContext context, {bool closeOnTap = false}) {
     final folders = widget.repository.folders;
+    final topFolders = folders.where((f) => f.parentId == null).toList();
+    final tags = widget.repository.allTags.toList()..sort();
+
     return SafeArea(
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Padding(
-            padding: EdgeInsets.fromLTRB(20, 20, 20, 12),
-            child: Text(
-              'Samsung Notes',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
-            ),
-          ),
-          _sidebarTile(
-            icon: Icons.description_outlined,
-            label: 'All notes',
-            selected: _filter == SidebarFilter.all,
-            onTap: () {
-              setState(() {
-                _filter = SidebarFilter.all;
-                _selectedFolderId = null;
-              });
-              if (isDrawer) Navigator.pop(context);
-            },
-          ),
-          _sidebarTile(
-            icon: Icons.star_outline_rounded,
-            label: 'Favorites',
-            selected: _filter == SidebarFilter.favorites,
-            onTap: () {
-              setState(() {
-                _filter = SidebarFilter.favorites;
-                _selectedFolderId = null;
-              });
-              if (isDrawer) Navigator.pop(context);
-            },
-          ),
-          _sidebarTile(
-            icon: Icons.lock_outline_rounded,
-            label: 'Locked notes',
-            selected: _filter == SidebarFilter.locked,
-            onTap: () {
-              setState(() {
-                _filter = SidebarFilter.locked;
-                _selectedFolderId = null;
-              });
-              if (isDrawer) Navigator.pop(context);
-            },
-          ),
-          _sidebarTile(
-            icon: Icons.delete_outline_rounded,
-            label: 'Trash',
-            selected: _filter == SidebarFilter.trash,
-            onTap: () {
-              setState(() {
-                _filter = SidebarFilter.trash;
-                _selectedFolderId = null;
-              });
-              if (isDrawer) Navigator.pop(context);
-            },
-          ),
-          const Divider(height: 24),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+            padding: const EdgeInsets.fromLTRB(20, 14, 12, 6),
             child: Row(
               children: [
-                const Text(
-                  'Folders',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                const Expanded(
+                  child: Text(
+                    'Samsung Notes',
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+                  ),
                 ),
-                const Spacer(),
                 IconButton(
-                  icon: const Icon(Icons.create_new_folder_outlined, size: 20),
-                  onPressed: _createFolderDialog,
-                  tooltip: 'New Folder',
+                  icon: const Icon(Icons.settings_outlined),
+                  tooltip: 'Settings',
+                  onPressed: () {
+                    if (closeOnTap) Navigator.pop(context);
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            SettingsScreen(repository: widget.repository),
+                      ),
+                    );
+                  },
                 ),
               ],
             ),
           ),
           Expanded(
             child: ListView(
-              children: folders.map((f) {
-                final selected =
-                    _filter == SidebarFilter.folder && _selectedFolderId == f.id;
-                return _sidebarTile(
-                  icon: Icons.folder_rounded,
-                  iconColor: Color(f.colorValue),
-                  label: f.name,
-                  selected: selected,
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              children: [
+                _drawerItem(
+                  icon: Icons.description_outlined,
+                  label: 'All notes',
+                  count: widget.repository.allActiveCount,
+                  selected: _filter == SidebarFilter.all,
                   onTap: () {
                     setState(() {
-                      _filter = SidebarFilter.folder;
-                      _selectedFolderId = f.id;
+                      _filter = SidebarFilter.all;
+                      _selectedFolderId = null;
+                      _selectedTag = null;
                     });
-                    if (isDrawer) Navigator.pop(context);
+                    if (closeOnTap) Navigator.pop(context);
                   },
-                );
-              }).toList(),
+                ),
+                _drawerItem(
+                  icon: Icons.star_outline_rounded,
+                  label: 'Favorites',
+                  count: widget.repository.favoritesCount,
+                  selected: _filter == SidebarFilter.favorites,
+                  onTap: () {
+                    setState(() {
+                      _filter = SidebarFilter.favorites;
+                      _selectedFolderId = null;
+                    });
+                    if (closeOnTap) Navigator.pop(context);
+                  },
+                ),
+                _drawerItem(
+                  icon: Icons.lock_outline_rounded,
+                  label: 'Locked notes',
+                  count: widget.repository.lockedCount,
+                  selected: _filter == SidebarFilter.locked,
+                  onTap: () {
+                    setState(() {
+                      _filter = SidebarFilter.locked;
+                      _selectedFolderId = null;
+                    });
+                    if (closeOnTap) Navigator.pop(context);
+                  },
+                ),
+                _drawerItem(
+                  icon: Icons.delete_outline_rounded,
+                  label: 'Trash',
+                  count: widget.repository.trashCount,
+                  selected: _filter == SidebarFilter.trash,
+                  onTap: () {
+                    setState(() {
+                      _filter = SidebarFilter.trash;
+                      _selectedFolderId = null;
+                    });
+                    if (closeOnTap) Navigator.pop(context);
+                  },
+                ),
+                const Divider(height: 24),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  child: Row(
+                    children: [
+                      const Text(
+                        'Folders',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const Spacer(),
+                      IconButton(
+                        icon: const Icon(Icons.create_new_folder_outlined, size: 20),
+                        onPressed: () => _createOrEditFolder(),
+                      ),
+                    ],
+                  ),
+                ),
+                ...topFolders.expand((f) {
+                  final subFolders =
+                      folders.where((sub) => sub.parentId == f.id).toList();
+                  return [
+                    _folderTile(f, closeOnTap: closeOnTap),
+                    ...subFolders.map(
+                      (sub) => Padding(
+                        padding: const EdgeInsets.only(left: 18),
+                        child: _folderTile(sub, closeOnTap: closeOnTap),
+                      ),
+                    ),
+                  ];
+                }),
+                if (tags.isNotEmpty) ...[
+                  const Divider(height: 24),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                    child: Text(
+                      'Tags',
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    child: Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: tags.map((t) {
+                        final sel =
+                            _filter == SidebarFilter.tag && _selectedTag == t;
+                        return ChoiceChip(
+                          label: Text('#$t'),
+                          selected: sel,
+                          onSelected: (_) {
+                            setState(() {
+                              _filter = SidebarFilter.tag;
+                              _selectedTag = t;
+                            });
+                            if (closeOnTap) Navigator.pop(context);
+                          },
+                        );
+                      }).toList(),
+                    ),
+                  ),
+                ],
+              ],
             ),
           ),
         ],
@@ -252,34 +565,59 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _sidebarTile({
+  Widget _folderTile(NoteFolder f, {required bool closeOnTap}) {
+    final sel = _filter == SidebarFilter.folder && _selectedFolderId == f.id;
+    return ListTile(
+      dense: true,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      selected: sel,
+      selectedTileColor: SamsungColors.primaryBlue.withValues(alpha: 0.14),
+      leading: Icon(Icons.folder_rounded, color: Color(f.colorValue)),
+      title: Text(
+        f.name,
+        style: TextStyle(fontWeight: sel ? FontWeight.w700 : FontWeight.w500),
+      ),
+      trailing: Text(
+        '${widget.repository.countForFolder(f.id)}',
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
+      onTap: () {
+        setState(() {
+          _filter = SidebarFilter.folder;
+          _selectedFolderId = f.id;
+        });
+        if (closeOnTap) Navigator.pop(context);
+      },
+      onLongPress: () => _showFolderPopup(f),
+    );
+  }
+
+  Widget _drawerItem({
     required IconData icon,
     required String label,
+    required int count,
     required bool selected,
     required VoidCallback onTap,
-    Color? iconColor,
   }) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
-      child: ListTile(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        selected: selected,
-        selectedTileColor: const Color(0xFF3E68FF).withValues(alpha: 0.14),
-        leading: Icon(icon, color: iconColor),
-        title: Text(
-          label,
-          style: TextStyle(
-            fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-          ),
-        ),
-        onTap: onTap,
+    return ListTile(
+      dense: true,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      selected: selected,
+      selectedTileColor: SamsungColors.primaryBlue.withValues(alpha: 0.14),
+      leading: Icon(icon),
+      title: Text(
+        label,
+        style: TextStyle(fontWeight: selected ? FontWeight.w700 : FontWeight.w500),
       ),
+      trailing: Text('$count', style: Theme.of(context).textTheme.bodySmall),
+      onTap: onTap,
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final isWide = MediaQuery.of(context).size.width >= 760;
+    final isWide = MediaQuery.of(context).size.width >= 780;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return ListenableBuilder(
       listenable: widget.repository,
@@ -287,303 +625,558 @@ class _HomeScreenState extends State<HomeScreen> {
         final notes = widget.repository.queryNotes(
           search: _searchController.text,
           folderId: _filter == SidebarFilter.folder ? _selectedFolderId : null,
+          tag: _filter == SidebarFilter.tag ? _selectedTag : null,
           showTrashed: _filter == SidebarFilter.trash,
           favoritesOnly: _filter == SidebarFilter.favorites,
           lockedOnly: _filter == SidebarFilter.locked,
         );
+        final groups = _groupNotes(notes);
+        final viewMode = widget.repository.settings.viewMode;
 
-        final body = Column(
+        final mainContent = Stack(
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
-              child: SearchBar(
-                controller: _searchController,
-                hintText: 'Search notes, tags...',
-                leading: const Icon(Icons.search),
-                trailing: [
-                  if (_searchController.text.isNotEmpty)
-                    IconButton(
-                      icon: const Icon(Icons.clear),
-                      onPressed: () {
-                        _searchController.clear();
-                        setState(() {});
-                      },
+            CustomScrollView(
+              slivers: [
+                SliverToBoxAdapter(
+                  child: SafeArea(
+                    bottom: false,
+                    child: Column(
+                      children: [
+                        const SizedBox(height: 22),
+                        Text(
+                          _editMode
+                              ? '${_selectedIds.length} selected'
+                              : _headerTitle,
+                          style: const TextStyle(
+                            fontSize: 30,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          '${notes.length} ${notes.length == 1 ? 'note' : 'notes'}',
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: isDark
+                                ? SamsungColors.subtitleDark
+                                : SamsungColors.subtitleLight,
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: Row(
+                            children: [
+                              if (!isWide)
+                                Builder(
+                                  builder: (ctx) => IconButton(
+                                    icon: const Icon(Icons.menu_rounded),
+                                    onPressed: () =>
+                                        Scaffold.of(ctx).openDrawer(),
+                                  ),
+                                ),
+                              if (_editMode)
+                                TextButton(
+                                  onPressed: () {
+                                    setState(() {
+                                      if (_selectedIds.length == notes.length) {
+                                        _selectedIds.clear();
+                                      } else {
+                                        _selectedIds
+                                            .addAll(notes.map((n) => n.id));
+                                      }
+                                    });
+                                  },
+                                  child: Text(
+                                    _selectedIds.length == notes.length
+                                        ? 'None'
+                                        : 'All',
+                                  ),
+                                ),
+                              const Spacer(),
+                              if (_filter == SidebarFilter.trash && notes.isNotEmpty)
+                                TextButton(
+                                  onPressed: widget.repository.emptyTrash,
+                                  child: const Text(
+                                    'Empty',
+                                    style: TextStyle(color: SamsungColors.coralFab),
+                                  ),
+                                ),
+                              IconButton(
+                                icon: const Icon(Icons.picture_as_pdf_outlined),
+                                tooltip: 'Import PDF',
+                                onPressed: _importPdfQuick,
+                              ),
+                              PopupMenuButton<String>(
+                                icon: const Icon(Icons.more_vert_rounded),
+                                onSelected: (val) {
+                                  switch (val) {
+                                    case 'edit':
+                                      setState(() {
+                                        _editMode = !_editMode;
+                                        _selectedIds.clear();
+                                      });
+                                    case 'view':
+                                      _showViewSheet();
+                                    case 'sort':
+                                      _showSortSheet();
+                                    case 'settings':
+                                      Navigator.of(context).push(
+                                        MaterialPageRoute(
+                                          builder: (_) => SettingsScreen(
+                                            repository: widget.repository,
+                                          ),
+                                        ),
+                                      );
+                                  }
+                                },
+                                itemBuilder: (_) => [
+                                  PopupMenuItem(
+                                    value: 'edit',
+                                    child: Text(_editMode ? 'Done' : 'Edit'),
+                                  ),
+                                  const PopupMenuItem(
+                                    value: 'view',
+                                    child: Text('View'),
+                                  ),
+                                  const PopupMenuItem(
+                                    value: 'sort',
+                                    child: Text('Sort by'),
+                                  ),
+                                  const PopupMenuItem(
+                                    value: 'settings',
+                                    child: Text('Settings'),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                        if (_searchVisible)
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                            child: TextField(
+                              controller: _searchController,
+                              autofocus: true,
+                              onChanged: (_) => setState(() {}),
+                              decoration: InputDecoration(
+                                hintText: 'Search notes, #tags...',
+                                prefixIcon: const Icon(Icons.search),
+                                suffixIcon: IconButton(
+                                  icon: const Icon(Icons.close),
+                                  onPressed: () {
+                                    _searchController.clear();
+                                    setState(() => _searchVisible = false);
+                                  },
+                                ),
+                                filled: true,
+                                fillColor: isDark
+                                    ? SamsungColors.darkListItem
+                                    : SamsungColors.lightSurface,
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(24),
+                                  borderSide: BorderSide.none,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
-                ],
-                onChanged: (_) => setState(() {}),
-                elevation: const WidgetStatePropertyAll(0),
-              ),
-            ),
-            Expanded(
-              child: notes.isEmpty
-                  ? Center(
+                  ),
+                ),
+                if (notes.isEmpty)
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Center(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(
                             Icons.note_alt_outlined,
-                            size: 56,
-                            color: Theme.of(context).colorScheme.outline,
+                            size: 54,
+                            color: isDark
+                                ? SamsungColors.subtitleDark
+                                : SamsungColors.subtitleLight,
                           ),
-                          const SizedBox(height: 12),
-                          Text(
-                            'No notes here',
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
+                          const SizedBox(height: 10),
+                          const Text('No notes'),
                         ],
                       ),
-                    )
-                  : _gridView
-                      ? GridView.builder(
-                          padding: const EdgeInsets.all(16),
-                          gridDelegate:
-                              SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: isWide ? 4 : 2,
-                            crossAxisSpacing: 12,
-                            mainAxisSpacing: 12,
-                            childAspectRatio: 0.82,
-                          ),
-                          itemCount: notes.length,
-                          itemBuilder: (_, i) => _NoteCard(
-                            note: notes[i],
-                            onTap: () => _openNote(notes[i]),
-                            onTrashAction: () => _handleTrashMenu(notes[i]),
-                          ),
-                        )
-                      : ListView.separated(
-                          padding: const EdgeInsets.all(16),
-                          itemCount: notes.length,
-                          separatorBuilder: (_, _) => const SizedBox(height: 10),
-                          itemBuilder: (_, i) => _NoteListTile(
-                            note: notes[i],
-                            onTap: () => _openNote(notes[i]),
-                            onTrashAction: () => _handleTrashMenu(notes[i]),
+                    ),
+                  )
+                else
+                  ...groups.entries.expand((entry) {
+                    final sectionNotes = entry.value;
+                    final crossAxisCount = switch (viewMode) {
+                      NotesViewMode.gridSmall => isWide ? 6 : 3,
+                      NotesViewMode.gridMedium => isWide ? 4 : 2,
+                      NotesViewMode.gridLarge => isWide ? 3 : 1,
+                      NotesViewMode.list || NotesViewMode.simpleList => 1,
+                    };
+                    return [
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(18, 12, 18, 8),
+                          child: Text(
+                            entry.key,
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              color: isDark
+                                  ? SamsungColors.subtitleDark
+                                  : SamsungColors.subtitleLight,
+                            ),
                           ),
                         ),
+                      ),
+                      if (viewMode == NotesViewMode.list ||
+                          viewMode == NotesViewMode.simpleList)
+                        SliverPadding(
+                          padding: const EdgeInsets.symmetric(horizontal: 14),
+                          sliver: SliverList.separated(
+                            itemCount: sectionNotes.length,
+                            separatorBuilder: (_, _) =>
+                                const SizedBox(height: 8),
+                            itemBuilder: (_, i) => _buildListItem(
+                              sectionNotes[i],
+                              simple: viewMode == NotesViewMode.simpleList,
+                            ),
+                          ),
+                        )
+                      else
+                        SliverPadding(
+                          padding: const EdgeInsets.symmetric(horizontal: 14),
+                          sliver: SliverGrid.builder(
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: crossAxisCount,
+                              crossAxisSpacing: 12,
+                              mainAxisSpacing: 16,
+                              childAspectRatio: 0.72,
+                            ),
+                            itemCount: sectionNotes.length,
+                            itemBuilder: (_, i) => _buildGridCard(sectionNotes[i]),
+                          ),
+                        ),
+                    ];
+                  }),
+                const SliverToBoxAdapter(child: SizedBox(height: 100)),
+              ],
             ),
+            if (!_editMode && _filter != SidebarFilter.trash)
+              Positioned(
+                right: 18,
+                bottom: 20,
+                child: SafeArea(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      FloatingActionButton.extended(
+                        heroTag: 'create_fab',
+                        onPressed: () => _createNewNote(),
+                        backgroundColor: SamsungColors.coralFab,
+                        foregroundColor: Colors.white,
+                        shape: const StadiumBorder(),
+                        icon: const Icon(Icons.edit_square),
+                        label: const Text(
+                          'Create',
+                          style: TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      FloatingActionButton(
+                        heroTag: 'search_fab',
+                        onPressed: () =>
+                            setState(() => _searchVisible = !_searchVisible),
+                        backgroundColor: isDark
+                            ? SamsungColors.darkSurface
+                            : SamsungColors.lightCard,
+                        foregroundColor:
+                            isDark ? Colors.white : const Color(0xFF252525),
+                        shape: const CircleBorder(),
+                        child: const Icon(Icons.search_rounded),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
           ],
         );
 
         return Scaffold(
-          appBar: AppBar(
-            title: Text(
-              _headerTitle,
-              style: const TextStyle(fontWeight: FontWeight.w700),
-            ),
-            actions: [
-              IconButton(
-                icon: Icon(_gridView ? Icons.view_list_rounded : Icons.grid_view_rounded),
-                tooltip: _gridView ? 'List view' : 'Grid view',
-                onPressed: () => setState(() => _gridView = !_gridView),
-              ),
-            ],
-          ),
-          drawer: isWide ? null : Drawer(child: _buildSidebar(context, isDrawer: true)),
+          drawer: isWide ? null : Drawer(child: _buildDrawer(context, closeOnTap: true)),
           body: isWide
               ? Row(
                   children: [
                     SizedBox(
-                      width: 260,
+                      width: 270,
                       child: Material(
-                        color: Theme.of(context).colorScheme.surfaceContainerLow,
-                        child: _buildSidebar(context),
+                        color: isDark
+                            ? SamsungColors.darkListItem
+                            : SamsungColors.lightSurface,
+                        child: _buildDrawer(context),
                       ),
                     ),
                     const VerticalDivider(width: 1),
-                    Expanded(child: body),
+                    Expanded(child: mainContent),
                   ],
                 )
-              : body,
-          floatingActionButton: _filter == SidebarFilter.trash
-              ? null
-              : FloatingActionButton.extended(
-                  onPressed: _createNewNote,
-                  backgroundColor: const Color(0xFF3E68FF),
-                  foregroundColor: Colors.white,
-                  icon: const Icon(Icons.edit_note_rounded),
-                  label: const Text('New note'),
-                ),
+              : mainContent,
+          bottomNavigationBar: _editMode && _selectedIds.isNotEmpty
+              ? SafeArea(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    decoration: BoxDecoration(
+                      color: isDark
+                          ? SamsungColors.darkListItem
+                          : SamsungColors.lightCard,
+                      border: Border(
+                        top: BorderSide(color: Theme.of(context).dividerColor),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        _editAction(
+                          Icons.drive_file_move_outlined,
+                          'Move',
+                          _moveSelectedDialog,
+                        ),
+                        _editAction(
+                          Icons.star_outline_rounded,
+                          'Favorite',
+                          () async {
+                            await widget.repository
+                                .togglePinMultiple(_selectedIds);
+                            setState(() {
+                              _editMode = false;
+                              _selectedIds.clear();
+                            });
+                          },
+                        ),
+                        _editAction(
+                          Icons.delete_outline_rounded,
+                          'Delete',
+                          () async {
+                            await widget.repository
+                                .moveMultipleToTrash(_selectedIds);
+                            setState(() {
+                              _editMode = false;
+                              _selectedIds.clear();
+                            });
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              : null,
         );
       },
     );
   }
 
-  Future<void> _handleTrashMenu(NoteDocument note) async {
-    if (note.isTrashed) {
-      await showModalBottomSheet(
-        context: context,
-        builder: (ctx) => SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                leading: const Icon(Icons.restore),
-                title: const Text('Restore note'),
-                onTap: () {
-                  Navigator.pop(ctx);
-                  widget.repository.restoreFromTrash(note.id);
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.delete_forever, color: Colors.red),
-                title: const Text('Delete permanently'),
-                onTap: () {
-                  Navigator.pop(ctx);
-                  widget.repository.deletePermanently(note.id);
-                },
-              ),
-            ],
-          ),
-        ),
-      );
-    } else {
-      await widget.repository.moveToTrash(note.id);
-    }
-  }
-}
-
-class _NoteCard extends StatelessWidget {
-  final NoteDocument note;
-  final VoidCallback onTap;
-  final VoidCallback onTrashAction;
-
-  const _NoteCard({
-    required this.note,
-    required this.onTap,
-    required this.onTrashAction,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final dateStr = DateFormat('MMM d, HH:mm').format(note.updatedAt);
-    return Card(
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(22),
-        side: BorderSide(
-          color: note.colorTag != null
-              ? Color(note.colorTag!).withValues(alpha: 0.45)
-              : Theme.of(context).colorScheme.outlineVariant,
-        ),
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(22),
-        onTap: onTap,
-        onLongPress: onTrashAction,
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      note.title.isEmpty ? 'Untitled' : note.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 15,
-                      ),
-                    ),
-                  ),
-                  if (note.isPinned)
-                    const Icon(Icons.star_rounded, size: 18, color: Colors.amber),
-                  if (note.isLocked)
-                    const Padding(
-                      padding: EdgeInsets.only(left: 4),
-                      child: Icon(Icons.lock_rounded, size: 16),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Expanded(
-                child: note.isLocked
-                    ? const Center(
-                        child: Icon(Icons.lock_outline_rounded, size: 32),
-                      )
-                    : Text(
-                        note.bodyText.isNotEmpty
-                            ? note.bodyText
-                            : (note.strokes.isNotEmpty
-                                ? '${note.strokes.length} handwritten strokes'
-                                : 'Empty note'),
-                        maxLines: 6,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  if (note.pdfPath != null)
-                    const Padding(
-                      padding: EdgeInsets.only(right: 6),
-                      child: Icon(Icons.picture_as_pdf, size: 14),
-                    ),
-                  if (note.audioBookmarks.isNotEmpty)
-                    const Padding(
-                      padding: EdgeInsets.only(right: 6),
-                      child: Icon(Icons.mic, size: 14),
-                    ),
-                  Expanded(
-                    child: Text(
-                      dateStr,
-                      style: Theme.of(context).textTheme.labelSmall,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
+  Widget _editAction(IconData icon, String label, VoidCallback onTap) {
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon),
+            const SizedBox(height: 2),
+            Text(label, style: const TextStyle(fontSize: 12)),
+          ],
         ),
       ),
     );
   }
-}
 
-class _NoteListTile extends StatelessWidget {
-  final NoteDocument note;
-  final VoidCallback onTap;
-  final VoidCallback onTrashAction;
-
-  const _NoteListTile({
-    required this.note,
-    required this.onTap,
-    required this.onTrashAction,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final dateStr = DateFormat('MMM d, yyyy • HH:mm').format(note.updatedAt);
-    return ListTile(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-        side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
-      ),
-      title: Text(
-        note.title.isEmpty ? 'Untitled' : note.title,
-        style: const TextStyle(fontWeight: FontWeight.w700),
-      ),
-      subtitle: Text(
-        note.isLocked
-            ? 'Locked note • $dateStr'
-            : '${note.bodyText.replaceAll('\n', ' ')} • $dateStr',
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
+  Future<void> _moveSelectedDialog() async {
+    final folders = widget.repository.folders;
+    final picked = await showDialog<String?>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: const Text('Move to folder'),
         children: [
-          if (note.isPinned) const Icon(Icons.star_rounded, color: Colors.amber),
-          IconButton(
-            icon: Icon(note.isTrashed ? Icons.more_vert : Icons.delete_outline),
-            onPressed: onTrashAction,
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(ctx, ''),
+            child: const Text('No folder (All notes)'),
+          ),
+          ...folders.map(
+            (f) => SimpleDialogOption(
+              onPressed: () => Navigator.pop(ctx, f.id),
+              child: Row(
+                children: [
+                  Icon(Icons.folder_rounded, color: Color(f.colorValue)),
+                  const SizedBox(width: 10),
+                  Text(f.name),
+                ],
+              ),
+            ),
           ),
         ],
       ),
-      onTap: onTap,
+    );
+    if (picked == null) return;
+    await widget.repository.moveNotesToFolder(
+      _selectedIds,
+      picked.isEmpty ? null : picked,
+    );
+    setState(() {
+      _editMode = false;
+      _selectedIds.clear();
+    });
+  }
+
+  Widget _buildGridCard(NoteDocument note) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final dateStr = DateFormat('MMM d').format(note.updatedAt);
+    final selected = _selectedIds.contains(note.id);
+
+    return GestureDetector(
+      onTap: () => _openNote(note),
+      onLongPress: () {
+        if (note.isTrashed) {
+          _showTrashModal(note);
+        } else {
+          setState(() {
+            _editMode = true;
+            _selectedIds.add(note.id);
+          });
+        }
+      },
+      child: Column(
+        children: [
+          Expanded(
+            child: Stack(
+              children: [
+                NoteThumbnail(note: note),
+                if (_editMode)
+                  Positioned(
+                    top: 8,
+                    left: 8,
+                    child: Icon(
+                      selected
+                          ? Icons.check_circle
+                          : Icons.radio_button_unchecked,
+                      color: selected
+                          ? SamsungColors.primaryBlue
+                          : Colors.grey.shade400,
+                    ),
+                  ),
+                if (note.isPinned)
+                  const Positioned(
+                    top: 8,
+                    right: 8,
+                    child: Icon(Icons.star_rounded, size: 18, color: Colors.amber),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            note.title.isEmpty ? 'Note' : note.title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
+          ),
+          Text(
+            dateStr,
+            style: TextStyle(
+              fontSize: 11.5,
+              color: isDark
+                  ? SamsungColors.subtitleDark
+                  : SamsungColors.subtitleLight,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildListItem(NoteDocument note, {required bool simple}) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final dateStr = DateFormat('MMM d, HH:mm').format(note.updatedAt);
+    final selected = _selectedIds.contains(note.id);
+
+    return Material(
+      color: isDark ? SamsungColors.darkListItem : SamsungColors.lightCard,
+      borderRadius: BorderRadius.circular(18),
+      child: ListTile(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        leading: _editMode
+            ? Icon(
+                selected ? Icons.check_circle : Icons.radio_button_unchecked,
+                color: selected ? SamsungColors.primaryBlue : Colors.grey,
+              )
+            : (simple
+                ? null
+                : SizedBox(width: 48, height: 60, child: NoteThumbnail(note: note))),
+        title: Text(
+          note.title.isEmpty ? 'Note' : note.title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+        subtitle: Text(
+          note.isLocked
+              ? 'Locked note • $dateStr'
+              : '${note.bodyText.replaceAll('\n', ' ')} • $dateStr',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (note.isPinned)
+              const Icon(Icons.star_rounded, size: 18, color: Colors.amber),
+            if (note.isLocked) const Icon(Icons.lock_outline_rounded, size: 16),
+          ],
+        ),
+        onTap: () => _openNote(note),
+        onLongPress: () {
+          if (note.isTrashed) {
+            _showTrashModal(note);
+          } else {
+            setState(() {
+              _editMode = true;
+              _selectedIds.add(note.id);
+            });
+          }
+        },
+      ),
+    );
+  }
+
+  void _showTrashModal(NoteDocument note) {
+    showModalBottomSheet(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.restore),
+              title: const Text('Restore'),
+              onTap: () {
+                Navigator.pop(ctx);
+                widget.repository.restoreFromTrash(note.id);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.delete_forever, color: SamsungColors.coralFab),
+              title: const Text('Delete permanently'),
+              onTap: () {
+                Navigator.pop(ctx);
+                widget.repository.deletePermanently(note.id);
+              },
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
